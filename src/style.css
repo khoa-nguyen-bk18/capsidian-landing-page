@@ -1,4 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('./assets/outfit-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: optional;
+}
 
 /* ═══════════════════════════════════════════
    DESIGN TOKENS
@@ -17,7 +31,7 @@
 
   --text-primary: #f1f0f5;
   --text-secondary: #9490a9;
-  --text-muted: #5e5a72;
+  --text-muted: #858099;
 
   --border: rgba(139, 92, 246, 0.08);
   --border-hover: rgba(139, 92, 246, 0.25);
@@ -79,6 +93,7 @@ button {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -903,7 +918,7 @@ footer {
   max-width: 300px;
 }
 
-.footer-col h4 {
+.footer-col h3 {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
