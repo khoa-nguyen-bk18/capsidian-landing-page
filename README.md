@@ -1,8 +1,8 @@
 # Capsidian Landing Page
 
-Marketing site for [Capsidian](https://capsidian.app/) — a local-first Android companion for [Obsidian](https://obsidian.md/) vaults. The page covers capture (OCR, YouTube metadata, voice-to-vault), home screen widgets, privacy, and FAQ.
+Marketing site for [Capsidian](https://capsidian.com/) — a local-first Android companion for [Obsidian](https://obsidian.md/) vaults. The page covers capture (OCR, YouTube metadata, voice-to-vault), home screen widgets, privacy, and FAQ.
 
-Live: [capsidian.app](https://capsidian.app/) · App: [Google Play](https://play.google.com/store/apps/details?id=com.devindie.keepsidian)
+Live: [capsidian.com](https://capsidian.com/) · App: [Google Play](https://play.google.com/store/apps/details?id=com.devindie.keepsidian)
 
 ## Stack
 
