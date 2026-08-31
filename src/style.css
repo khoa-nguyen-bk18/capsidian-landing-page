@@ -192,27 +192,12 @@ nav .container {
 .logo-icon {
   width: 34px;
   height: 34px;
-  background: var(--accent-gradient);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  font-size: 0.95rem;
-  color: white;
-  box-shadow: 0 0 24px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.2);
-  position: relative;
-}
-
-.logo-icon::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 12px;
-  background: var(--accent-gradient);
-  opacity: 0.15;
-  z-index: -1;
-  filter: blur(8px);
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 24px var(--accent-glow);
 }
 
 .nav-links {
@@ -905,7 +890,7 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 4rem;
   margin-bottom: 3rem;
 }
