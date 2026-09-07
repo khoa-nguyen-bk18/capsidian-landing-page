@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.devindie.keepsidian",
+      "sha256_cert_fingerprints": [
+        "69:E3:A1:5B:20:94:54:AC:69:F7:49:87:C4:16:DD:F1:A6:5D:C8:D8:D8:CC:43:79:8E:92:FD:20:BD:67:13:3A",
+        "69:E3:A1:5B:20:94:54:AC:89:F7:49:87:C4:16:DD:F1:A6:5D:CB:DB:DB:CC:43:79:8E:92:FD:20:BD:67:13:3A"
+      ]
+    }
+  }
+]
