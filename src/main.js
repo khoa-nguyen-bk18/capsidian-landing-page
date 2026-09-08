@@ -171,62 +171,56 @@ const SIM_CONFIG = {
       'Direct system share sheet integration'
     ],
     stepTitle: 'Interact with the Widget',
-    stepDesc: 'Click any pulsing hotspot on the widget pill or tap the YouTube app to test drive a live capture flow.',
+    stepDesc: 'Click any pulsing hotspot on the widget pill or the YouTube app to test drive a live capture flow.',
     image: '/material_android/entry_point.jpg',
     hotspots: [
       {
         id: 'hotspot-ocr',
         label: 'OCR Multi-Cap',
-        tooltip: 'Tap to Scan Book (OCR)',
-        top: 42.8,
-        left: 42.0,
-        width: 16.0,
-        height: 9.3,
+        tooltip: 'Scan Book (OCR)',
+        top: 43.5,
+        left: 26.3,
+        width: 14.2,
+        height: 6.8,
+        borderRadius: '10px',
         targetFlow: 'ocr',
         targetStep: 0
       },
       {
         id: 'hotspot-calendar',
         label: 'Calendar & Task',
-        tooltip: 'Tap to Schedule Task',
-        top: 42.8,
-        left: 59.3,
-        width: 16.0,
-        height: 9.3,
+        tooltip: 'Schedule Task',
+        tooltipPosition: 'bottom',
+        top: 43.5,
+        left: 59.8,
+        width: 14.2,
+        height: 6.8,
+        borderRadius: '10px',
         targetFlow: 'calendar',
         targetStep: 0
       },
       {
         id: 'hotspot-append',
         label: 'Quick Append',
-        tooltip: 'Tap to Quick Append',
-        top: 42.8,
-        left: 76.5,
-        width: 16.0,
-        height: 9.3,
+        tooltip: 'Quick Append',
+        top: 43.5,
+        left: 76.3,
+        width: 14.2,
+        height: 6.8,
+        borderRadius: '10px',
         targetFlow: 'append',
         targetStep: 0
       },
       {
         id: 'hotspot-youtube',
-        label: 'YouTube Clip',
-        tooltip: 'Tap to Test Video Clip',
+        label: 'Save Youtube Link',
+        tooltip: 'Save Youtube link',
         top: 67.0,
-        left: 31.5,
-        width: 16.5,
-        height: 8.5,
+        left: 31.4,
+        width: 14.0,
+        height: 7.2,
+        borderRadius: '16px',
         targetFlow: 'share',
-        targetStep: 0
-      },
-      {
-        id: 'hotspot-calendar-app',
-        label: 'Calendar App',
-        tooltip: 'Tap to Schedule Task',
-        top: 67.0,
-        left: 7.5,
-        width: 16.5,
-        height: 8.5,
-        targetFlow: 'calendar',
         targetStep: 0
       }
     ]
@@ -245,17 +239,18 @@ const SIM_CONFIG = {
       {
         label: 'Capture',
         title: 'Camera Viewfinder',
-        desc: "Point your phone at any page or whiteboard. Capsidian detects borders and aligns text automatically. Tap 'OK' to proceed.",
+        desc: "Point your phone at any page or whiteboard. Capsidian detects borders and aligns text automatically. Select 'OK' to proceed.",
         image: '/material_android/ocr_mutli_cap/orc_multi_cap_1.jpg',
-        hint: "Tap the highlighted 'OK' button on the camera screen",
+        hint: "Select the highlighted 'OK' button on the camera screen",
         hotspots: [
           {
             id: 'ocr-ok',
-            tooltip: "Tap 'OK'",
-            top: 86.5,
-            left: 58.0,
-            width: 36.0,
-            height: 7.0,
+            tooltip: "OK",
+            top: 87.5,
+            left: 60.0,
+            width: 24.0,
+            height: 5.5,
+            borderRadius: '8px',
             action: 'next'
           }
         ]
@@ -263,17 +258,18 @@ const SIM_CONFIG = {
       {
         label: 'Review',
         title: 'Batch Multi-Capture Review',
-        desc: "Review thumbnails in the multi-capture drawer. You can add more pages or tap 'Save' to process the entire batch into Obsidian.",
+        desc: "Review thumbnails in the multi-capture drawer. You can add more pages or select 'Save' to process the entire batch into Obsidian.",
         image: '/material_android/ocr_mutli_cap/ocr_multi_cap_2.jpg',
-        hint: "Tap the highlighted 'Save' button to generate note",
+        hint: "Select the highlighted 'Save' button to generate note",
         hotspots: [
           {
             id: 'ocr-save',
-            tooltip: "Tap 'Save'",
-            top: 85.5,
-            left: 50.5,
-            width: 44.0,
-            height: 7.0,
+            tooltip: "Save",
+            top: 86.0,
+            left: 51.0,
+            width: 44.5,
+            height: 5.2,
+            borderRadius: '999px',
             action: 'next'
           }
         ]
@@ -283,9 +279,22 @@ const SIM_CONFIG = {
         title: 'Instant Markdown Note in Vault',
         desc: 'Your note is saved in Obsidian containing the embedded source image and pristine, editable Markdown text.',
         image: '/material_android/ocr_mutli_cap/ocr_mutli_cap_result.jpg',
-        hint: 'Result created! Tap Home (O) on the phone or try another tab',
+        hint: 'Result created! Glowing Home (O) icon returns home',
         isResult: true,
-        hotspots: []
+        hotspots: [
+          {
+            id: 'ocr-result-home',
+            label: 'Home Screen',
+            tooltip: 'Home (O) to reset',
+            top: 94.0,
+            left: 42.0,
+            width: 16.5,
+            height: 5.5,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
       }
     ]
   },
@@ -303,17 +312,18 @@ const SIM_CONFIG = {
       {
         label: 'Input',
         title: 'Quick Capture Sheet',
-        desc: "Paste text or dictate your idea. Select whether to append first or last, choose callout styling, then tap 'Append Note'.",
+        desc: "Paste text or dictate your idea. Select whether to append first or last, choose callout styling, then select 'Append Note'.",
         image: '/material_android/append/append_cap_step_1.jpg',
-        hint: "Tap the highlighted 'Append Note' button",
+        hint: "Select the highlighted 'Append Note' button",
         hotspots: [
           {
             id: 'append-btn',
-            tooltip: "Tap 'Append Note'",
-            top: 84.5,
-            left: 56.0,
-            width: 39.0,
-            height: 7.0,
+            tooltip: "Append Note",
+            top: 85.0,
+            left: 56.5,
+            width: 37.0,
+            height: 5.2,
+            borderRadius: '999px',
             action: 'next'
           }
         ]
@@ -323,9 +333,22 @@ const SIM_CONFIG = {
         title: 'Appended Directly into Vault',
         desc: 'The snippet is safely written to your chosen note. No vault load time, no sync conflicts.',
         image: '/material_android/append/append_result.jpg',
-        hint: 'Note appended in vault! Tap Home (O) on phone or try another tab',
+        hint: 'Note appended in vault! Glowing Home (O) icon returns home',
         isResult: true,
-        hotspots: []
+        hotspots: [
+          {
+            id: 'append-result-home',
+            label: 'Home Screen',
+            tooltip: 'Home (O) to reset',
+            top: 94.0,
+            left: 42.0,
+            width: 16.5,
+            height: 5.5,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
       }
     ]
   },
@@ -343,17 +366,18 @@ const SIM_CONFIG = {
       {
         label: 'Schedule',
         title: 'Natural Language Task Input',
-        desc: "Type 'meeting with client at tmr 2pm'. Capsidian parses 'Wed, Sept 9, 2026 at 2:00 pm' automatically. Tap 'Create Task'.",
+        desc: "Type 'meeting with client at tmr 2pm'. Capsidian parses 'Wed, Sept 9, 2026 at 2:00 pm' automatically. Select 'Create Task'.",
         image: '/material_android/calendar/calendar_cap_step_1.jpg',
-        hint: "Tap the highlighted 'Create Task' button",
+        hint: "Select the highlighted 'Create Task' button",
         hotspots: [
           {
             id: 'calendar-create',
-            tooltip: "Tap 'Create Task'",
-            top: 56.5,
-            left: 50.5,
-            width: 36.0,
-            height: 6.5,
+            tooltip: "Create Task",
+            top: 56.4,
+            left: 51.0,
+            width: 34.5,
+            height: 5.2,
+            borderRadius: '999px',
             action: 'next'
           }
         ]
@@ -363,16 +387,28 @@ const SIM_CONFIG = {
         title: 'System Calendar Event Created',
         desc: 'A real event is created in your Android system calendar (Google Calendar / Samsung Calendar) with reminder alerts.',
         image: '/material_android/calendar/calendar_cap_result.jpg',
-        hint: 'Tap the screen to view the synced task in Obsidian',
+        hint: 'Select the screen to view the synced task in Obsidian, or Home (O) to reset',
         hotspots: [
           {
             id: 'calendar-to-obs',
-            tooltip: 'Tap to see Daily Note task',
-            top: 20.0,
+            tooltip: 'View Daily Note task',
+            top: 15.0,
             left: 5.0,
             width: 90.0,
-            height: 65.0,
+            height: 70.0,
             action: 'next'
+          },
+          {
+            id: 'calendar-step1-home',
+            label: 'Home Screen',
+            tooltip: 'Home (O) to reset',
+            top: 94.0,
+            left: 42.0,
+            width: 16.5,
+            height: 5.5,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
           }
         ]
       },
@@ -381,9 +417,22 @@ const SIM_CONFIG = {
         title: 'Markdown Task in Daily Note',
         desc: 'Your Daily Note in Obsidian receives an interactive checklist item with standardized ISO datetime tag.',
         image: '/material_android/calendar/calendar_cap_result_2.jpg',
-        hint: 'Task synced! Tap Home (O) on phone or choose another tab',
+        hint: 'Task synced! Glowing Home (O) icon returns home',
         isResult: true,
-        hotspots: []
+        hotspots: [
+          {
+            id: 'calendar-result-home',
+            label: 'Home Screen',
+            tooltip: 'Home (O) to reset',
+            top: 94.0,
+            left: 42.0,
+            width: 16.5,
+            height: 5.5,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
       }
     ]
   },
@@ -401,17 +450,18 @@ const SIM_CONFIG = {
       {
         label: 'Share',
         title: 'Android Share Sheet',
-        desc: "In YouTube or any app, tap Share. Pick 'Capsidian' for instant background capture.",
+        desc: "In YouTube or any app, share to 'Capsidian' for instant background capture.",
         image: '/material_android/share_feature/share_step_1.jpg',
-        hint: "Tap the highlighted 'Capsidian' icon in the share sheet",
+        hint: "Select the highlighted 'Capsidian' icon in the share sheet",
         hotspots: [
           {
             id: 'share-capsidian',
-            tooltip: "Tap 'Capsidian'",
-            top: 77.5,
-            left: 28.5,
-            width: 17.5,
-            height: 9.5,
+            tooltip: "Capsidian",
+            top: 78.0,
+            left: 30.0,
+            width: 14.0,
+            height: 6.5,
+            borderRadius: '16px',
             action: 'next'
           }
         ]
@@ -421,15 +471,16 @@ const SIM_CONFIG = {
         title: 'Instant Background Capture',
         desc: "Capsidian processes the link silently, downloading metadata and notifying you in the Android notification shade.",
         image: '/material_android/share_feature/share_img_cap_step_2.jpg',
-        hint: 'Tap the Clip Saved notification card',
+        hint: 'Select the Clip Saved notification card',
         hotspots: [
           {
             id: 'share-notif',
-            tooltip: 'Tap Notification',
+            tooltip: 'Notification',
             top: 31.0,
             left: 5.0,
             width: 90.0,
-            height: 11.5,
+            height: 10.0,
+            borderRadius: '20px',
             action: 'next'
           }
         ]
@@ -439,9 +490,22 @@ const SIM_CONFIG = {
         title: 'Rich Media Note in Vault',
         desc: 'Your note is ready in Obsidian with video title, high-res thumbnail, link, and full video description.',
         image: '/material_android/share_feature/share_img_cap_result.jpg',
-        hint: 'Rich clip saved! Tap Home (O) on phone or choose another tab',
+        hint: 'Rich clip saved! Glowing Home (O) icon returns home',
         isResult: true,
-        hotspots: []
+        hotspots: [
+          {
+            id: 'share-result-home',
+            label: 'Home Screen',
+            tooltip: 'Home (O) to reset',
+            top: 94.0,
+            left: 42.0,
+            width: 16.5,
+            height: 5.5,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
       }
     ]
   }
@@ -484,7 +548,6 @@ const stepTracker = document.getElementById('step-tracker');
 const stepNumPill = document.getElementById('step-num-pill');
 const stepTitleText = document.getElementById('step-title-text');
 const stepBodyText = document.getElementById('step-body-text');
-const btnPrevStep = document.getElementById('btn-prev-step');
 const btnNextStep = document.getElementById('btn-next-step');
 const btnResetSim = document.getElementById('btn-reset-sim');
 const flowSpecs = document.getElementById('flow-specs');
@@ -527,21 +590,26 @@ function updateSimulator(transitionImage = true) {
     hotspots.forEach(hs => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'phone-hotspot';
+      btn.className = `phone-hotspot ${hs.isHomeIndicator ? 'hotspot-home' : ''}`;
       btn.style.top = `${hs.top}%`;
       btn.style.left = `${hs.left}%`;
       btn.style.width = `${hs.width}%`;
       btn.style.height = `${hs.height}%`;
+      if (hs.borderRadius) {
+        btn.style.borderRadius = hs.borderRadius;
+      }
       btn.setAttribute('aria-label', hs.tooltip || hs.label);
 
       const tip = document.createElement('span');
-      tip.className = 'hotspot-tooltip';
+      tip.className = `hotspot-tooltip ${hs.tooltipPosition ? `tooltip-${hs.tooltipPosition}` : ''}`.trim();
       tip.textContent = hs.tooltip || hs.label;
       btn.appendChild(tip);
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (hs.targetFlow) {
+        if (hs.action === 'home') {
+          setFlow('home', 0);
+        } else if (hs.targetFlow) {
           setFlow(hs.targetFlow, hs.targetStep || 0);
         } else if (hs.action === 'next') {
           nextStep();
@@ -621,20 +689,17 @@ function updateSimulator(transitionImage = true) {
   // 7. Update Phone Hint
   if (phoneHintText) {
     if (isHome) {
-      phoneHintText.textContent = 'Tap any glowing icon on screen or choose a flow tab above';
+      phoneHintText.textContent = 'Select any glowing icon on screen or choose a flow tab above';
     } else if (step.hint) {
       phoneHintText.textContent = step.hint;
     } else if (step.isResult) {
-      phoneHintText.textContent = 'Capture complete! Tap Home (O) on phone or try another tab';
+      phoneHintText.textContent = 'Capture complete! Select Home (O) on phone or try another tab';
     } else {
-      phoneHintText.textContent = 'Tap highlighted action on screen or click Next Step';
+      phoneHintText.textContent = 'Select highlighted action on screen or click Next Step';
     }
   }
 
   // 8. Update Controls
-  if (btnPrevStep) {
-    btnPrevStep.disabled = isHome || currentStepIndex === 0;
-  }
   if (btnNextStep) {
     if (isHome) {
       btnNextStep.innerHTML = `<span>Try OCR Flow</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
@@ -700,9 +765,6 @@ simTabs.forEach(tab => {
 });
 
 // Wire up Controls
-if (btnPrevStep) {
-  btnPrevStep.addEventListener('click', prevStep);
-}
 if (btnNextStep) {
   btnNextStep.addEventListener('click', nextStep);
 }
