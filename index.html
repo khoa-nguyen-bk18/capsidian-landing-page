@@ -40,6 +40,7 @@
                 <span>Capsidian</span>
             </a>
             <div class="nav-links">
+                <a href="#how-it-works" class="nav-link">How It Works</a>
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#privacy" class="nav-link">Privacy</a>
                 <a href="#faq" class="nav-link">FAQ</a>
@@ -101,6 +102,133 @@
                         <div class="spec-item">
                             <span class="spec-bullet" aria-hidden="true">&bull;</span>
                             <span>Pure Markdown (.md)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SEE HOW IT WORKS / INTERACTIVE SIMULATOR ═══ -->
+        <section id="how-it-works" class="how-it-works-section" aria-label="Interactive Android simulator">
+            <div class="container">
+                <div class="section-header">
+                    <div class="eyebrow reveal">
+                        <span class="status-indicator" aria-hidden="true"></span>
+                        <span>Interactive Simulator</span>
+                    </div>
+                    <h2 class="section-title reveal reveal-delay-1">See How It <span class="text-accent">Works</span></h2>
+                    <p class="section-subtitle reveal reveal-delay-2">
+                        Tap the glowing buttons on the widget or choose a flow below to test-drive Capsidian's capture speed.
+                    </p>
+                </div>
+
+                <div class="simulator-wrapper reveal reveal-delay-2">
+                    <!-- Flow Navigation Tabs -->
+                    <div class="simulator-tabs" role="tablist" aria-label="Simulator features">
+                        <button class="sim-tab active" data-flow="ocr" role="tab" aria-selected="true" aria-controls="sim-panel">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            <span>OCR Multi-Cap</span>
+                        </button>
+                        <button class="sim-tab" data-flow="append" role="tab" aria-selected="false" aria-controls="sim-panel">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Quick Append</span>
+                        </button>
+                        <button class="sim-tab" data-flow="calendar" role="tab" aria-selected="false" aria-controls="sim-panel">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+                            <span>Calendar Tasks</span>
+                        </button>
+                        <button class="sim-tab" data-flow="share" role="tab" aria-selected="false" aria-controls="sim-panel">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            <span>Universal Share</span>
+                        </button>
+                    </div>
+
+                    <div class="simulator-layout">
+                        <!-- Left: Interactive Android Phone Mockup -->
+                        <div class="simulator-phone-container">
+                            <div class="phone-chassis" id="phone-chassis">
+                                <div class="phone-speaker" aria-hidden="true"></div>
+                                <div class="phone-camera-hole" aria-hidden="true"></div>
+                                
+                                <div class="phone-screen" id="phone-screen">
+                                    <!-- Active screenshot image -->
+                                    <div class="phone-viewport">
+                                        <img id="phone-screen-img" src="/material_android/entry_point.jpg" alt="Android Phone Simulator Screen" width="1156" height="2568" loading="eager">
+                                    </div>
+
+                                    <!-- Interactive Hotspot Overlay Layer -->
+                                    <div class="phone-hotspot-layer" id="phone-hotspot-layer" aria-live="polite"></div>
+
+                                    <!-- Gloss Reflection -->
+                                    <div class="phone-screen-glare" aria-hidden="true"></div>
+
+                                    <!-- Bottom Android Nav Bar Interactivity -->
+                                    <div class="phone-nav-bar" aria-label="Phone hardware navigation">
+                                        <button type="button" class="nav-btn nav-btn-recents" id="phone-btn-recents" title="Overview" aria-label="Recent apps">
+                                            <span class="nav-icon recents-icon"></span>
+                                        </button>
+                                        <button type="button" class="nav-btn nav-btn-home" id="phone-btn-home" title="Home screen" aria-label="Return to Home Screen">
+                                            <span class="nav-icon home-icon"></span>
+                                        </button>
+                                        <button type="button" class="nav-btn nav-btn-back" id="phone-btn-back" title="Back" aria-label="Back">
+                                            <span class="nav-icon back-icon"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phone-hint">
+                                <span class="hint-dot" aria-hidden="true"></span>
+                                <span id="phone-hint-text">Tap any highlighted icon on screen or switch tabs above</span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Story Narrator & Step Controller -->
+                        <div class="simulator-info-panel" id="sim-panel" role="tabpanel">
+                            <div class="info-card">
+                                <div class="info-badge-row">
+                                    <span class="badge-feature" id="flow-badge">FEATURE 01: OCR</span>
+                                    <span class="badge-status" id="flow-status">LIVE INTERACTIVE</span>
+                                </div>
+
+                                <h3 class="info-title" id="flow-title">AI OCR Multi-Capture</h3>
+                                <p class="info-lead" id="flow-tagline">Snap text from physical books and handwritten notes directly into formatted Markdown.</p>
+
+                                <!-- Stepper Progress Tracker -->
+                                <div class="step-tracker" id="step-tracker"></div>
+
+                                <!-- Current Step Detail Box -->
+                                <div class="step-desc-card">
+                                    <div class="step-desc-header">
+                                        <span class="step-num-pill" id="step-num-pill">Step 1</span>
+                                        <span class="step-title-text" id="step-title-text">Tap Camera Icon</span>
+                                    </div>
+                                    <p class="step-body-text" id="step-body-text">
+                                        Click the camera icon on the Capsidian home widget to launch high-speed document capture.
+                                    </p>
+                                </div>
+
+                                <!-- Step Action Buttons -->
+                                <div class="simulator-controls">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btn-prev-step" disabled>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                                        <span>Back</span>
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-sm" id="btn-next-step">
+                                        <span>Next Step</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                                    </button>
+                                    <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sim" title="Return to Android Home Screen">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                                        <span>Home Screen</span>
+                                    </button>
+                                </div>
+
+                                <!-- Flow Highlights / Tech Highlights -->
+                                <div class="flow-features">
+                                    <h4 class="flow-features-title">Workflow Highlights</h4>
+                                    <ul class="flow-features-list" id="flow-specs"></ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -417,6 +545,7 @@
                 <div class="footer-col">
                     <h3 class="footer-col-title">Product</h3>
                     <ul class="footer-links-list">
+                        <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
                         <li><a href="#features" class="footer-link">Features</a></li>
                         <li><a href="#privacy" class="footer-link">Privacy</a></li>
                         <li><a href="#faq" class="footer-link">FAQ</a></li>
