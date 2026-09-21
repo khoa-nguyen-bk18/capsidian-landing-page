@@ -62,7 +62,7 @@ The landing page integrates with Firebase Analytics and Google Analytics 4 (GA4)
 To measure marketing return without compromising privacy, the site dynamically captures inbound campaign UTM tags and forwards them into Google Play's standard Install Referrer API:
 
 1. **Inbound UTM Preservation**: When visitors land via external campaigns (e.g. `https://capsidian.com/?utm_source=twitter&utm_medium=social&utm_campaign=launch`), query parameters are parsed and cached in `sessionStorage` (`capsidian_utm_data`). In-page navigation, section jumps, and reloads retain the campaign context.
-2. **Dynamic Link Referrer Enrichment**: On page load, all Google Play download anchors (`a[href*="play.google.com"]`) are automatically enriched with an encoded `&referrer=` query parameter containing the campaign UTM parameters and the specific CTA button location (`nav`, `hero`, `bottom`):
+2. **Dynamic Link Referrer Enrichment**: On page load, all Google Play download anchors (`a[href*="play.google.com"]`) are automatically enriched with an encoded `&referrer=` query parameter containing the campaign UTM parameters and the specific CTA button location (`navbar`, `hero`, `bottom_cta`):
    ```
    https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=utm_source%3Dtwitter%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch%26utm_content%3Dhero
    ```
@@ -80,7 +80,7 @@ All landing page events adhere strictly to the following telemetry schema:
 | Event Name | Category | Trigger | Key Parameters |
 | :--- | :--- | :--- | :--- |
 | `page_view` | Core Traffic | Window load / page entry | `page_title`, `page_location`, `utm_source`, `utm_medium`, `utm_campaign` |
-| `click_install` | Conversion | Click on any "Download on Google Play" button | `cta_location` (`nav`, `hero`, `bottom`), `dest_url`, `utm_source`, `utm_campaign`, `utm_medium`, `utm_content` |
+| `click_install` | Primary conversion | User clicks "Download on Google Play" button | `cta_location` (`navbar`, `hero`, `bottom_cta`), `dest_url`, `utm_source`, `utm_campaign`, `utm_medium`, `utm_content` |
 | `scroll_milestone` | Engagement | Visitor reaches 25%, 50%, 75%, 90% vertical scroll depth | `depth_percentage` (`25`, `50`, `75`, `90`) |
 | `simulator_select_feature` | Engagement | Visitor clicks an interactive simulator tab | `feature_id` (`append`, `calendar`, `ocr_multi_cap`, `share_feature`) |
 | `simulator_step_navigate` | Engagement | Visitor advances through screenshot steps in simulator | `feature_id`, `step_index` |
