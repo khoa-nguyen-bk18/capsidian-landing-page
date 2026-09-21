@@ -1,4 +1,4 @@
-import { test, describe, before, afterEach } from 'node:test';
+import { test, describe, before, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,6 +43,12 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
   before(() => {
     // Ensure fresh production build exists
     execSync('npm run build', { cwd: rootDir, stdio: 'pipe' });
+  });
+
+  beforeEach(() => {
+    originalWindow = globalThis.window;
+    originalDocument = globalThis.document;
+    originalSessionStorage = globalThis.sessionStorage;
   });
 
   afterEach(() => {
@@ -111,7 +117,11 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
   });
 
   describe('2. DOM Markup Tracking Attributes in dist/index.html', () => {
-    const distHtml = fs.readFileSync(distHtmlPath, 'utf8');
+    let distHtml = '';
+
+    before(() => {
+      distHtml = fs.readFileSync(distHtmlPath, 'utf8');
+    });
 
     test('navbar CTA contains data-track-cta="nav" and points to Google Play', () => {
       const navMatch = distHtml.match(/<a[^>]*data-track-cta=["']nav["'][^>]*>/i) ||
