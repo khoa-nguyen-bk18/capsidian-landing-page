@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAnalytics, isSupported } from 'firebase/analytics';
+import { getAnalytics, isSupported, logEvent } from 'firebase/analytics';
 
 export const firebaseConfig = {
   apiKey: "AIzaSyANQw6RbbOeg3uN72xzNv6nY0vj5c9Guy8",
@@ -21,6 +21,39 @@ const UTM_STORAGE_KEY = 'capsidian_utm_data';
 
 let firebaseApp = null;
 let analyticsInstance = null;
+let customLogger = null;
+let eventListeners = [];
+let debugMode = false;
+
+/**
+ * Enables or disables explicit debug logging mode.
+ * @param {boolean} enabled
+ */
+export function setDebugMode(enabled) {
+  debugMode = Boolean(enabled);
+}
+
+/**
+ * Checks whether development or debug mode is active.
+ * @returns {boolean}
+ */
+export function isDev() {
+  if (debugMode) return true;
+  try {
+    if (typeof import.meta !== 'undefined' && import.meta.env?.DEV) {
+      return true;
+    }
+  } catch {}
+  try {
+    if (typeof window !== 'undefined') {
+      if (window.__ANALYTICS_DEBUG__) return true;
+      if (window.location && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        return true;
+      }
+    }
+  } catch {}
+  return false;
+}
 
 /**
  * Parses UTM parameters from a query string.
@@ -41,7 +74,9 @@ export function parseUtmParams(queryString = '') {
       }
     }
   } catch (err) {
-    console.warn('[Analytics] Error parsing UTM parameters:', err);
+    if (isDev()) {
+      console.warn('[Analytics] Error parsing UTM parameters:', err);
+    }
   }
 
   return result;
@@ -81,7 +116,9 @@ export function getUtmParams() {
       }
     }
   } catch (err) {
-    console.warn('[Analytics] Error retrieving UTM parameters:', err);
+    if (isDev()) {
+      console.warn('[Analytics] Error retrieving UTM parameters:', err);
+    }
   }
 
   return {
@@ -93,42 +130,50 @@ export function getUtmParams() {
 /**
  * Formats Play Store referrer query string parameter.
  * Example return: "referrer=utm_source%3Dreddit%26utm_medium%3Dsocial..."
- * @param {string} ctaLocation - Location of CTA (e.g., 'hero', 'nav', 'bottom')
- * @param {Record<string, string>|null} [customParams] - Optional custom UTM parameters
+ * @param {string|null} [ctaLocation=null] - Location of CTA (e.g., 'hero', 'nav', 'bottom')
+ * @param {Record<string, string>|null} [customParams=null] - Optional custom UTM parameters
  * @returns {string}
  */
-export function formatPlayStoreReferrer(ctaLocation = 'unknown', customParams = null) {
+export function formatPlayStoreReferrer(ctaLocation = null, customParams = null) {
   try {
     const base = customParams !== null && customParams !== undefined ? customParams : getUtmParams();
     const source = base.utm_source || DEFAULT_UTM_PARAMS.utm_source;
     const medium = base.utm_medium || DEFAULT_UTM_PARAMS.utm_medium;
     const campaign = base.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign;
-    const content = ctaLocation || base.utm_content || 'unknown';
 
+    // Preserve base.utm_content if ctaLocation is omitted or falsy; fallback to 'unknown' only if neither exists
+    const content = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim())
+      ? ctaLocation.trim()
+      : (base.utm_content || 'unknown');
+
+    // Individual component encoding before raw referrer string assembly
     const parts = [
-      `utm_source=${source}`,
-      `utm_medium=${medium}`,
-      `utm_campaign=${campaign}`
+      `utm_source=${encodeURIComponent(source)}`,
+      `utm_medium=${encodeURIComponent(medium)}`,
+      `utm_campaign=${encodeURIComponent(campaign)}`
     ];
 
     if (base.utm_term) {
-      parts.push(`utm_term=${base.utm_term}`);
+      parts.push(`utm_term=${encodeURIComponent(base.utm_term)}`);
     }
 
     // Include any additional utm_* parameters
     for (const [key, value] of Object.entries(base)) {
       if (key.startsWith('utm_') && !['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].includes(key) && value) {
-        parts.push(`${key}=${value}`);
+        parts.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`);
       }
     }
 
-    parts.push(`utm_content=${content}`);
+    parts.push(`utm_content=${encodeURIComponent(content)}`);
 
     const rawReferrer = parts.join('&');
     return `referrer=${encodeURIComponent(rawReferrer)}`;
   } catch (err) {
-    console.warn('[Analytics] Error formatting Play Store referrer:', err);
-    return `referrer=${encodeURIComponent('utm_source=capsidian_landing_page&utm_medium=web&utm_campaign=direct&utm_content=' + ctaLocation)}`;
+    if (isDev()) {
+      console.warn('[Analytics] Error formatting Play Store referrer:', err);
+    }
+    const fallbackContent = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    return `referrer=${encodeURIComponent(`utm_source=capsidian_landing_page&utm_medium=web&utm_campaign=direct&utm_content=${encodeURIComponent(fallbackContent)}`)}`;
   }
 }
 
@@ -154,11 +199,15 @@ export function enrichPlayStoreLinks() {
           link.href = `${currentHref}${separator}${referrerStr}`;
         }
       } catch (err) {
-        console.warn('[Analytics] Failed to enrich link:', err);
+        if (isDev()) {
+          console.warn('[Analytics] Failed to enrich link:', err);
+        }
       }
     });
   } catch (err) {
-    console.warn('[Analytics] Failed to enrich Play Store links:', err);
+    if (isDev()) {
+      console.warn('[Analytics] Failed to enrich Play Store links:', err);
+    }
   }
 }
 
@@ -183,7 +232,9 @@ export async function initAnalytics() {
       analyticsInstance = getAnalytics(firebaseApp);
     }
   } catch (err) {
-    console.warn('[Analytics] Failed to initialize Firebase Analytics:', err);
+    if (isDev()) {
+      console.warn('[Analytics] Failed to initialize Firebase Analytics:', err);
+    }
   }
 
   return analyticsInstance;
@@ -195,4 +246,258 @@ export async function initAnalytics() {
  */
 export function getAnalyticsInstance() {
   return analyticsInstance;
+}
+
+/**
+ * Sets the Firebase Analytics instance (useful for testing or custom instantiation).
+ * @param {any} instance
+ */
+export function setAnalyticsInstance(instance) {
+  analyticsInstance = instance;
+}
+
+/**
+ * Sets a custom analytics logger for testing (replaces default Firebase logEvent).
+ * @param {((instance: any, eventName: string, params: Record<string, any>) => void) | null} logger
+ */
+export function setLoggerForTesting(logger) {
+  customLogger = logger;
+}
+
+/**
+ * Resets the custom logger back to the default Firebase logEvent.
+ */
+export function resetLoggerForTesting() {
+  customLogger = null;
+}
+
+/**
+ * Registers an event listener that receives all tracked analytics events.
+ * @param {(eventName: string, params: Record<string, any>) => void} listener
+ * @returns {() => void} Unsubscribe function
+ */
+export function addAnalyticsListener(listener) {
+  if (typeof listener === 'function') {
+    eventListeners.push(listener);
+  }
+  return () => {
+    eventListeners = eventListeners.filter(l => l !== listener);
+  };
+}
+
+/**
+ * Safely dispatches an event to Firebase Analytics with error boundary & dev logging.
+ * @param {string} eventName
+ * @param {Record<string, any>} [params={}]
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function logAnalyticsEvent(eventName, params = {}) {
+  try {
+    if (isDev()) {
+      console.log(`[Analytics Dev] ${eventName}`, params);
+    }
+
+    // Notify registered event listeners
+    for (const listener of eventListeners) {
+      try {
+        listener(eventName, params);
+      } catch (err) {
+        if (isDev()) {
+          console.warn('[Analytics] Event listener error:', err);
+        }
+      }
+    }
+
+    // Dispatch to Firebase Analytics
+    if (analyticsInstance) {
+      const logger = customLogger || logEvent;
+      if (typeof logger === 'function') {
+        try {
+          logger(analyticsInstance, eventName, params);
+        } catch (fbErr) {
+          if (isDev()) {
+            console.warn(`[Analytics] Error logging event "${eventName}" to Firebase:`, fbErr);
+          }
+        }
+      }
+    }
+  } catch (err) {
+    if (isDev()) {
+      console.warn(`[Analytics] Failed to log event "${eventName}":`, err);
+    }
+  }
+
+  return { eventName, params };
+}
+
+/**
+ * Tracks page view with core traffic and inbound UTM attribution parameters.
+ * Event: page_view
+ * @param {Record<string, any>} [customParams={}]
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackPageView(customParams = {}) {
+  try {
+    const utm = getUtmParams();
+    const pageTitle = (customParams && customParams.page_title) || (typeof document !== 'undefined' ? document.title : '') || '';
+    const pageLocation = (customParams && customParams.page_location) || (typeof window !== 'undefined' && window.location ? window.location.href : '') || '';
+
+    const payload = {
+      page_title: pageTitle,
+      page_location: pageLocation,
+      utm_source: (customParams && customParams.utm_source) || utm.utm_source || DEFAULT_UTM_PARAMS.utm_source,
+      utm_medium: (customParams && customParams.utm_medium) || utm.utm_medium || DEFAULT_UTM_PARAMS.utm_medium,
+      utm_campaign: (customParams && customParams.utm_campaign) || utm.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign
+    };
+
+    return logAnalyticsEvent('page_view', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackPageView:', err);
+    }
+    return { eventName: 'page_view', params: {} };
+  }
+}
+
+/**
+ * Tracks a click on any install / download CTA button with injected campaign attribution.
+ * Event: click_install
+ * @param {string} [ctaLocation='unknown'] - Location identifier ('navbar', 'hero', 'bottom_cta', etc.)
+ * @param {string} [destUrl=''] - The destination URL
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackClickInstall(ctaLocation = 'unknown', destUrl = '') {
+  try {
+    const utm = getUtmParams();
+    const location = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    const payload = {
+      cta_location: location,
+      dest_url: destUrl || '',
+      utm_source: utm.utm_source || DEFAULT_UTM_PARAMS.utm_source,
+      utm_campaign: utm.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign,
+      utm_medium: utm.utm_medium || DEFAULT_UTM_PARAMS.utm_medium,
+      utm_content: location !== 'unknown' ? location : (utm.utm_content || 'unknown')
+    };
+
+    return logAnalyticsEvent('click_install', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackClickInstall:', err);
+    }
+    return { eventName: 'click_install', params: {} };
+  }
+}
+
+/**
+ * Tracks reaching a vertical scroll milestone depth.
+ * Event: scroll_milestone
+ * @param {number} percentage - Milestone depth (25, 50, 75, 90)
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackScrollMilestone(percentage) {
+  try {
+    const depth = typeof percentage === 'number' ? percentage : parseInt(percentage, 10) || 0;
+    const payload = {
+      depth_percentage: depth
+    };
+
+    return logAnalyticsEvent('scroll_milestone', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackScrollMilestone:', err);
+    }
+    return { eventName: 'scroll_milestone', params: {} };
+  }
+}
+
+/**
+ * Tracks interaction with interactive simulator feature tabs.
+ * Event: simulator_select_feature
+ * @param {string} featureId - Identifier ('append', 'calendar', 'ocr_multi_cap', 'share_feature')
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackSimulatorFeature(featureId) {
+  try {
+    const payload = {
+      feature_id: String(featureId || '')
+    };
+
+    return logAnalyticsEvent('simulator_select_feature', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackSimulatorFeature:', err);
+    }
+    return { eventName: 'simulator_select_feature', params: {} };
+  }
+}
+
+/**
+ * Tracks navigation through feature screenshot steps in the interactive simulator.
+ * Event: simulator_step_navigate
+ * @param {string} featureId - Identifier of current feature
+ * @param {number} stepIndex - Index of the target step
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackSimulatorStep(featureId, stepIndex) {
+  try {
+    const step = typeof stepIndex === 'number' ? stepIndex : parseInt(stepIndex, 10) || 0;
+    const payload = {
+      feature_id: String(featureId || ''),
+      step_index: step
+    };
+
+    return logAnalyticsEvent('simulator_step_navigate', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackSimulatorStep:', err);
+    }
+    return { eventName: 'simulator_step_navigate', params: {} };
+  }
+}
+
+/**
+ * Tracks toggling an FAQ item accordion.
+ * Event: faq_toggle
+ * @param {string} question - FAQ question text
+ * @param {'expand' | 'collapse'} action - The toggle action performed
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackFaqToggle(question, action) {
+  try {
+    const safeAction = (action === 'expand' || action === 'collapse') ? action : (action || 'expand');
+    const payload = {
+      faq_question: String(question || ''),
+      action: safeAction
+    };
+
+    return logAnalyticsEvent('faq_toggle', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackFaqToggle:', err);
+    }
+    return { eventName: 'faq_toggle', params: {} };
+  }
+}
+
+/**
+ * Tracks clicks on outbound / external links (e.g. GitHub, Obsidian).
+ * Event: outbound_click
+ * @param {string} url - Target URL
+ * @param {string} label - Anchor link text or descriptive label
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackOutboundClick(url, label) {
+  try {
+    const payload = {
+      link_url: String(url || ''),
+      link_text: String(label || '')
+    };
+
+    return logAnalyticsEvent('outbound_click', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackOutboundClick:', err);
+    }
+    return { eventName: 'outbound_click', params: {} };
+  }
 }

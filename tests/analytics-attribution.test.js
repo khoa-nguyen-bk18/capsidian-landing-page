@@ -6,7 +6,19 @@ import {
   getUtmParams,
   enrichPlayStoreLinks,
   initAnalytics,
-  firebaseConfig
+  firebaseConfig,
+  trackPageView,
+  trackClickInstall,
+  trackScrollMilestone,
+  trackSimulatorFeature,
+  trackSimulatorStep,
+  trackFaqToggle,
+  trackOutboundClick,
+  setAnalyticsInstance,
+  setLoggerForTesting,
+  resetLoggerForTesting,
+  addAnalyticsListener,
+  setDebugMode
 } from '../src/analytics.js';
 
 describe('UTM Parameter Parsing', () => {
@@ -93,6 +105,53 @@ describe('Play Store Referrer Formatting', () => {
     assert.strictEqual(searchParams.get('utm_term'), 'pkm');
     assert.strictEqual(searchParams.get('utm_content'), 'navbar');
   });
+
+  test('preserves base.utm_content if ctaLocation is omitted or falsy', () => {
+    // When customParams has utm_content and ctaLocation is null/undefined/empty
+    const referrerWithNull = formatPlayStoreReferrer(null, {
+      utm_source: 'producthunt',
+      utm_content: 'banner_top'
+    });
+    const rawNull = decodeURIComponent(referrerWithNull.slice('referrer='.length));
+    const paramsNull = new URLSearchParams(rawNull);
+    assert.strictEqual(paramsNull.get('utm_content'), 'banner_top');
+
+    const referrerWithUndefined = formatPlayStoreReferrer(undefined, {
+      utm_content: 'footer_card'
+    });
+    const rawUndefined = decodeURIComponent(referrerWithUndefined.slice('referrer='.length));
+    const paramsUndefined = new URLSearchParams(rawUndefined);
+    assert.strictEqual(paramsUndefined.get('utm_content'), 'footer_card');
+
+    const referrerWithEmpty = formatPlayStoreReferrer('', {
+      utm_content: 'promo_inline'
+    });
+    const rawEmpty = decodeURIComponent(referrerWithEmpty.slice('referrer='.length));
+    const paramsEmpty = new URLSearchParams(rawEmpty);
+    assert.strictEqual(paramsEmpty.get('utm_content'), 'promo_inline');
+
+    // Fallback to 'unknown' only if neither ctaLocation nor base.utm_content exists
+    const referrerNoContent = formatPlayStoreReferrer(null, {});
+    const rawNoContent = decodeURIComponent(referrerNoContent.slice('referrer='.length));
+    const paramsNoContent = new URLSearchParams(rawNoContent);
+    assert.strictEqual(paramsNoContent.get('utm_content'), 'unknown');
+  });
+
+  test('encodes individual component values with special characters safely', () => {
+    const referrer = formatPlayStoreReferrer('hero cta', {
+      utm_source: 'twitter ads',
+      utm_medium: 'paid social',
+      utm_campaign: 'spring&fall=2026',
+      utm_term: 'pkm & notes'
+    });
+    const rawReferrer = decodeURIComponent(referrer.slice('referrer='.length));
+    const searchParams = new URLSearchParams(rawReferrer);
+    assert.strictEqual(searchParams.get('utm_source'), 'twitter ads');
+    assert.strictEqual(searchParams.get('utm_medium'), 'paid social');
+    assert.strictEqual(searchParams.get('utm_campaign'), 'spring&fall=2026');
+    assert.strictEqual(searchParams.get('utm_term'), 'pkm & notes');
+    assert.strictEqual(searchParams.get('utm_content'), 'hero cta');
+  });
 });
 
 describe('getUtmParams & Fail-Safe Defaults', () => {
@@ -153,3 +212,231 @@ describe('Firebase Configuration & Core Module', () => {
     });
   });
 });
+
+describe('Event Logging & Taxonomy Adherence', () => {
+  let loggedEvents = [];
+  let unsubscribe = null;
+
+  test.beforeEach(() => {
+    loggedEvents = [];
+    unsubscribe = addAnalyticsListener((name, params) => {
+      loggedEvents.push({ name, params });
+    });
+  });
+
+  test.afterEach(() => {
+    if (unsubscribe) {
+      unsubscribe();
+      unsubscribe = null;
+    }
+    resetLoggerForTesting();
+    setAnalyticsInstance(null);
+    setDebugMode(false);
+  });
+
+  test('trackPageView logs page_view event adhering strictly to taxonomy', () => {
+    trackPageView({
+      page_title: 'Capsidian - Capture with Speed',
+      page_location: 'https://capsidian.com/?utm_source=twitter&utm_medium=social&utm_campaign=launch',
+      utm_source: 'twitter',
+      utm_medium: 'social',
+      utm_campaign: 'launch'
+    });
+
+    assert.strictEqual(loggedEvents.length, 1);
+    const event = loggedEvents[0];
+    assert.strictEqual(event.name, 'page_view');
+    assert.deepStrictEqual(event.params, {
+      page_title: 'Capsidian - Capture with Speed',
+      page_location: 'https://capsidian.com/?utm_source=twitter&utm_medium=social&utm_campaign=launch',
+      utm_source: 'twitter',
+      utm_medium: 'social',
+      utm_campaign: 'launch'
+    });
+  });
+
+  test('trackPageView defaults page_title and page_location safely in Node and injects default UTMs', () => {
+    trackPageView();
+
+    assert.strictEqual(loggedEvents.length, 1);
+    const event = loggedEvents[0];
+    assert.strictEqual(event.name, 'page_view');
+    assert.strictEqual(typeof event.params.page_title, 'string');
+    assert.strictEqual(typeof event.params.page_location, 'string');
+    assert.strictEqual(event.params.utm_source, 'capsidian_landing_page');
+    assert.strictEqual(event.params.utm_medium, 'web');
+    assert.strictEqual(event.params.utm_campaign, 'direct');
+  });
+
+  test('trackClickInstall logs click_install event and automatically injects campaign parameters', () => {
+    const destUrl = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=...';
+    trackClickInstall('hero', destUrl);
+
+    assert.strictEqual(loggedEvents.length, 1);
+    const event = loggedEvents[0];
+    assert.strictEqual(event.name, 'click_install');
+    assert.deepStrictEqual(event.params, {
+      cta_location: 'hero',
+      dest_url: destUrl,
+      utm_source: 'capsidian_landing_page',
+      utm_campaign: 'direct',
+      utm_medium: 'web',
+      utm_content: 'hero'
+    });
+  });
+
+  test('trackScrollMilestone logs scroll_milestone with numeric depth_percentage', () => {
+    trackScrollMilestone(25);
+    trackScrollMilestone(50);
+    trackScrollMilestone(75);
+    trackScrollMilestone(90);
+
+    assert.strictEqual(loggedEvents.length, 4);
+    assert.deepStrictEqual(loggedEvents[0], {
+      name: 'scroll_milestone',
+      params: { depth_percentage: 25 }
+    });
+    assert.deepStrictEqual(loggedEvents[3], {
+      name: 'scroll_milestone',
+      params: { depth_percentage: 90 }
+    });
+  });
+
+  test('trackSimulatorFeature logs simulator_select_feature with feature_id', () => {
+    trackSimulatorFeature('append');
+    trackSimulatorFeature('calendar');
+
+    assert.strictEqual(loggedEvents.length, 2);
+    assert.deepStrictEqual(loggedEvents[0], {
+      name: 'simulator_select_feature',
+      params: { feature_id: 'append' }
+    });
+    assert.deepStrictEqual(loggedEvents[1], {
+      name: 'simulator_select_feature',
+      params: { feature_id: 'calendar' }
+    });
+  });
+
+  test('trackSimulatorStep logs simulator_step_navigate with feature_id and numeric step_index', () => {
+    trackSimulatorStep('append', 0);
+    trackSimulatorStep('calendar', 2);
+
+    assert.strictEqual(loggedEvents.length, 2);
+    assert.deepStrictEqual(loggedEvents[0], {
+      name: 'simulator_step_navigate',
+      params: { feature_id: 'append', step_index: 0 }
+    });
+    assert.deepStrictEqual(loggedEvents[1], {
+      name: 'simulator_step_navigate',
+      params: { feature_id: 'calendar', step_index: 2 }
+    });
+  });
+
+  test('trackFaqToggle logs faq_toggle with faq_question and valid action', () => {
+    trackFaqToggle('Is Capsidian open-source?', 'expand');
+    trackFaqToggle('Is Capsidian open-source?', 'collapse');
+
+    assert.strictEqual(loggedEvents.length, 2);
+    assert.deepStrictEqual(loggedEvents[0], {
+      name: 'faq_toggle',
+      params: {
+        faq_question: 'Is Capsidian open-source?',
+        action: 'expand'
+      }
+    });
+    assert.deepStrictEqual(loggedEvents[1], {
+      name: 'faq_toggle',
+      params: {
+        faq_question: 'Is Capsidian open-source?',
+        action: 'collapse'
+      }
+    });
+  });
+
+  test('trackOutboundClick logs outbound_click with link_url and link_text', () => {
+    trackOutboundClick('https://github.com/devindie/capsidian', 'GitHub Repository');
+
+    assert.strictEqual(loggedEvents.length, 1);
+    assert.deepStrictEqual(loggedEvents[0], {
+      name: 'outbound_click',
+      params: {
+        link_url: 'https://github.com/devindie/capsidian',
+        link_text: 'GitHub Repository'
+      }
+    });
+  });
+});
+
+describe('Ad-Blocker Resilience & Dev Diagnostics', () => {
+  test.afterEach(() => {
+    resetLoggerForTesting();
+    setAnalyticsInstance(null);
+    setDebugMode(false);
+  });
+
+  test('dispatches to Firebase logEvent when analyticsInstance is present', () => {
+    const mockInstance = { app: { options: { appId: 'test-app' } } };
+    setAnalyticsInstance(mockInstance);
+
+    const calls = [];
+    setLoggerForTesting((instance, name, params) => {
+      calls.push({ instance, name, params });
+    });
+
+    trackSimulatorFeature('share_feature');
+
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(calls[0].instance, mockInstance);
+    assert.strictEqual(calls[0].name, 'simulator_select_feature');
+    assert.deepStrictEqual(calls[0].params, { feature_id: 'share_feature' });
+  });
+
+  test('all event loggers catch SDK errors safely when Firebase logger throws (e.g. ad-blocker)', () => {
+    const mockInstance = { app: {} };
+    setAnalyticsInstance(mockInstance);
+
+    setLoggerForTesting(() => {
+      throw new Error('Blocked by client ad blocker');
+    });
+
+    assert.doesNotThrow(() => {
+      trackPageView();
+      trackClickInstall('hero', 'https://play.google.com/test');
+      trackScrollMilestone(50);
+      trackSimulatorFeature('ocr_multi_cap');
+      trackSimulatorStep('ocr_multi_cap', 1);
+      trackFaqToggle('How do I sync?', 'expand');
+      trackOutboundClick('https://obsidian.md', 'Obsidian');
+    });
+  });
+
+  test('logs warning to console in debug mode when an error occurs, without throwing', () => {
+    setDebugMode(true);
+    const mockInstance = { app: {} };
+    setAnalyticsInstance(mockInstance);
+
+    setLoggerForTesting(() => {
+      throw new Error('Simulated network error');
+    });
+
+    const warnings = [];
+    const logs = [];
+    const originalWarn = console.warn;
+    const originalLog = console.log;
+    console.warn = (...args) => warnings.push(args);
+    console.log = (...args) => logs.push(args);
+
+    try {
+      assert.doesNotThrow(() => {
+        trackClickInstall('bottom', 'https://play.google.com');
+      });
+      assert.ok(warnings.length > 0);
+      assert.ok(warnings[0].some(arg => String(arg).includes('click_install') || String(arg).includes('Simulated network error')));
+      assert.ok(logs.length > 0);
+    } finally {
+      console.warn = originalWarn;
+      console.log = originalLog;
+    }
+  });
+});
+
