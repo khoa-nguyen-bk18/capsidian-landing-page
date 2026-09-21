@@ -18,7 +18,8 @@ import {
   setLoggerForTesting,
   resetLoggerForTesting,
   addAnalyticsListener,
-  setDebugMode
+  setDebugMode,
+  getPendingEvents
 } from '../src/analytics.js';
 
 describe('UTM Parameter Parsing', () => {
@@ -438,5 +439,34 @@ describe('Ad-Blocker Resilience & Dev Diagnostics', () => {
       console.log = originalLog;
     }
   });
+
+  test('buffers events logged while analyticsInstance is null and flushes them on initialization', () => {
+    setAnalyticsInstance(null);
+    const mockInstance = { app: {} };
+    const flushedCalls = [];
+
+    setLoggerForTesting((instance, name, params) => {
+      flushedCalls.push({ instance, name, params });
+    });
+
+    // Log events before analyticsInstance is set
+    trackPageView({ page_title: 'Landing Page' });
+    trackClickInstall('hero', 'https://play.google.com/test');
+
+    // Verify events were buffered and not yet dispatched to logger
+    assert.strictEqual(flushedCalls.length, 0);
+    assert.strictEqual(getPendingEvents().length, 2);
+
+    // Initialize analyticsInstance (simulating initAnalytics completing)
+    setAnalyticsInstance(mockInstance);
+
+    // Verify buffered events were flushed to the logger
+    assert.strictEqual(flushedCalls.length, 2);
+    assert.strictEqual(flushedCalls[0].name, 'page_view');
+    assert.strictEqual(flushedCalls[1].name, 'click_install');
+    assert.strictEqual(flushedCalls[0].instance, mockInstance);
+    assert.strictEqual(getPendingEvents().length, 0);
+  });
 });
+
 

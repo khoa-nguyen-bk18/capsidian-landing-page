@@ -17,9 +17,10 @@ import {
 } from './analytics.js';
 
 // --- Analytics Initialization & Attribution ---
-initAnalytics();
+initAnalytics().then(() => {
+  trackPageView();
+});
 enrichPlayStoreLinks();
-trackPageView();
 
 // --- CTA Click Tracking ---
 document.querySelectorAll('[data-track-cta]').forEach(el => {

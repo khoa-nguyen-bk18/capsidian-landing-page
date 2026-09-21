@@ -24,6 +24,8 @@ let analyticsInstance = null;
 let customLogger = null;
 let eventListeners = [];
 let debugMode = false;
+let pendingEvents = [];
+let initPromise = null;
 
 /**
  * Enables or disables explicit debug logging mode.
@@ -212,32 +214,77 @@ export function enrichPlayStoreLinks() {
 }
 
 /**
+ * Flushes buffered analytics events to the initialized Firebase Analytics instance.
+ */
+export function flushPendingEvents() {
+  if (!analyticsInstance || pendingEvents.length === 0) return;
+  const eventsToFlush = [...pendingEvents];
+  pendingEvents = [];
+  const logger = customLogger || logEvent;
+  if (typeof logger === 'function') {
+    for (const { eventName, params } of eventsToFlush) {
+      try {
+        logger(analyticsInstance, eventName, params);
+      } catch (fbErr) {
+        if (isDev()) {
+          console.warn(`[Analytics] Error logging buffered event "${eventName}" to Firebase:`, fbErr);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Returns a copy of pending analytics events currently in the queue.
+ * @returns {Array<{ eventName: string, params: Record<string, any> }>}
+ */
+export function getPendingEvents() {
+  return [...pendingEvents];
+}
+
+/**
+ * Clears pending analytics events buffer.
+ */
+export function clearPendingEvents() {
+  pendingEvents = [];
+}
+
+/**
  * Initializes Firebase App and Analytics safely with ad-blocker resilience.
  * @returns {Promise<any>}
  */
 export async function initAnalytics() {
-  try {
-    if (typeof window === 'undefined') {
-      return null;
-    }
-
-    if (!getApps().length) {
-      firebaseApp = initializeApp(firebaseConfig);
-    } else {
-      firebaseApp = getApp();
-    }
-
-    const supported = await isSupported().catch(() => false);
-    if (supported) {
-      analyticsInstance = getAnalytics(firebaseApp);
-    }
-  } catch (err) {
-    if (isDev()) {
-      console.warn('[Analytics] Failed to initialize Firebase Analytics:', err);
-    }
+  if (initPromise) {
+    return initPromise;
   }
 
-  return analyticsInstance;
+  initPromise = (async () => {
+    try {
+      if (typeof window === 'undefined') {
+        return null;
+      }
+
+      if (!getApps().length) {
+        firebaseApp = initializeApp(firebaseConfig);
+      } else {
+        firebaseApp = getApp();
+      }
+
+      const supported = await isSupported().catch(() => false);
+      if (supported) {
+        analyticsInstance = getAnalytics(firebaseApp);
+        flushPendingEvents();
+      }
+    } catch (err) {
+      if (isDev()) {
+        console.warn('[Analytics] Failed to initialize Firebase Analytics:', err);
+      }
+    }
+
+    return analyticsInstance;
+  })();
+
+  return initPromise;
 }
 
 /**
@@ -250,10 +297,16 @@ export function getAnalyticsInstance() {
 
 /**
  * Sets the Firebase Analytics instance (useful for testing or custom instantiation).
+ * Automatically flushes pending events if instance is truthy.
  * @param {any} instance
  */
 export function setAnalyticsInstance(instance) {
   analyticsInstance = instance;
+  if (analyticsInstance) {
+    flushPendingEvents();
+  } else {
+    pendingEvents = [];
+  }
 }
 
 /**
@@ -265,10 +318,12 @@ export function setLoggerForTesting(logger) {
 }
 
 /**
- * Resets the custom logger back to the default Firebase logEvent.
+ * Resets the custom logger back to the default Firebase logEvent and clears state.
  */
 export function resetLoggerForTesting() {
   customLogger = null;
+  pendingEvents = [];
+  initPromise = null;
 }
 
 /**
@@ -287,6 +342,7 @@ export function addAnalyticsListener(listener) {
 
 /**
  * Safely dispatches an event to Firebase Analytics with error boundary & dev logging.
+ * Buffers events in pendingEvents if analyticsInstance has not finished initializing.
  * @param {string} eventName
  * @param {Record<string, any>} [params={}]
  * @returns {{ eventName: string, params: Record<string, any> }}
@@ -308,7 +364,7 @@ export function logAnalyticsEvent(eventName, params = {}) {
       }
     }
 
-    // Dispatch to Firebase Analytics
+    // Dispatch to Firebase Analytics or buffer in pendingEvents
     if (analyticsInstance) {
       const logger = customLogger || logEvent;
       if (typeof logger === 'function') {
@@ -320,6 +376,8 @@ export function logAnalyticsEvent(eventName, params = {}) {
           }
         }
       }
+    } else {
+      pendingEvents.push({ eventName, params });
     }
   } catch (err) {
     if (isDev()) {
