@@ -123,10 +123,10 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
       distHtml = fs.readFileSync(distHtmlPath, 'utf8');
     });
 
-    test('navbar CTA contains data-track-cta="nav" and points to Google Play', () => {
-      const navMatch = distHtml.match(/<a[^>]*data-track-cta=["']nav["'][^>]*>/i) ||
-                       distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']nav["'][^>]*>/i);
-      assert.ok(navMatch, 'Navbar CTA with data-track-cta="nav" must exist');
+    test('navbar CTA contains data-track-cta="navbar" and points to Google Play', () => {
+      const navMatch = distHtml.match(/<a[^>]*data-track-cta=["']navbar["'][^>]*>/i) ||
+                       distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']navbar["'][^>]*>/i);
+      assert.ok(navMatch, 'Navbar CTA with data-track-cta="navbar" must exist');
       assert.match(navMatch[0], /com\.devindie\.keepsidian/);
       assert.match(navMatch[0], /target=["']_blank["']/);
       assert.match(navMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
@@ -141,10 +141,10 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
       assert.match(heroMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
     });
 
-    test('bottom CTA contains data-track-cta="bottom" and points to Google Play', () => {
-      const bottomMatch = distHtml.match(/<a[^>]*data-track-cta=["']bottom["'][^>]*>/i) ||
-                          distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']bottom["'][^>]*>/i);
-      assert.ok(bottomMatch, 'Bottom CTA with data-track-cta="bottom" must exist');
+    test('bottom CTA contains data-track-cta="bottom_cta" and points to Google Play', () => {
+      const bottomMatch = distHtml.match(/<a[^>]*data-track-cta=["']bottom_cta["'][^>]*>/i) ||
+                          distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']bottom_cta["'][^>]*>/i);
+      assert.ok(bottomMatch, 'Bottom CTA with data-track-cta="bottom_cta" must exist');
       assert.match(bottomMatch[0], /com\.devindie\.keepsidian/);
       assert.match(bottomMatch[0], /target=["']_blank["']/);
       assert.match(bottomMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
@@ -174,7 +174,7 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
         get href() { return this._href; },
         set href(val) { this._href = val; },
         getAttribute(attr) {
-          if (attr === 'data-track-cta') return 'nav';
+          if (attr === 'data-track-cta') return 'navbar';
           if (attr === 'href') return this._href;
           return null;
         }
@@ -196,7 +196,7 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
         get href() { return this._href; },
         set href(val) { this._href = val; },
         getAttribute(attr) {
-          if (attr === 'data-track-cta') return 'bottom';
+          if (attr === 'data-track-cta') return 'bottom_cta';
           if (attr === 'href') return this._href;
           return null;
         }
@@ -228,10 +228,10 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
       assert.strictEqual(mockHeroAnchor.href, expectedHero);
 
       // Verify nav and bottom links
-      const expectedNav = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=utm_source%3Dtwitter%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch%26utm_content%3Dnav';
+      const expectedNav = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=utm_source%3Dtwitter%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch%26utm_content%3Dnavbar';
       assert.strictEqual(mockNavAnchor.href, expectedNav);
 
-      const expectedBottom = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=utm_source%3Dtwitter%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch%26utm_content%3Dbottom';
+      const expectedBottom = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=utm_source%3Dtwitter%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch%26utm_content%3Dbottom_cta';
       assert.strictEqual(mockBottomAnchor.href, expectedBottom);
 
       // Verify sessionStorage cached UTM parameters
@@ -440,7 +440,9 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
 
       assert.strictEqual(listenerLog.length, 2);
       assert.strictEqual(listenerLog[0].name, 'click_install');
+      assert.strictEqual(listenerLog[0].params.cta_location, 'navbar');
       assert.strictEqual(listenerLog[1].name, 'faq_toggle');
+      assert.strictEqual(listenerLog[1].params.action, 'collapse');
 
       unsubscribe();
       trackScrollMilestone(75);

@@ -130,9 +130,23 @@ export function getUtmParams() {
 }
 
 /**
+ * Normalizes CTA location aliases to canonical taxonomy values ('navbar', 'hero', 'bottom_cta').
+ * Maps 'nav' -> 'navbar' and 'bottom' -> 'bottom_cta'.
+ * @param {string|null} [location]
+ * @returns {string|null}
+ */
+export function normalizeCtaLocation(location) {
+  if (!location || typeof location !== 'string') return location;
+  const trimmed = location.trim();
+  if (trimmed === 'nav') return 'navbar';
+  if (trimmed === 'bottom') return 'bottom_cta';
+  return trimmed;
+}
+
+/**
  * Formats Play Store referrer query string parameter.
  * Example return: "referrer=utm_source%3Dreddit%26utm_medium%3Dsocial..."
- * @param {string|null} [ctaLocation=null] - Location of CTA (e.g., 'hero', 'nav', 'bottom')
+ * @param {string|null} [ctaLocation=null] - Location of CTA (e.g., 'hero', 'navbar', 'bottom_cta')
  * @param {Record<string, string>|null} [customParams=null] - Optional custom UTM parameters
  * @returns {string}
  */
@@ -144,9 +158,10 @@ export function formatPlayStoreReferrer(ctaLocation = null, customParams = null)
     const campaign = base.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign;
 
     // Preserve base.utm_content if ctaLocation is omitted or falsy; fallback to 'unknown' only if neither exists
-    const content = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim())
+    const rawContent = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim())
       ? ctaLocation.trim()
       : (base.utm_content || 'unknown');
+    const content = normalizeCtaLocation(rawContent);
 
     // Individual component encoding before raw referrer string assembly
     const parts = [
@@ -174,7 +189,8 @@ export function formatPlayStoreReferrer(ctaLocation = null, customParams = null)
     if (isDev()) {
       console.warn('[Analytics] Error formatting Play Store referrer:', err);
     }
-    const fallbackContent = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    const rawFallback = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    const fallbackContent = normalizeCtaLocation(rawFallback);
     return `referrer=${encodeURIComponent(`utm_source=capsidian_landing_page&utm_medium=web&utm_campaign=direct&utm_content=${encodeURIComponent(fallbackContent)}`)}`;
   }
 }
@@ -427,14 +443,15 @@ export function trackPageView(customParams = {}) {
 export function trackClickInstall(ctaLocation = 'unknown', destUrl = '') {
   try {
     const utm = getUtmParams();
-    const location = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    const rawLocation = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    const location = normalizeCtaLocation(rawLocation);
     const payload = {
       cta_location: location,
       dest_url: destUrl || '',
       utm_source: utm.utm_source || DEFAULT_UTM_PARAMS.utm_source,
       utm_campaign: utm.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign,
       utm_medium: utm.utm_medium || DEFAULT_UTM_PARAMS.utm_medium,
-      utm_content: location !== 'unknown' ? location : (utm.utm_content || 'unknown')
+      utm_content: location !== 'unknown' ? location : (utm.utm_content ? normalizeCtaLocation(utm.utm_content) : 'unknown')
     };
 
     return logAnalyticsEvent('click_install', payload);
@@ -522,7 +539,7 @@ export function trackSimulatorStep(featureId, stepIndex) {
  */
 export function trackFaqToggle(question, action) {
   try {
-    const safeAction = (action === 'expand' || action === 'collapse') ? action : (action || 'expand');
+    const safeAction = (action === 'collapse') ? 'collapse' : 'expand';
     const payload = {
       faq_question: String(question || ''),
       action: safeAction

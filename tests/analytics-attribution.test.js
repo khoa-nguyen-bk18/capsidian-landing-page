@@ -19,7 +19,8 @@ import {
   resetLoggerForTesting,
   addAnalyticsListener,
   setDebugMode,
-  getPendingEvents
+  getPendingEvents,
+  normalizeCtaLocation
 } from '../src/analytics.js';
 
 describe('UTM Parameter Parsing', () => {
@@ -105,6 +106,33 @@ describe('Play Store Referrer Formatting', () => {
     const searchParams = new URLSearchParams(rawReferrer);
     assert.strictEqual(searchParams.get('utm_term'), 'pkm');
     assert.strictEqual(searchParams.get('utm_content'), 'navbar');
+  });
+
+  test('normalizes ctaLocation aliases ("nav" -> "navbar", "bottom" -> "bottom_cta")', () => {
+    const refNav = formatPlayStoreReferrer('nav', { utm_source: 'test' });
+    const rawNav = decodeURIComponent(refNav.slice('referrer='.length));
+    assert.strictEqual(new URLSearchParams(rawNav).get('utm_content'), 'navbar');
+
+    const refBottom = formatPlayStoreReferrer('bottom', { utm_source: 'test' });
+    const rawBottom = decodeURIComponent(refBottom.slice('referrer='.length));
+    assert.strictEqual(new URLSearchParams(rawBottom).get('utm_content'), 'bottom_cta');
+
+    const refNavbar = formatPlayStoreReferrer('navbar', { utm_source: 'test' });
+    const rawNavbar = decodeURIComponent(refNavbar.slice('referrer='.length));
+    assert.strictEqual(new URLSearchParams(rawNavbar).get('utm_content'), 'navbar');
+
+    const refBottomCta = formatPlayStoreReferrer('bottom_cta', { utm_source: 'test' });
+    const rawBottomCta = decodeURIComponent(refBottomCta.slice('referrer='.length));
+    assert.strictEqual(new URLSearchParams(rawBottomCta).get('utm_content'), 'bottom_cta');
+
+    // Unit checks for normalizeCtaLocation helper
+    assert.strictEqual(normalizeCtaLocation('nav'), 'navbar');
+    assert.strictEqual(normalizeCtaLocation('bottom'), 'bottom_cta');
+    assert.strictEqual(normalizeCtaLocation('navbar'), 'navbar');
+    assert.strictEqual(normalizeCtaLocation('bottom_cta'), 'bottom_cta');
+    assert.strictEqual(normalizeCtaLocation('hero'), 'hero');
+    assert.strictEqual(normalizeCtaLocation(null), null);
+    assert.strictEqual(normalizeCtaLocation('custom_cta'), 'custom_cta');
   });
 
   test('preserves base.utm_content if ctaLocation is omitted or falsy', () => {
@@ -333,11 +361,31 @@ describe('Event Logging & Taxonomy Adherence', () => {
     });
   });
 
+  test('trackClickInstall normalizes cta_location aliases to spec taxonomy ("nav" -> "navbar", "bottom" -> "bottom_cta")', () => {
+    trackClickInstall('nav', 'https://play.google.com/test');
+    trackClickInstall('bottom', 'https://play.google.com/test');
+    trackClickInstall('navbar', 'https://play.google.com/test');
+    trackClickInstall('bottom_cta', 'https://play.google.com/test');
+
+    assert.strictEqual(loggedEvents.length, 4);
+    assert.strictEqual(loggedEvents[0].params.cta_location, 'navbar');
+    assert.strictEqual(loggedEvents[0].params.utm_content, 'navbar');
+    assert.strictEqual(loggedEvents[1].params.cta_location, 'bottom_cta');
+    assert.strictEqual(loggedEvents[1].params.utm_content, 'bottom_cta');
+    assert.strictEqual(loggedEvents[2].params.cta_location, 'navbar');
+    assert.strictEqual(loggedEvents[2].params.utm_content, 'navbar');
+    assert.strictEqual(loggedEvents[3].params.cta_location, 'bottom_cta');
+    assert.strictEqual(loggedEvents[3].params.utm_content, 'bottom_cta');
+  });
+
   test('trackFaqToggle logs faq_toggle with faq_question and valid action', () => {
     trackFaqToggle('Is Capsidian open-source?', 'expand');
     trackFaqToggle('Is Capsidian open-source?', 'collapse');
+    trackFaqToggle('Is Capsidian open-source?', 'toggle');
+    trackFaqToggle('Is Capsidian open-source?', 'open');
+    trackFaqToggle('Is Capsidian open-source?', undefined);
 
-    assert.strictEqual(loggedEvents.length, 2);
+    assert.strictEqual(loggedEvents.length, 5);
     assert.deepStrictEqual(loggedEvents[0], {
       name: 'faq_toggle',
       params: {
@@ -352,6 +400,10 @@ describe('Event Logging & Taxonomy Adherence', () => {
         action: 'collapse'
       }
     });
+    // Any truthy non-collapse or falsy value strictly normalizes to 'expand'
+    assert.strictEqual(loggedEvents[2].params.action, 'expand');
+    assert.strictEqual(loggedEvents[3].params.action, 'expand');
+    assert.strictEqual(loggedEvents[4].params.action, 'expand');
   });
 
   test('trackOutboundClick logs outbound_click with link_url and link_text', () => {
