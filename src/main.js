@@ -4,6 +4,78 @@
 
 // Import CSS for Vite pipeline
 import './style.css';
+import {
+  initAnalytics,
+  enrichPlayStoreLinks,
+  trackPageView,
+  trackClickInstall,
+  trackScrollMilestone,
+  trackSimulatorFeature,
+  trackSimulatorStep,
+  trackFaqToggle,
+  trackOutboundClick
+} from './analytics.js';
+
+// --- Analytics Initialization & Attribution ---
+initAnalytics();
+enrichPlayStoreLinks();
+trackPageView();
+
+// --- CTA Click Tracking ---
+document.querySelectorAll('[data-track-cta]').forEach(el => {
+  el.addEventListener('click', () => {
+    const ctaLocation = el.getAttribute('data-track-cta') || 'unknown';
+    const destUrl = el.href || el.getAttribute('href') || '';
+    trackClickInstall(ctaLocation, destUrl);
+  });
+});
+
+// --- Outbound Link Tracking ---
+document.querySelectorAll('a[data-track-outbound]').forEach(link => {
+  link.addEventListener('click', () => {
+    const label = link.getAttribute('data-track-outbound') || link.textContent.trim() || 'outbound';
+    trackOutboundClick(link.href, label);
+  });
+});
+
+// --- Scroll Milestone Tracking (25%, 50%, 75%, 90%) ---
+if (typeof IntersectionObserver !== 'undefined') {
+  if (document.body && getComputedStyle(document.body).position === 'static') {
+    document.body.style.position = 'relative';
+  }
+
+  const milestones = [25, 50, 75, 90];
+  const milestoneObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const pct = parseInt(entry.target.getAttribute('data-milestone'), 10);
+        if (pct) {
+          trackScrollMilestone(pct);
+          milestoneObserver.unobserve(entry.target);
+          entry.target.remove();
+        }
+      }
+    });
+  }, { threshold: 0 });
+
+  milestones.forEach(percentage => {
+    const sentinel = document.createElement('div');
+    sentinel.className = 'scroll-milestone-sentinel';
+    sentinel.setAttribute('data-milestone', String(percentage));
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.position = 'absolute';
+    sentinel.style.top = `${percentage}%`;
+    sentinel.style.left = '0';
+    sentinel.style.width = '1px';
+    sentinel.style.height = '1px';
+    sentinel.style.pointerEvents = 'none';
+    sentinel.style.visibility = 'hidden';
+    if (document.body) {
+      document.body.appendChild(sentinel);
+      milestoneObserver.observe(sentinel);
+    }
+  });
+}
 
 // Check reduced motion preference
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -66,6 +138,8 @@ faqItems.forEach(item => {
 
   questionBtn.addEventListener('click', () => {
     const isCurrentlyActive = item.classList.contains('active');
+    const questionSpan = questionBtn.querySelector('span');
+    const questionText = (questionSpan ? questionSpan.textContent : questionBtn.textContent || '').trim();
 
     // Close sibling items
     faqItems.forEach(other => {
@@ -80,9 +154,11 @@ faqItems.forEach(item => {
     if (isCurrentlyActive) {
       item.classList.remove('active');
       questionBtn.setAttribute('aria-expanded', 'false');
+      trackFaqToggle(questionText, 'collapse');
     } else {
       item.classList.add('active');
       questionBtn.setAttribute('aria-expanded', 'true');
+      trackFaqToggle(questionText, 'expand');
     }
   });
 });
@@ -610,6 +686,7 @@ function updateSimulator(transitionImage = true) {
         if (hs.action === 'home') {
           setFlow('home', 0);
         } else if (hs.targetFlow) {
+          trackSimulatorFeature(hs.targetFlow);
           setFlow(hs.targetFlow, hs.targetStep || 0);
         } else if (hs.action === 'next') {
           nextStep();
@@ -663,6 +740,7 @@ function updateSimulator(transitionImage = true) {
         `;
         item.addEventListener('click', () => {
           setFlow(currentFlowId, idx);
+          trackSimulatorStep(currentFlowId, idx);
         });
         stepTracker.appendChild(item);
       });
@@ -730,6 +808,7 @@ function setFlow(flowId, stepIndex = 0) {
 
 function nextStep() {
   if (currentFlowId === 'home') {
+    trackSimulatorFeature('ocr');
     setFlow('ocr', 0);
     return;
   }
@@ -738,10 +817,12 @@ function nextStep() {
   if (currentStepIndex < flow.steps.length - 1) {
     currentStepIndex++;
     updateSimulator(true);
+    trackSimulatorStep(currentFlowId, currentStepIndex);
   } else {
     // Restart current flow
     currentStepIndex = 0;
     updateSimulator(true);
+    trackSimulatorStep(currentFlowId, currentStepIndex);
   }
 }
 
@@ -751,6 +832,7 @@ function prevStep() {
   if (currentStepIndex > 0) {
     currentStepIndex--;
     updateSimulator(true);
+    trackSimulatorStep(currentFlowId, currentStepIndex);
   } else {
     setFlow('home', 0);
   }
@@ -760,6 +842,7 @@ function prevStep() {
 simTabs.forEach(tab => {
   tab.addEventListener('click', () => {
     const flowId = tab.dataset.flow;
+    trackSimulatorFeature(flowId);
     setFlow(flowId, 0);
   });
 });
