@@ -1,6 +1,21 @@
 {
   "hosting": {
     "public": "dist",
+    "cleanUrls": true,
+    "rewrites": [
+      {
+        "source": "/privacy",
+        "destination": "/privacy.html"
+      },
+      {
+        "source": "/terms",
+        "destination": "/terms.html"
+      },
+      {
+        "source": "/legal",
+        "destination": "/terms.html"
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
