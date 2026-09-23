@@ -352,10 +352,7 @@ git commit -m "feat: configure modular Firebase client SDK for Firestore"
                 <label for="platform" class="form-label">Platform / OS <span class="label-required">*</span></label>
                 <select id="platform" name="platform" class="form-control form-select" required>
                   <option value="iOS" selected>iOS (iPhone / iPad)</option>
-                  <option value="macOS">macOS</option>
                   <option value="Android">Android</option>
-                  <option value="Windows">Windows</option>
-                  <option value="General">General / Web</option>
                 </select>
               </div>
             </div>
