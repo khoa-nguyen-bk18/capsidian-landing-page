@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /support_tickets/{ticketId} {
+      // Public visitors can only create a ticket with valid fields and character bounds
+      allow create: if request.resource.data.keys().hasAll([
+                        'email', 'subject', 'description', 'category', 'platform', 'createdAt', 'status'
+                      ])
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() >= 5
+                    && request.resource.data.email.size() <= 120
+                    && request.resource.data.subject is string
+                    && request.resource.data.subject.size() >= 3
+                    && request.resource.data.subject.size() <= 200
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() >= 10
+                    && request.resource.data.description.size() <= 5000
+                    && request.resource.data.status == 'new';
+
+      // Disallow all public read, update, and delete operations
+      allow read, update, delete: if false;
+    }
+  }
+}
