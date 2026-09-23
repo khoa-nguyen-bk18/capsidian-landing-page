@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support & Help Center — Capsidian</title>
+  <meta name="description" content="Get help with Capsidian, report bugs, ask questions about Obsidian vault sync, or request new features.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="legal-page support-page">
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo" aria-label="Capsidian Home">
+        <svg class="logo-icon" viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <rect width="32" height="32" rx="8" fill="#7C3AED" fill-opacity="0.15"/>
+          <path d="M16 6L26 12V20L16 26L6 20V12L16 6Z" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="3" fill="#A78BFA"/>
+        </svg>
+        <span class="logo-text">Capsidian</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Support Container -->
+  <main class="support-main-content">
+    <div class="container support-grid-container">
+      
+      <!-- Left Column: Quick Help & Context -->
+      <section class="support-sidebar-panel">
+        <div class="support-header-badge">Help & Support</div>
+        <h1 class="support-title">How can we help?</h1>
+        <p class="support-subtitle">
+          Have questions about Capsidian, need help setting up your Obsidian vault sync, or encountering an issue? Let us know and we'll get back to you shortly.
+        </p>
+
+        <div class="support-info-cards">
+          <div class="support-info-card">
+            <div class="info-card-icon">⚡</div>
+            <div class="info-card-body">
+              <h4>Average Response Time</h4>
+              <p>We typically review and reply to inquiries within <strong>24 to 48 hours</strong>.</p>
+            </div>
+          </div>
+
+          <div class="support-info-card">
+            <div class="info-card-icon">🔒</div>
+            <div class="info-card-body">
+              <h4>Local-First & Private</h4>
+              <p>Your notes stay on your device or your personal Obsidian sync vault. Capsidian never reads or stores your note content.</p>
+            </div>
+          </div>
+
+          <div class="support-info-card">
+            <div class="info-card-icon">💡</div>
+            <div class="info-card-body">
+              <h4>Common Quick Fixes</h4>
+              <ul class="quick-fix-list">
+                <li>Check that Capsidian has permission to access your Obsidian folder.</li>
+                <li>Ensure you are on the latest app version from the App Store.</li>
+                <li>For widget refresh delays, verify background app refresh is enabled.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Form & Confirmation View -->
+      <section class="support-form-panel">
+        <div class="support-form-card" id="support-card">
+          
+          <!-- Active Form View -->
+          <form id="support-form" novalidate>
+            <div class="form-header">
+              <h2>Send us a message</h2>
+              <p>Fill out the form below and our team will get back to you via email.</p>
+            </div>
+
+            <!-- Error Banner -->
+            <div class="form-alert form-alert-error" id="form-error-alert" style="display: none;" role="alert"></div>
+
+            <!-- Honeypot anti-spam trap (invisible to human users) -->
+            <div class="hp-field" style="display: none !important;" aria-hidden="true">
+              <label for="website_url">Leave this empty</label>
+              <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- Name Field -->
+            <div class="form-group">
+              <label for="user_name" class="form-label">Name <span class="label-optional">(Optional)</span></label>
+              <input type="text" id="user_name" name="name" class="form-control" placeholder="e.g. Alex" maxlength="80">
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+              <label for="user_email" class="form-label">Email Address <span class="label-required">*</span></label>
+              <input type="email" id="user_email" name="email" class="form-control" placeholder="alex@example.com" required maxlength="120">
+              <div class="field-error" id="email-error"></div>
+            </div>
+
+            <!-- Category & Platform Row -->
+            <div class="form-row">
+              <div class="form-group col-half">
+                <label for="issue_category" class="form-label">Category <span class="label-required">*</span></label>
+                <select id="issue_category" name="category" class="form-control form-select" required>
+                  <option value="" disabled selected>Select category...</option>
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Obsidian Sync Issue">Obsidian Sync Issue</option>
+                  <option value="Widget Issue">Widget Issue</option>
+                  <option value="Feature Request">Feature Request</option>
+                  <option value="Account / Billing">Account / Billing</option>
+                  <option value="Other Inquiry">Other Inquiry</option>
+                </select>
+                <div class="field-error" id="category-error"></div>
+              </div>
+
+              <div class="form-group col-half">
+                <label for="platform" class="form-label">Platform / OS <span class="label-required">*</span></label>
+                <select id="platform" name="platform" class="form-control form-select" required>
+                  <option value="iOS" selected>iOS (iPhone / iPad)</option>
+                  <option value="macOS">macOS</option>
+                  <option value="Android">Android</option>
+                  <option value="Windows">Windows</option>
+                  <option value="General">General / Web</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Subject Field -->
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject <span class="label-required">*</span></label>
+              <input type="text" id="subject" name="subject" class="form-control" placeholder="Brief summary of your inquiry" required minlength="3" maxlength="200">
+              <div class="field-error" id="subject-error"></div>
+            </div>
+
+            <!-- Description Field -->
+            <div class="form-group">
+              <label for="description" class="form-label">Description <span class="label-required">*</span></label>
+              <textarea id="description" name="description" class="form-control form-textarea" rows="5" placeholder="Please describe the issue or question in detail (min. 10 characters)..." required minlength="10" maxlength="5000"></textarea>
+              <div class="textarea-footer">
+                <span class="field-error" id="description-error"></span>
+                <span class="char-count" id="char-count">0 / 5000</span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+                <span class="btn-text">Submit Request</span>
+                <span class="btn-spinner" style="display: none;">
+                  <svg class="spinner-icon" viewBox="0 0 24 24" width="18" height="18" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="32" stroke-linecap="round"/>
+                  </svg>
+                  Submitting...
+                </span>
+              </button>
+            </div>
+            <p class="form-privacy-note">
+              By submitting this form, you agree that we may contact you via email regarding this inquiry. See our <a href="/privacy" class="link-inline">Privacy Policy</a>.
+            </p>
+          </form>
+
+          <!-- Success / Confirmation State (Hidden initially) -->
+          <div id="support-success-view" class="support-success-card" style="display: none;">
+            <div class="success-icon-badge">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h2>Request Received!</h2>
+            <p class="success-intro">
+              Thank you for reaching out. We've logged your request and our support team will get back to you shortly.
+            </p>
+
+            <div class="ticket-ref-box">
+              <span class="ticket-ref-label">TICKET REFERENCE</span>
+              <span class="ticket-ref-code" id="ticket-ref-code">#CAP-000000</span>
+            </div>
+
+            <p class="success-email-info">
+              A reply will be sent to: <strong id="confirmation-email"></strong>
+            </p>
+
+            <div class="success-actions">
+              <a href="/" class="btn btn-primary">Back to Capsidian</a>
+              <button type="button" id="reset-form-btn" class="btn btn-secondary">Submit Another Request</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo">
+          <svg class="logo-icon" viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect width="32" height="32" rx="8" fill="#7C3AED" fill-opacity="0.15"/>
+            <path d="M16 6L26 12V20L16 26L6 20V12L16 6Z" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="3" fill="#A78BFA"/>
+          </svg>
+          <span class="logo-text">Capsidian</span>
+        </a>
+        <p class="footer-tagline">Capture anything in seconds. Syncs seamlessly with Obsidian.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="/#features">Features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support & Legal</h4>
+          <a href="/support">Support</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Capsidian. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/support.js"></script>
+</body>
+</html>
