@@ -1,6 +1,6 @@
 import './style.css';
 import { db } from './firebase.js';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore/lite';
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('support-form');
