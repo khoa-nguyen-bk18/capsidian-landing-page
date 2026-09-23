@@ -1,8 +1,15 @@
 {
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "hosting": {
     "public": "dist",
     "cleanUrls": true,
     "rewrites": [
+      {
+        "source": "/support",
+        "destination": "/support.html"
+      },
       {
         "source": "/privacy",
         "destination": "/privacy.html"
