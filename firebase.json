@@ -1,6 +1,28 @@
 {
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "hosting": {
     "public": "dist",
+    "cleanUrls": true,
+    "rewrites": [
+      {
+        "source": "/support",
+        "destination": "/support.html"
+      },
+      {
+        "source": "/privacy",
+        "destination": "/privacy.html"
+      },
+      {
+        "source": "/terms",
+        "destination": "/terms.html"
+      },
+      {
+        "source": "/legal",
+        "destination": "/terms.html"
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
