@@ -1,0 +1,44 @@
+# Capsidian - Extended Technical Documentation
+
+> Complete architecture overview, feature specifications, and data security guidelines for Capsidian: the local-first mobile companion for Obsidian.
+
+## Product Architecture
+
+Capsidian is designed to be an ultra-responsive companion app to Obsidian. While Obsidian is optimized for desktop PKM (Personal Knowledge Management) and complex bidirectional linking graphs, mobile capturing requires immediate sub-second access. Capsidian provides this speed through lightweight, platform-native Android and iOS widgets that read and write directly to the local vault filesystem.
+
+### Local-First Storage Architecture
+- **Android**: Utilizes the Android Storage Access Framework (SAF) or scoped directory access to directly read and write `.md` markdown files. No intermediary databases or proprietary formats are introduced.
+- **iOS**: Utilizes Apple's native App Groups and Document Picker / Security Scoped Bookmarks to access local Obsidian vaults stored in device memory or iCloud Drive.
+- **Zero Cloud Middleman**: Notes never touch Capsidian servers. All transcription, OCR, and processing occurs either completely on-device or directly through user-configured APIs.
+
+## Widget Types & Interaction Models
+
+### 1. Single Note Pin Widget
+- Displays a pinned note from the vault directly on the home screen.
+- Supports scrollable reading, live markdown preview, and one-tap opening in Obsidian.
+- Live file watching updates widget contents when modified externally.
+
+### 2. Append to Daily Note / Journal Widget
+- One-tap text input dialog on the home screen.
+- Appends quick thoughts with customizable timestamps (`## HH:mm`) to a target daily note or designated inbox file.
+
+### 3. Voice Memo & Transcription Widget
+- One-tap audio recording directly from the home screen widget.
+- Real-time on-device speech-to-text transcription.
+- Automatically saves audio attachments and embeds transcribed text into markdown.
+
+### 4. Recent Notes List Widget
+- Displays recently modified files in the vault.
+- Supports quick filtering by folder or tags.
+
+### 5. Quick Action Hub Widget
+- Multi-action compact bar providing shortcuts for new note creation, voice memos, camera OCR capture, and search.
+
+## Machine Discoverability & AI Resources
+
+- [Capsidian Home](https://capsidian.com/): Official landing page.
+- [llms.txt](https://capsidian.com/llms.txt): Core llms.txt index.
+- [Agent Resource Discovery Catalog](https://capsidian.com/.well-known/ai-catalog.json): ARD 1.0 JSON manifest.
+- [Support Center](https://capsidian.com/support.html): Bug reports and support.
+- [Privacy Policy](https://capsidian.com/privacy.html): Full privacy policy.
+- [Terms of Service](https://capsidian.com/terms.html): Terms and conditions.

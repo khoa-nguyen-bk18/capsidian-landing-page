@@ -1,0 +1,36 @@
+# Capsidian
+
+> Capsidian is a local-first mobile companion for Obsidian on Android and iOS, delivering instant native home screen widgets, quick capture, voice memos, on-device OCR, and seamless bi-directional vault sync.
+
+## Overview
+
+Capsidian bridges the gap between fast mobile capturing and long-term personal knowledge management in Obsidian. Instead of waiting for full desktop-class applications to load on mobile devices, Capsidian provides lightning-fast native widgets, system share sheet targets, voice transcription, and camera-based capture directly to local markdown vaults.
+
+Key highlights:
+- **Local-First & Private**: Direct file-system integration with Obsidian vaults via Android Storage Access Framework (SAF) and iOS Files. Zero cloud middleman, no account required, 100% on-device data ownership.
+- **Native Home Screen Widgets**: Interactive single note pins, recent notes list, quick action bars, and voice memo recording buttons.
+- **Smart Capturing**: Quick note entry, voice-to-text recording, OCR image text recognition, and YouTube/web link metadata extraction.
+- **Dual Platform Support**: Available for Android (Google Play Store) and iOS (Apple App Store / TestFlight).
+
+## Core Documentation & Links
+
+- [Capsidian Home](https://capsidian.com/): Official landing page with interactive Android and iOS widget simulators.
+- [Interactive Demo](https://capsidian.com/#interactive-demo): Hands-on web simulator testing Note, Append, Voice, and List widget modes.
+- [Features](https://capsidian.com/#features): Detailed breakdown of widgets, capture workflows, and local vault integration.
+- [How It Works](https://capsidian.com/#how-it-works): Three-step guide on connecting your mobile Obsidian vault with Capsidian.
+- [Support Center](https://capsidian.com/support.html): Contact support, submit bug reports, or request features.
+- [Privacy Policy](https://capsidian.com/privacy.html): Comprehensive privacy terms detailing our strict zero-telemetry, on-device data policy.
+- [Terms of Service](https://capsidian.com/terms.html): Terms and conditions for using Capsidian.
+- [Full LLM Documentation](https://capsidian.com/llms-full.txt): Extended technical specifications and architecture overview for AI agents.
+
+## External Resources
+
+- [Obsidian.md](https://obsidian.md/): The official Obsidian website and markdown knowledge base software.
+- [Google Play Store](https://play.google.com/store/apps/details?id=com.khoa.capsidian): Download Capsidian for Android devices.
+- [Agent Catalog](https://capsidian.com/.well-known/ai-catalog.json): Machine-readable Agent Resource Discovery (ARD) catalog.
+
+## Technical Specifications
+
+- **File Formats**: Plain text Markdown (.md) with standard YAML frontmatter support.
+- **Storage Compatibility**: Local internal storage, SD cards, and synchronized folders (Obsidian Sync, Syncthing, iCloud Drive, Nextcloud).
+- **Target OS**: Android 8.0+ (API level 26+), iOS 16.0+.

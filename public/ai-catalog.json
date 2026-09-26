@@ -1,0 +1,20 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:capsidian:companion:obsidian-mobile",
+      "displayName": "Capsidian Mobile Companion for Obsidian",
+      "type": "application/agent-card+json",
+      "url": "https://capsidian.com/llms.txt",
+      "representativeQueries": [
+        "quick capture to Obsidian mobile",
+        "Obsidian home screen widgets for Android and iOS",
+        "voice note transcription to Obsidian vault",
+        "local-first markdown companion for Obsidian"
+      ],
+      "trustManifest": {
+        "identity": "capsidian.com"
+      }
+    }
+  ]
+}
