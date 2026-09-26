@@ -1,8 +1,30 @@
 import './style.css';
 import { db } from './firebase.js';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore/lite';
+import {
+  initAnalytics,
+  enrichPlayStoreLinks,
+  trackPageView,
+  trackSupportSubmit,
+  trackSupportError,
+  trackOutboundClick
+} from './analytics.js';
+
+// Initialize analytics and enrich links
+initAnalytics();
+enrichPlayStoreLinks();
+trackPageView({ page_title: 'Capsidian Support & Help Center' });
+
+// Track outbound links
+document.querySelectorAll('a[data-track-outbound]').forEach(link => {
+  link.addEventListener('click', () => {
+    const label = link.getAttribute('data-track-outbound') || link.textContent.trim() || 'outbound';
+    trackOutboundClick(link.href, label);
+  });
+});
 
 document.addEventListener('DOMContentLoaded', () => {
+
   const form = document.getElementById('support-form');
   const successView = document.getElementById('support-success-view');
   const submitBtn = document.getElementById('submit-btn');
@@ -146,6 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (!validateForm(payload)) {
+      trackSupportError('validation', 'form_fields_invalid');
       return;
     }
 
@@ -170,10 +193,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       localStorage.setItem(COOLDOWN_KEY, Date.now().toString());
       const ticketId = generateTicketCode(ticketRef.id);
+      trackSupportSubmit(payload.category, payload.platform);
       displaySuccess(ticketId, payload.email);
 
     } catch (err) {
       console.error('Support ticket submission error:', err);
+      trackSupportError('network', err?.message || 'submission_failed');
       showGlobalError('Could not send your message. Please check your internet connection or try again.');
     } finally {
       submitBtn.disabled = false;

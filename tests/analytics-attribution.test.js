@@ -14,6 +14,10 @@ import {
   trackSimulatorStep,
   trackFaqToggle,
   trackOutboundClick,
+  trackSimulatorPlatform,
+  trackSimulatorFlowComplete,
+  trackSupportSubmit,
+  trackSupportError,
   setAnalyticsInstance,
   setLoggerForTesting,
   resetLoggerForTesting,
@@ -518,6 +522,58 @@ describe('Ad-Blocker Resilience & Dev Diagnostics', () => {
     assert.strictEqual(flushedCalls[1].name, 'click_install');
     assert.strictEqual(flushedCalls[0].instance, mockInstance);
     assert.strictEqual(getPendingEvents().length, 0);
+  });
+
+  test('trackSimulatorPlatform logs simulator_platform_switch with platform', () => {
+    const received = [];
+    const unsubscribe = addAnalyticsListener((name, params) => {
+      received.push({ name, params });
+    });
+    try {
+      trackSimulatorPlatform('ios');
+      assert.strictEqual(received.length, 1);
+      assert.strictEqual(received[0].name, 'simulator_platform_switch');
+      assert.strictEqual(received[0].params.platform, 'ios');
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  test('trackSimulatorFlowComplete logs simulator_flow_complete with feature_id and platform', () => {
+    const received = [];
+    const unsubscribe = addAnalyticsListener((name, params) => {
+      received.push({ name, params });
+    });
+    try {
+      trackSimulatorFlowComplete('ocr', 'ios');
+      assert.strictEqual(received.length, 1);
+      assert.strictEqual(received[0].name, 'simulator_flow_complete');
+      assert.strictEqual(received[0].params.feature_id, 'ocr');
+      assert.strictEqual(received[0].params.platform, 'ios');
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  test('trackSupportSubmit and trackSupportError log correctly', () => {
+    const received = [];
+    const unsubscribe = addAnalyticsListener((name, params) => {
+      received.push({ name, params });
+    });
+    try {
+      trackSupportSubmit('sync_issues', 'ios');
+      trackSupportError('validation', 'form_fields_invalid');
+      assert.strictEqual(received.length, 2);
+      assert.strictEqual(received[0].name, 'support_form_submit');
+      assert.strictEqual(received[0].params.category, 'sync_issues');
+      assert.strictEqual(received[0].params.platform, 'ios');
+
+      assert.strictEqual(received[1].name, 'support_form_error');
+      assert.strictEqual(received[1].params.error_type, 'validation');
+      assert.strictEqual(received[1].params.details, 'form_fields_invalid');
+    } finally {
+      unsubscribe();
+    }
   });
 });
 

@@ -13,7 +13,9 @@ import {
   trackSimulatorFeature,
   trackSimulatorStep,
   trackFaqToggle,
-  trackOutboundClick
+  trackOutboundClick,
+  trackSimulatorPlatform,
+  trackSimulatorFlowComplete
 } from './analytics.js';
 
 // --- Analytics Initialization & Attribution ---
@@ -243,10 +245,25 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ═══════════════════════════════════════════
-// Interactive Android Phone Simulator Engine
+// Interactive Multi-Platform Phone Simulator
 // ═══════════════════════════════════════════
 
-const SIM_CONFIG = {
+export function detectPlatform() {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+    return 'android';
+  }
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || 
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) return 'ios';
+
+  const isAndroid = /Android/i.test(ua);
+  if (isAndroid) return 'android';
+
+  return 'android';
+}
+
+export const SIM_CONFIG_ANDROID = {
   home: {
     id: 'home',
     title: 'Android Home Screen',
@@ -259,7 +276,7 @@ const SIM_CONFIG = {
     ],
     stepTitle: 'Interact with the Widget',
     stepDesc: 'Click any pulsing hotspot on the widget pill or the YouTube app to test drive a live capture flow.',
-    image: '/material_android/entry_point.jpg',
+    image: '/material_android/entry_point.webp',
     hotspots: [
       {
         id: 'hotspot-ocr',
@@ -327,7 +344,7 @@ const SIM_CONFIG = {
         label: 'Capture',
         title: 'Camera Viewfinder',
         desc: "Point your phone at any page or whiteboard. Capsidian detects borders and aligns text automatically. Select 'OK' to proceed.",
-        image: '/material_android/ocr_mutli_cap/orc_multi_cap_1.jpg',
+        image: '/material_android/ocr_mutli_cap/orc_multi_cap_1.webp',
         hint: "Select the highlighted 'OK' button on the camera screen",
         hotspots: [
           {
@@ -346,7 +363,7 @@ const SIM_CONFIG = {
         label: 'Review',
         title: 'Batch Multi-Capture Review',
         desc: "Review thumbnails in the multi-capture drawer. You can add more pages or select 'Save' to process the entire batch into Obsidian.",
-        image: '/material_android/ocr_mutli_cap/ocr_multi_cap_2.jpg',
+        image: '/material_android/ocr_mutli_cap/ocr_multi_cap_2.webp',
         hint: "Select the highlighted 'Save' button to generate note",
         hotspots: [
           {
@@ -365,7 +382,7 @@ const SIM_CONFIG = {
         label: 'Result',
         title: 'Instant Markdown Note in Vault',
         desc: 'Your note is saved in Obsidian containing the embedded source image and pristine, editable Markdown text.',
-        image: '/material_android/ocr_mutli_cap/ocr_mutli_cap_result.jpg',
+        image: '/material_android/ocr_mutli_cap/ocr_mutli_cap_result.webp',
         hint: 'Result created! Glowing Home (O) icon returns home',
         isResult: true,
         hotspots: [
@@ -400,7 +417,7 @@ const SIM_CONFIG = {
         label: 'Input',
         title: 'Quick Capture Sheet',
         desc: "Paste text or dictate your idea. Select whether to append first or last, choose callout styling, then select 'Append Note'.",
-        image: '/material_android/append/append_cap_step_1.jpg',
+        image: '/material_android/append/append_cap_step_1.webp',
         hint: "Select the highlighted 'Append Note' button",
         hotspots: [
           {
@@ -419,7 +436,7 @@ const SIM_CONFIG = {
         label: 'Result',
         title: 'Appended Directly into Vault',
         desc: 'The snippet is safely written to your chosen note. No vault load time, no sync conflicts.',
-        image: '/material_android/append/append_result.jpg',
+        image: '/material_android/append/append_result.webp',
         hint: 'Note appended in vault! Glowing Home (O) icon returns home',
         isResult: true,
         hotspots: [
@@ -454,7 +471,7 @@ const SIM_CONFIG = {
         label: 'Schedule',
         title: 'Natural Language Task Input',
         desc: "Type 'meeting with client at tmr 2pm'. Capsidian parses 'Wed, Sept 9, 2026 at 2:00 pm' automatically. Select 'Create Task'.",
-        image: '/material_android/calendar/calendar_cap_step_1.jpg',
+        image: '/material_android/calendar/calendar_cap_step_1.webp',
         hint: "Select the highlighted 'Create Task' button",
         hotspots: [
           {
@@ -473,7 +490,7 @@ const SIM_CONFIG = {
         label: 'Calendar',
         title: 'System Calendar Event Created',
         desc: 'A real event is created in your Android system calendar (Google Calendar / Samsung Calendar) with reminder alerts.',
-        image: '/material_android/calendar/calendar_cap_result.jpg',
+        image: '/material_android/calendar/calendar_cap_result.webp',
         hint: 'Select the screen to view the synced task in Obsidian, or Home (O) to reset',
         hotspots: [
           {
@@ -503,7 +520,7 @@ const SIM_CONFIG = {
         label: 'Vault Task',
         title: 'Markdown Task in Daily Note',
         desc: 'Your Daily Note in Obsidian receives an interactive checklist item with standardized ISO datetime tag.',
-        image: '/material_android/calendar/calendar_cap_result_2.jpg',
+        image: '/material_android/calendar/calendar_cap_result_2.webp',
         hint: 'Task synced! Glowing Home (O) icon returns home',
         isResult: true,
         hotspots: [
@@ -538,7 +555,7 @@ const SIM_CONFIG = {
         label: 'Share',
         title: 'Android Share Sheet',
         desc: "In YouTube or any app, share to 'Capsidian' for instant background capture.",
-        image: '/material_android/share_feature/share_step_1.jpg',
+        image: '/material_android/share_feature/share_step_1.webp',
         hint: "Select the highlighted 'Capsidian' icon in the share sheet",
         hotspots: [
           {
@@ -557,7 +574,7 @@ const SIM_CONFIG = {
         label: 'Notification',
         title: 'Instant Background Capture',
         desc: "Capsidian processes the link silently, downloading metadata and notifying you in the Android notification shade.",
-        image: '/material_android/share_feature/share_img_cap_step_2.jpg',
+        image: '/material_android/share_feature/share_img_cap_step_2.webp',
         hint: 'Select the Clip Saved notification card',
         hotspots: [
           {
@@ -576,7 +593,7 @@ const SIM_CONFIG = {
         label: 'Result',
         title: 'Rich Media Note in Vault',
         desc: 'Your note is ready in Obsidian with video title, high-res thumbnail, link, and full video description.',
-        image: '/material_android/share_feature/share_img_cap_result.jpg',
+        image: '/material_android/share_feature/share_img_cap_result.webp',
         hint: 'Rich clip saved! Glowing Home (O) icon returns home',
         isResult: true,
         hotspots: [
@@ -598,30 +615,466 @@ const SIM_CONFIG = {
   }
 };
 
+export const SIM_CONFIG_IOS = {
+  home: {
+    id: 'home',
+    title: 'iOS Home Screen',
+    badge: 'ENTRY POINT',
+    tagline: 'The Capsidian widget lives on your iOS home screen for instant zero-launch capture.',
+    specs: [
+      'Interactive iOS Home Screen widget',
+      'One-tap triggers for OCR, Append, Tasks, and Voice',
+      'Instant lock & home screen note capture'
+    ],
+    stepTitle: 'Interact with the iOS Widget',
+    stepDesc: 'Click any pulsing hotspot on the widget header buttons to test drive a live iOS capture flow.',
+    image: '/material_ios/entry_point.webp',
+    hotspots: [
+      {
+        id: 'ios-hotspot-voice',
+        label: 'Voice Note',
+        top: 11.0,
+        left: 29.7,
+        width: 8.0,
+        height: 3.6,
+        borderRadius: '999px',
+        targetFlow: 'voice',
+        targetStep: 0
+      },
+      {
+        id: 'ios-hotspot-ocr-scan',
+        label: 'OCR Scan',
+        top: 11.0,
+        left: 39.0,
+        width: 8.0,
+        height: 3.6,
+        borderRadius: '999px',
+        targetFlow: 'ocr',
+        targetStep: 0
+      },
+      {
+        id: 'ios-hotspot-ocr-camera',
+        label: 'Camera OCR',
+        top: 11.0,
+        left: 48.3,
+        width: 8.0,
+        height: 3.6,
+        borderRadius: '999px',
+        targetFlow: 'ocr',
+        targetStep: 0
+      },
+      {
+        id: 'ios-hotspot-task',
+        label: 'Calendar & Task',
+        top: 11.0,
+        left: 57.6,
+        width: 8.0,
+        height: 3.6,
+        borderRadius: '999px',
+        targetFlow: 'task',
+        targetStep: 0
+      },
+      {
+        id: 'ios-hotspot-append',
+        label: 'Quick Append',
+        top: 11.0,
+        left: 67.0,
+        width: 8.0,
+        height: 3.6,
+        borderRadius: '999px',
+        targetFlow: 'append',
+        targetStep: 0
+      }
+    ]
+  },
+  ocr: {
+    id: 'ocr',
+    title: 'AI OCR Multi-Capture',
+    badge: 'FEATURE 01: OCR MULTI-CAP',
+    tagline: 'Snap text from physical books and handwritten notes directly into formatted Markdown.',
+    specs: [
+      'Multi-page batch capture (up to 10 pages per scan)',
+      'High-accuracy on-device Apple Vision OCR',
+      'Auto-embeds source photo & formatted Markdown in Obsidian'
+    ],
+    steps: [
+      {
+        label: 'Capture',
+        title: 'iOS Camera Viewfinder',
+        desc: "Point your iPhone at books, whiteboards, or receipts. Tap the shutter to capture text cleanly.",
+        image: '/material_ios/ocr/ios-ocr-step-1.webp',
+        hint: 'Tap the circular shutter button to capture',
+        hotspots: [
+          {
+            id: 'ios-ocr-shutter',
+            tooltip: 'Snap Photo',
+            top: 81.5,
+            left: 40.5,
+            width: 19.0,
+            height: 9.0,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Extract',
+        title: 'Instant Text Extraction',
+        desc: "Capsidian runs on-device OCR, extracting text while preserving paragraph breaks. Tap 'Add to batch' to queue.",
+        image: '/material_ios/ocr/ios-ocr-step-2.webp',
+        hint: "Tap the highlighted 'Add to batch' button",
+        hotspots: [
+          {
+            id: 'ios-ocr-add-batch',
+            tooltip: 'Add to batch',
+            top: 87.5,
+            left: 5.0,
+            width: 90.0,
+            height: 5.5,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Batch',
+        title: 'Batch Multi-Capture Drawer',
+        desc: "Add multiple pages to your batch or tap 'Save' to compile the complete document into your Obsidian vault.",
+        image: '/material_ios/ocr/ocr-step-3.webp',
+        hint: "Tap the highlighted 'Save' button to save to vault",
+        hotspots: [
+          {
+            id: 'ios-ocr-save',
+            tooltip: 'Save',
+            top: 87.5,
+            left: 51.0,
+            width: 44.0,
+            height: 5.5,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Result',
+        title: 'Formatted Markdown in Vault',
+        desc: 'Your note is saved in Obsidian with crisp text and source images. No cloud server involved.',
+        image: '/material_ios/ocr/ocr-final.webp',
+        hint: 'Saved to vault! Tap bottom Home bar to return home',
+        isResult: true,
+        hotspots: [
+          {
+            id: 'ios-ocr-result-home',
+            label: 'Home Bar',
+            tooltip: 'Tap Home bar to reset',
+            top: 96.5,
+            left: 28.0,
+            width: 44.0,
+            height: 3.0,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
+      }
+    ]
+  },
+  append: {
+    id: 'append',
+    title: 'Instant Quick Append',
+    badge: 'FEATURE 02: QUICK APPEND',
+    tagline: 'Append fleeting thoughts directly to your daily note without launching Obsidian.',
+    specs: [
+      'Zero vault startup wait time',
+      'Append to start or end of note',
+      'Local-first background sync'
+    ],
+    steps: [
+      {
+        label: 'Input',
+        title: 'iOS Quick Capture Sheet',
+        desc: "Type or dictate thoughts instantly. Choose 'End of note' or 'Start of note' and tap 'Save'.",
+        image: '/material_ios/append/append-step-1.webp',
+        hint: "Tap the highlighted 'Save' button",
+        hotspots: [
+          {
+            id: 'ios-append-save',
+            tooltip: 'Save',
+            top: 47.0,
+            left: 5.0,
+            width: 90.0,
+            height: 5.2,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Result',
+        title: 'Appended Directly into Vault',
+        desc: 'The snippet is safely written to your daily note in Obsidian without sync conflicts.',
+        image: '/material_ios/append/append-final.webp',
+        hint: 'Note appended in vault! Tap bottom Home bar to reset',
+        isResult: true,
+        hotspots: [
+          {
+            id: 'ios-append-result-home',
+            label: 'Home Bar',
+            tooltip: 'Tap Home bar to reset',
+            top: 96.5,
+            left: 28.0,
+            width: 44.0,
+            height: 3.0,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
+      }
+    ]
+  },
+  task: {
+    id: 'task',
+    title: 'Task & iOS Calendar Sync',
+    badge: 'FEATURE 03: CALENDAR & TASKS',
+    tagline: 'Turn natural language reminders into Apple Calendar events and Obsidian checklist tasks in one step.',
+    specs: [
+      'Natural language date parsing (e.g. "work tomorrow at 6am")',
+      'Creates native Apple Calendar reminders',
+      'Appends interactive markdown checkbox to Today\'s Note'
+    ],
+    steps: [
+      {
+        label: 'Schedule',
+        title: 'Natural Language Task Input',
+        desc: "Type 'work tomorrow at 6am'. Capsidian understands date and time automatically. Tap 'Save'.",
+        image: '/material_ios/task/task-step-1.webp',
+        hint: "Tap the highlighted 'Save' button",
+        hotspots: [
+          {
+            id: 'ios-task-save',
+            tooltip: 'Save',
+            top: 47.0,
+            left: 5.0,
+            width: 90.0,
+            height: 5.2,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Calendar',
+        title: 'Apple Calendar Event Created',
+        desc: 'A scheduled event is instantly created in iOS Calendar with system alarm notifications.',
+        image: '/material_ios/task/task-step-2.webp',
+        hint: 'Tap the screen to view the synced task in Obsidian',
+        hotspots: [
+          {
+            id: 'ios-task-to-obs',
+            tooltip: 'View Obsidian task',
+            top: 15.0,
+            left: 5.0,
+            width: 90.0,
+            height: 70.0,
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Vault Task',
+        title: 'Markdown Task in Daily Note',
+        desc: 'Your Daily Note receives a standardized ISO timestamped Markdown checklist item.',
+        image: '/material_ios/task/task-final.webp',
+        hint: 'Task synced! Tap bottom Home bar to reset',
+        isResult: true,
+        hotspots: [
+          {
+            id: 'ios-task-result-home',
+            label: 'Home Bar',
+            tooltip: 'Tap Home bar to reset',
+            top: 96.5,
+            left: 28.0,
+            width: 44.0,
+            height: 3.0,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
+      }
+    ]
+  },
+  voice: {
+    id: 'voice',
+    title: 'Voice Note (Speech-to-Text)',
+    badge: 'FEATURE 04: SPEECH-TO-TEXT',
+    tagline: 'Record thoughts hands-free with on-device transcription and embedded audio playback.',
+    specs: [
+      'Instant speech-to-text transcription',
+      'Embeds playable audio and formatted transcript',
+      'Categorized into styled voice callout blocks'
+    ],
+    steps: [
+      {
+        label: 'Record',
+        title: 'Speech-to-Text Recording',
+        desc: "Speak naturally. Capsidian streams live transcription as you talk. Tap 'Stop' when finished.",
+        image: '/material_ios/voice/voice-step-1.webp',
+        hint: "Tap the highlighted 'Stop' button",
+        hotspots: [
+          {
+            id: 'ios-voice-stop',
+            tooltip: 'Stop Recording',
+            top: 19.5,
+            left: 5.0,
+            width: 90.0,
+            height: 5.2,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Review',
+        title: 'Transcription Review',
+        desc: "Review the transcribed text. You can add more speech or tap 'Save' to write directly to your vault.",
+        image: '/material_ios/voice/voice-step-2.webp',
+        hint: "Tap the highlighted 'Save' button",
+        hotspots: [
+          {
+            id: 'ios-voice-save',
+            tooltip: 'Save to Vault',
+            top: 87.5,
+            left: 5.0,
+            width: 90.0,
+            height: 5.2,
+            borderRadius: '999px',
+            action: 'next'
+          }
+        ]
+      },
+      {
+        label: 'Result',
+        title: 'Voice Note with Player in Vault',
+        desc: 'Your daily note contains a custom Obsidian callout with audio playback and full transcription.',
+        image: '/material_ios/voice/voice-final.webp',
+        hint: 'Voice note saved! Tap bottom Home bar to reset',
+        isResult: true,
+        hotspots: [
+          {
+            id: 'ios-voice-result-home',
+            label: 'Home Bar',
+            tooltip: 'Tap Home bar to reset',
+            top: 96.5,
+            left: 28.0,
+            width: 44.0,
+            height: 3.0,
+            borderRadius: '999px',
+            isHomeIndicator: true,
+            action: 'home'
+          }
+        ]
+      }
+    ]
+  }
+};
+
+export const SIM_CONFIG = SIM_CONFIG_ANDROID;
+
+const TAB_ICONS = {
+  camera: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  append: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  calendar: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>`,
+  share: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
+  mic: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`
+};
+
+export const TABS_CONFIG = {
+  android: [
+    { flow: 'ocr', label: 'OCR Multi-Cap', icon: 'camera' },
+    { flow: 'append', label: 'Quick Append', icon: 'append' },
+    { flow: 'calendar', label: 'Calendar Tasks', icon: 'calendar' },
+    { flow: 'share', label: 'Universal Share', icon: 'share' }
+  ],
+  ios: [
+    { flow: 'ocr', label: 'OCR Multi-Cap', icon: 'camera' },
+    { flow: 'append', label: 'Quick Append', icon: 'append' },
+    { flow: 'task', label: 'Calendar Tasks', icon: 'calendar' },
+    { flow: 'voice', label: 'Voice Note', icon: 'mic' }
+  ]
+};
+
 // Simulator State
+let currentPlatform = detectPlatform();
 let currentFlowId = 'home';
 let currentStepIndex = 0;
 
-// Preload simulator images for zero-lag interaction
+// Preload simulator images on idle for zero-lag interaction
 const allSimulatorImages = [
-  '/material_android/entry_point.jpg',
-  '/material_android/ocr_mutli_cap/orc_multi_cap_1.jpg',
-  '/material_android/ocr_mutli_cap/ocr_multi_cap_2.jpg',
-  '/material_android/ocr_mutli_cap/ocr_mutli_cap_result.jpg',
-  '/material_android/append/append_cap_step_1.jpg',
-  '/material_android/append/append_result.jpg',
-  '/material_android/calendar/calendar_cap_step_1.jpg',
-  '/material_android/calendar/calendar_cap_result.jpg',
-  '/material_android/calendar/calendar_cap_result_2.jpg',
-  '/material_android/share_feature/share_step_1.jpg',
-  '/material_android/share_feature/share_img_cap_step_2.jpg',
-  '/material_android/share_feature/share_img_cap_result.jpg'
+  // Android
+  '/material_android/entry_point.webp',
+  '/material_android/ocr_mutli_cap/orc_multi_cap_1.webp',
+  '/material_android/ocr_mutli_cap/ocr_multi_cap_2.webp',
+  '/material_android/ocr_mutli_cap/ocr_mutli_cap_result.webp',
+  '/material_android/append/append_cap_step_1.webp',
+  '/material_android/append/append_result.webp',
+  '/material_android/calendar/calendar_cap_step_1.webp',
+  '/material_android/calendar/calendar_cap_result.webp',
+  '/material_android/calendar/calendar_cap_result_2.webp',
+  '/material_android/share_feature/share_step_1.webp',
+  '/material_android/share_feature/share_img_cap_step_2.webp',
+  '/material_android/share_feature/share_img_cap_result.webp',
+  // iOS
+  '/material_ios/entry_point.webp',
+  '/material_ios/ocr/ios-ocr-step-1.webp',
+  '/material_ios/ocr/ios-ocr-step-2.webp',
+  '/material_ios/ocr/ocr-step-3.webp',
+  '/material_ios/ocr/ocr-final.webp',
+  '/material_ios/append/append-step-1.webp',
+  '/material_ios/append/append-final.webp',
+  '/material_ios/task/task-step-1.webp',
+  '/material_ios/task/task-step-2.webp',
+  '/material_ios/task/task-final.webp',
+  '/material_ios/voice/voice-step-1.webp',
+  '/material_ios/voice/voice-step-2.webp',
+  '/material_ios/voice/voice-final.webp'
 ];
 
-allSimulatorImages.forEach(src => {
-  const img = new Image();
-  img.src = src;
-});
+let preloadedSimImages = false;
+function preloadSimulatorImages() {
+  if (preloadedSimImages || typeof window === 'undefined') return;
+  preloadedSimImages = true;
+  allSimulatorImages.forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
+if (typeof window !== 'undefined') {
+  const triggerPreload = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => preloadSimulatorImages(), { timeout: 2500 });
+    } else {
+      setTimeout(preloadSimulatorImages, 500);
+    }
+  };
+
+  const simSection = document.getElementById('interactive-demo');
+  if (simSection && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        triggerPreload();
+        observer.disconnect();
+      }
+    }, { rootMargin: '600px' });
+    observer.observe(simSection);
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(triggerPreload, 3000);
+    });
+  }
+}
 
 // Simulator Elements
 const phoneScreenImg = document.getElementById('phone-screen-img');
@@ -638,20 +1091,82 @@ const stepBodyText = document.getElementById('step-body-text');
 const btnNextStep = document.getElementById('btn-next-step');
 const btnResetSim = document.getElementById('btn-reset-sim');
 const flowSpecs = document.getElementById('flow-specs');
-const simTabs = document.querySelectorAll('.sim-tab');
 const phoneBtnHome = document.getElementById('phone-btn-home');
 const phoneBtnBack = document.getElementById('phone-btn-back');
 const phoneBtnRecents = document.getElementById('phone-btn-recents');
+const phoneIosHomeBar = document.getElementById('phone-ios-home-bar');
+
+function getActiveSimConfig() {
+  return currentPlatform === 'ios' ? SIM_CONFIG_IOS : SIM_CONFIG_ANDROID;
+}
+
+function renderSimulatorTabs() {
+  const tabsContainer = document.getElementById('simulator-tabs');
+  if (!tabsContainer) return;
+  tabsContainer.innerHTML = '';
+  
+  const tabsList = TABS_CONFIG[currentPlatform] || TABS_CONFIG.android;
+  tabsList.forEach(tabItem => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `sim-tab ${currentFlowId === tabItem.flow ? 'active' : ''}`;
+    btn.dataset.flow = tabItem.flow;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', currentFlowId === tabItem.flow ? 'true' : 'false');
+    btn.setAttribute('aria-controls', 'sim-panel');
+    btn.innerHTML = `${TAB_ICONS[tabItem.icon] || ''}<span>${tabItem.label}</span>`;
+    
+    btn.addEventListener('click', () => {
+      trackSimulatorFeature(tabItem.flow);
+      setFlow(tabItem.flow, 0);
+    });
+    tabsContainer.appendChild(btn);
+  });
+}
+
+export function setPlatform(platform) {
+  if (platform !== 'android' && platform !== 'ios') return;
+  const prevPlatform = currentPlatform;
+  currentPlatform = platform;
+  if (prevPlatform !== platform) {
+    trackSimulatorPlatform(platform);
+  }
+
+  // Update switcher toggle buttons
+  const toggleButtons = document.querySelectorAll('[data-platform-btn]');
+  toggleButtons.forEach(btn => {
+    const isActive = btn.dataset.platformBtn === platform;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+  });
+
+  // Update phone chassis class
+  const phoneChassis = document.getElementById('phone-chassis');
+  if (phoneChassis) {
+    phoneChassis.classList.remove('platform-android', 'platform-ios');
+    phoneChassis.classList.add(`platform-${platform}`);
+  }
+
+  // Update tabs
+  renderSimulatorTabs();
+
+  // Reset to home view of the chosen platform
+  setFlow('home', 0);
+}
 
 function updateSimulator(transitionImage = true) {
   const isHome = currentFlowId === 'home';
-  const flow = SIM_CONFIG[currentFlowId];
+  const config = getActiveSimConfig();
+  const flow = config[currentFlowId];
+  if (!flow) return;
+
   const step = isHome ? null : flow.steps[currentStepIndex];
   const imgSrc = isHome ? flow.image : step.image;
   const hotspots = isHome ? flow.hotspots : step.hotspots;
 
   // 1. Update tabs active state
-  simTabs.forEach(tab => {
+  const tabs = document.querySelectorAll('.sim-tab');
+  tabs.forEach(tab => {
     const tabFlow = tab.dataset.flow;
     const isActive = !isHome && tabFlow === currentFlowId;
     tab.classList.toggle('active', isActive);
@@ -685,12 +1200,14 @@ function updateSimulator(transitionImage = true) {
       if (hs.borderRadius) {
         btn.style.borderRadius = hs.borderRadius;
       }
-      btn.setAttribute('aria-label', hs.tooltip || hs.label);
+      btn.setAttribute('aria-label', hs.label || hs.tooltip || 'Interactive area');
 
-      const tip = document.createElement('span');
-      tip.className = `hotspot-tooltip ${hs.tooltipPosition ? `tooltip-${hs.tooltipPosition}` : ''}`.trim();
-      tip.textContent = hs.tooltip || hs.label;
-      btn.appendChild(tip);
+      if (hs.tooltip) {
+        const tip = document.createElement('span');
+        tip.className = `hotspot-tooltip ${hs.tooltipPosition ? `tooltip-${hs.tooltipPosition}` : ''}`.trim();
+        tip.textContent = hs.tooltip;
+        btn.appendChild(tip);
+      }
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -714,9 +1231,10 @@ function updateSimulator(transitionImage = true) {
   }
   if (flowStatus) {
     if (isHome) {
-      flowStatus.textContent = 'INTERACTIVE WIDGET';
+      flowStatus.textContent = currentPlatform === 'ios' ? 'INTERACTIVE WIDGET (iOS)' : 'INTERACTIVE WIDGET';
     } else if (step.isResult) {
       flowStatus.textContent = 'SAVED TO OBSIDIAN';
+      trackSimulatorFlowComplete(currentFlowId, currentPlatform);
     } else {
       flowStatus.textContent = `STEP ${currentStepIndex + 1} OF ${flow.steps.length}`;
     }
@@ -736,7 +1254,7 @@ function updateSimulator(transitionImage = true) {
       homeStep.className = 'step-item active';
       homeStep.innerHTML = `
         <div class="step-bar"></div>
-        <span class="step-label">Home Screen</span>
+        <span class="step-label">${currentPlatform === 'ios' ? 'iOS Home' : 'Home Screen'}</span>
       `;
       stepTracker.appendChild(homeStep);
     } else {
@@ -778,11 +1296,15 @@ function updateSimulator(transitionImage = true) {
   // 7. Update Phone Hint
   if (phoneHintText) {
     if (isHome) {
-      phoneHintText.textContent = 'Select any glowing icon on screen or choose a flow tab above';
+      phoneHintText.textContent = currentPlatform === 'ios'
+        ? 'Select glowing icons on the iOS widget or choose a flow tab above'
+        : 'Select any glowing icon on screen or choose a flow tab above';
     } else if (step.hint) {
       phoneHintText.textContent = step.hint;
     } else if (step.isResult) {
-      phoneHintText.textContent = 'Capture complete! Select Home (O) on phone or try another tab';
+      phoneHintText.textContent = currentPlatform === 'ios'
+        ? 'Capture complete! Tap bottom Home bar or switch tabs above'
+        : 'Capture complete! Select Home (O) on phone or try another tab';
     } else {
       phoneHintText.textContent = 'Select highlighted action on screen or click Next Step';
     }
@@ -811,20 +1333,22 @@ function updateSimulator(transitionImage = true) {
 }
 
 function setFlow(flowId, stepIndex = 0) {
-  if (!SIM_CONFIG[flowId]) return;
+  const config = getActiveSimConfig();
+  if (!config[flowId]) return;
   currentFlowId = flowId;
   currentStepIndex = stepIndex;
   updateSimulator(true);
 }
 
 function nextStep() {
+  const config = getActiveSimConfig();
   if (currentFlowId === 'home') {
     trackSimulatorFeature('ocr');
     setFlow('ocr', 0);
     return;
   }
 
-  const flow = SIM_CONFIG[currentFlowId];
+  const flow = config[currentFlowId];
   if (currentStepIndex < flow.steps.length - 1) {
     currentStepIndex++;
     updateSimulator(true);
@@ -849,12 +1373,12 @@ function prevStep() {
   }
 }
 
-// Wire up Tab clicks
-simTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const flowId = tab.dataset.flow;
-    trackSimulatorFeature(flowId);
-    setFlow(flowId, 0);
+// Wire up Platform Toggle Switcher Buttons
+const platformButtons = document.querySelectorAll('[data-platform-btn]');
+platformButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const platform = btn.dataset.platformBtn;
+    setPlatform(platform);
   });
 });
 
@@ -890,9 +1414,23 @@ if (phoneBtnRecents) {
   });
 }
 
+// Wire up iOS Home Bar
+if (phoneIosHomeBar) {
+  phoneIosHomeBar.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setFlow('home', 0);
+  });
+  phoneIosHomeBar.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setFlow('home', 0);
+    }
+  });
+}
+
 // Initialize simulator if element is present
 if (phoneScreenImg) {
-  updateSimulator(false);
+  setPlatform(currentPlatform);
 }
 
 // --- Legal Page Scrollspy & Back to Top ---

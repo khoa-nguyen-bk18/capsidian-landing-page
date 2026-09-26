@@ -36,7 +36,7 @@
   /* Typography Neutrals */
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-muted: #9ca3af;
 
   /* Strict Structural Hairline Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -257,13 +257,13 @@ section {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: #7c3aed;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: #6d28d9;
   transform: translateY(-1px);
 }
 
@@ -843,6 +843,57 @@ footer {
   gap: 2.5rem;
 }
 
+/* Platform Switcher Toggle (Android / iOS) */
+.simulator-platform-switcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  background: rgba(22, 22, 28, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.platform-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.platform-toggle-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.platform-toggle-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.platform-toggle-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.9) 0%, rgba(109, 40, 217, 0.95) 100%);
+  border-color: rgba(167, 139, 250, 0.4);
+  box-shadow: 0 2px 12px rgba(139, 92, 246, 0.45);
+}
+
+.platform-toggle-btn.active svg {
+  transform: scale(1.08);
+}
+
 /* Feature Selector Tabs */
 .simulator-tabs {
   display: flex;
@@ -951,6 +1002,21 @@ footer {
   box-shadow: inset 0 0 2px #222, 0 0 0 1px rgba(255, 255, 255, 0.08);
   z-index: 25;
   pointer-events: none;
+}
+
+.phone-dynamic-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 20px;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: inset 0 0 2px #111, 0 0 0 1px rgba(255, 255, 255, 0.08);
+  z-index: 25;
+  pointer-events: none;
+  display: none;
 }
 
 .phone-viewport {
@@ -1130,6 +1196,96 @@ footer {
 
 .nav-btn:active {
   background: rgba(139, 92, 246, 0.35);
+}
+
+/* iOS Home Indicator Bar */
+.phone-ios-home-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.phone-ios-home-bar:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ios-indicator-line {
+  width: 104px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.phone-ios-home-bar:hover .ios-indicator-line {
+  background: #fff;
+  transform: scaleY(1.35);
+}
+
+/* Phone chassis platform variants */
+.phone-chassis.platform-ios {
+  border-radius: 48px;
+}
+
+.phone-chassis.platform-ios .phone-screen {
+  aspect-ratio: 824 / 1776;
+  border-radius: 41px;
+}
+
+.phone-chassis.platform-ios .phone-camera-hole {
+  display: none;
+}
+
+.phone-chassis.platform-ios .phone-dynamic-island {
+  display: block;
+}
+
+.phone-chassis.platform-ios .phone-nav-bar {
+  display: none;
+}
+
+.phone-chassis.platform-ios .phone-ios-home-bar {
+  display: flex;
+}
+
+.phone-chassis.platform-ios #phone-screen-img {
+  top: 0;
+  height: 100%;
+}
+
+.phone-chassis.platform-android .phone-screen {
+  aspect-ratio: 1156 / 2500;
+  border-radius: 39px;
+}
+
+.phone-chassis.platform-android .phone-camera-hole {
+  display: block;
+}
+
+.phone-chassis.platform-android .phone-dynamic-island {
+  display: none;
+}
+
+.phone-chassis.platform-android .phone-nav-bar {
+  display: flex;
+}
+
+.phone-chassis.platform-android .phone-ios-home-bar {
+  display: none;
+}
+
+.phone-chassis.platform-android #phone-screen-img {
+  top: -2.72%;
+  height: 102.72%;
 }
 
 /* Phone hint */
@@ -1501,8 +1657,16 @@ footer {
     border-radius: 40px;
   }
 
+  .phone-chassis.platform-ios {
+    border-radius: 42px;
+  }
+
   .phone-screen {
     border-radius: 32px;
+  }
+
+  .phone-chassis.platform-ios .phone-screen {
+    border-radius: 34px;
   }
 
   .simulator-controls {

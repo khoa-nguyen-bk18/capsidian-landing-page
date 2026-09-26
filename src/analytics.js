@@ -286,6 +286,17 @@ export async function initAnalytics() {
         firebaseApp = getApp();
       }
 
+      // Prevent unhandled promise rejection on localhost / testing origins where GCP API key blocks installation calls
+      if (typeof window !== 'undefined' && !window.__firebase_rejection_handled__) {
+        window.__firebase_rejection_handled__ = true;
+        window.addEventListener('unhandledrejection', (event) => {
+          const reason = String(event.reason || '');
+          if (reason.includes('installations/request-failed') || reason.includes('PERMISSION_DENIED')) {
+            event.preventDefault();
+          }
+        });
+      }
+
       const supported = await isSupported().catch(() => false);
       if (supported) {
         analyticsInstance = getAnalytics(firebaseApp);
@@ -576,3 +587,90 @@ export function trackOutboundClick(url, label) {
     return { eventName: 'outbound_click', params: {} };
   }
 }
+
+/**
+ * Tracks switching simulator platform (e.g. between Android and iOS).
+ * Event: simulator_platform_switch
+ * @param {'android' | 'ios' | string} platform
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackSimulatorPlatform(platform) {
+  try {
+    const payload = {
+      platform: String(platform || '')
+    };
+    return logAnalyticsEvent('simulator_platform_switch', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackSimulatorPlatform:', err);
+    }
+    return { eventName: 'simulator_platform_switch', params: {} };
+  }
+}
+
+/**
+ * Tracks user reaching the end/result of a simulator capture flow.
+ * Event: simulator_flow_complete
+ * @param {string} featureId
+ * @param {string} [platform='android']
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackSimulatorFlowComplete(featureId, platform = 'android') {
+  try {
+    const payload = {
+      feature_id: String(featureId || ''),
+      platform: String(platform || '')
+    };
+    return logAnalyticsEvent('simulator_flow_complete', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackSimulatorFlowComplete:', err);
+    }
+    return { eventName: 'simulator_flow_complete', params: {} };
+  }
+}
+
+/**
+ * Tracks support ticket submission.
+ * Event: support_form_submit
+ * @param {string} category
+ * @param {string} platform
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackSupportSubmit(category, platform) {
+  try {
+    const payload = {
+      category: String(category || ''),
+      platform: String(platform || '')
+    };
+    return logAnalyticsEvent('support_form_submit', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackSupportSubmit:', err);
+    }
+    return { eventName: 'support_form_submit', params: {} };
+  }
+}
+
+/**
+ * Tracks support form error or validation failure.
+ * Event: support_form_error
+ * @param {string} errorType
+ * @param {string} [details='']
+ * @returns {{ eventName: string, params: Record<string, any> }}
+ */
+export function trackSupportError(errorType, details = '') {
+  try {
+    const payload = {
+      error_type: String(errorType || ''),
+      details: String(details || '')
+    };
+    return logAnalyticsEvent('support_form_error', payload);
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed in trackSupportError:', err);
+    }
+    return { eventName: 'support_form_error', params: {} };
+  }
+}
+
