@@ -157,6 +157,24 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
       assert.match(outboundMatch[0], /target=["']_blank["']/);
       assert.match(outboundMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
     });
+
+    test('outbound link contains data-track-outbound="telegram" and points to t.me/capsidian', () => {
+      const telegramMatch = distHtml.match(/<a[^>]*data-track-outbound=["']telegram["'][^>]*>/i);
+      assert.ok(telegramMatch, 'Outbound link with data-track-outbound="telegram" must exist in landing page');
+      assert.match(telegramMatch[0], /t\.me\/capsidian/);
+      assert.match(telegramMatch[0], /target=["']_blank["']/);
+      assert.match(telegramMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
+    });
+
+    test('support.html contains telegram link with data-track-outbound="telegram"', () => {
+      const supportHtmlPath = path.resolve(rootDir, 'support.html');
+      const supportHtml = fs.readFileSync(supportHtmlPath, 'utf8');
+      const telegramSupportMatch = supportHtml.match(/<a[^>]*data-track-outbound=["']telegram["'][^>]*>/i);
+      assert.ok(telegramSupportMatch, 'Telegram link with data-track-outbound="telegram" must exist in support.html');
+      assert.match(telegramSupportMatch[0], /t\.me\/capsidian/);
+      assert.match(telegramSupportMatch[0], /target=["']_blank["']/);
+      assert.match(telegramSupportMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
+    });
   });
 
   describe('3. Dynamic Link Referrer Enrichment with Inbound Campaign UTMs', () => {
