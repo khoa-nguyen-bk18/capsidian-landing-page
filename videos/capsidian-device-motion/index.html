@@ -260,17 +260,16 @@
         height: 6.8%;
       }
 
-      #hotspot-ios-append {
-        top: 43.5%;
-        left: 76.3%;
-        width: 14.2%;
-        height: 6.8%;
+      #hotspot-ios-ocr {
+        top: 11.0%;
+        left: 48.3%;
+        width: 8.5%;
+        height: 3.8%;
+        border-radius: 999px;
       }
 
       .tap-ripple {
         position: absolute;
-        top: 50%;
-        left: 50%;
         width: 30px;
         height: 30px;
         margin-top: -15px;
@@ -281,6 +280,16 @@
         opacity: 0;
         pointer-events: none;
         z-index: 28;
+      }
+
+      #tap-android-ocr {
+        top: 46.9%;
+        left: 33.4%;
+      }
+
+      #tap-ios-ocr {
+        top: 12.9%;
+        left: 52.5%;
       }
 
       /* ═══ Vertical Laser Scanline (Android OCR) ═══ */
@@ -630,7 +639,7 @@
     </style>
   </head>
   <body>
-    <div
+    <div data-hf-id="hf-hx2w"
       id="root"
       data-composition-id="main"
       data-start="0"
@@ -639,41 +648,41 @@
       data-height="1080"
     >
       <!-- Background Atmosphere -->
-      <div class="bg-canvas">
-        <div class="bg-radial-glow"></div>
-        <div class="bg-grid"></div>
-        <div class="ambient-purple-wave" id="purple-wave"></div>
+      <div data-hf-id="hf-n9gq" class="bg-canvas">
+        <div data-hf-id="hf-y4vz" class="bg-radial-glow"></div>
+        <div data-hf-id="hf-yqqm" class="bg-grid"></div>
+        <div data-hf-id="hf-o0bn" class="ambient-purple-wave" id="purple-wave"></div>
       </div>
 
       <!-- Intro Headline (Act 1) -->
-      <div id="intro-headline-wrap">
-        <div class="intro-eyebrow">Zero-Launch Mobile Capture</div>
-        <h1 class="intro-title">Capture at the Speed of Thought.</h1>
-        <p class="intro-subtitle">Instant widgets for Android & iOS — straight into your Obsidian vault.</p>
+      <div data-hf-id="hf-ze57" id="intro-headline-wrap">
+        <div data-hf-id="hf-w4ey" class="intro-eyebrow">Zero-Launch Mobile Capture</div>
+        <h1 data-hf-id="hf-tmdg" class="intro-title">Capture at the Speed of Thought.</h1>
+        <p data-hf-id="hf-0yoz" class="intro-subtitle">Instant widgets for Android & iOS — straight into your Obsidian vault.</p>
       </div>
 
       <!-- 3D Perspective Stage -->
-      <div class="stage-3d">
+      <div data-hf-id="hf-ld9m" class="stage-3d">
 
         <!-- Android Device Chassis -->
-        <div id="phone-android" class="phone-chassis" data-layout-allow-overflow>
-          <div class="phone-screen">
-            <div class="phone-camera-hole"></div>
+        <div data-hf-id="hf-lxye" id="phone-android" class="phone-chassis" data-layout-allow-overflow>
+          <div data-hf-id="hf-9o7x" class="phone-screen">
+            <div data-hf-id="hf-lk0n" class="phone-camera-hole"></div>
             
-            <div class="phone-viewport" data-layout-allow-overflow>
-              <img
+            <div data-hf-id="hf-39hu" class="phone-viewport" data-layout-allow-overflow>
+              <img data-hf-id="hf-xj55"
                 id="android-img-home"
                 class="screen-img active"
                 src="assets/android-home.webp"
                 alt="Android Home Screen"
               />
-              <img
+              <img data-hf-id="hf-zx5t"
                 id="android-img-scan"
                 class="screen-img"
                 src="assets/android-ocr-scan.webp"
                 alt="Android OCR Scanner"
               />
-              <img
+              <img data-hf-id="hf-husw"
                 id="android-img-res"
                 class="screen-img"
                 src="assets/android-ocr-res.webp"
@@ -682,87 +691,96 @@
             </div>
 
             <!-- Glowing Hotspot Circle (OCR) -->
-            <div id="hotspot-android-ocr" class="hotspot-ring"></div>
-            <div id="tap-android-ocr" class="tap-ripple"></div>
+            <div data-hf-id="hf-09pm" id="hotspot-android-ocr" class="hotspot-ring"></div>
+            <div data-hf-id="hf-qnke" id="tap-android-ocr" class="tap-ripple"></div>
 
             <!-- Vertical Laser Scanner -->
-            <div id="ocr-laser-line" class="laser-scanline"></div>
+            <div data-hf-id="hf-ksbc" id="ocr-laser-line" class="laser-scanline"></div>
 
-            <div class="phone-screen-glare"></div>
+            <div data-hf-id="hf-u60v" class="phone-screen-glare"></div>
           </div>
 
-          <div class="phone-os-badge" data-layout-allow-overflow>
-            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5676-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.75h24c-.3432-4.0911-2.6889-7.5633-6.1185-9.4286"/></svg>
-            <span>Android</span>
+          <div data-hf-id="hf-m4vo" class="phone-os-badge" data-layout-allow-overflow>
+            <svg data-hf-id="hf-p27e" width="15" height="15" viewBox="0 0 24 24"><path data-hf-id="hf-7lp4" d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5676-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.75h24c-.3432-4.0911-2.6889-7.5633-6.1185-9.4286"/></svg>
+            <span data-hf-id="hf-qxkw">Android</span>
           </div>
         </div>
 
         <!-- iOS Device Chassis -->
-        <div id="phone-ios" class="phone-chassis" data-layout-allow-overflow>
-          <div class="phone-screen">
-            <div class="phone-dynamic-island"></div>
+        <div data-hf-id="hf-gms0" id="phone-ios" class="phone-chassis" data-layout-allow-overflow>
+          <div data-hf-id="hf-a9kh" class="phone-screen">
+            <div data-hf-id="hf-2pai" class="phone-dynamic-island"></div>
             
-            <div class="phone-viewport" data-layout-allow-overflow>
-              <img
+            <div data-hf-id="hf-haty" class="phone-viewport" data-layout-allow-overflow>
+              <img data-hf-id="hf-yc8n"
                 id="ios-img-home"
                 class="screen-img active"
                 src="assets/ios-home.webp"
                 alt="iOS Home Screen"
               />
-              <img
-                id="ios-img-append"
+              <img data-hf-id="hf-ms7p"
+                id="ios-img-scan"
                 class="screen-img"
-                src="assets/ios-append.webp"
-                alt="iOS Quick Append"
+                src="assets/ios-ocr-scan.webp"
+                alt="iOS OCR Scanner"
+              />
+              <img
+                id="ios-img-res"
+                class="screen-img"
+                src="assets/ios-ocr-res.webp"
+                alt="iOS OCR Result"
               />
             </div>
 
-            <!-- Glowing Hotspot Circle (Append) -->
-            <div id="hotspot-ios-append" class="hotspot-ring"></div>
-            <div id="tap-ios-append" class="tap-ripple"></div>
+            <!-- Glowing Hotspot Circle (OCR) -->
+            <div data-hf-id="hf-eptk" id="hotspot-ios-ocr" class="hotspot-ring"></div>
+            <div data-hf-id="hf-pfzg" id="tap-ios-ocr" class="tap-ripple"></div>
 
-            <div class="phone-ios-home-bar"></div>
-            <div class="phone-screen-glare"></div>
+            <!-- Vertical Laser Scanner -->
+            <div id="ios-ocr-laser-line" class="laser-scanline"></div>
+
+            <div data-hf-id="hf-te7w" class="phone-ios-home-bar"></div>
+            <div data-hf-id="hf-iv3z" class="phone-screen-glare"></div>
           </div>
 
-          <div class="phone-os-badge" data-layout-allow-overflow>
-            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
-            <span>iOS</span>
+          <div data-hf-id="hf-e2x8" class="phone-os-badge" data-layout-allow-overflow>
+            <svg data-hf-id="hf-c8q6" width="15" height="15" viewBox="0 0 24 24"><path data-hf-id="hf-q8mp" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+            <span data-hf-id="hf-hrwy">iOS</span>
           </div>
         </div>
 
         <!-- Central Obsidian Markdown Card (Act 3) -->
-        <div id="markdown-forge-card" class="markdown-card" data-layout-allow-overlap>
-          <div class="md-card-header">
-            <div class="md-card-title-group">
-              <div class="obsidian-icon-box">
-                <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="47" fill="none"/><path d="M29.953 62.016 9.797 51.938V47.25l20.156-10.078v4.078l-14.531 7.125c-.594.281-1.156.531-1.688.75-.5.188-.875.313-1.125.375.282.063.688.203 1.22.422.53.187 1.062.422 1.593.703l14.531 7.172zm18.029-9.141c-1.188 0-2.141-.344-2.86-1.031-.687-.688-1.03-1.61-1.03-2.766 0-1.219.343-2.187 1.03-2.906.719-.719 1.672-1.078 2.86-1.078s2.125.36 2.812 1.078c.719.719 1.078 1.687 1.078 2.906 0 1.156-.36 2.078-1.078 2.766-.687.687-1.625 1.031-2.812 1.031m18.028 9.14v-4.077l14.532-7.126c.593-.28 1.14-.515 1.64-.703.531-.218.922-.359 1.172-.422-.281-.062-.688-.187-1.219-.374-.531-.22-1.062-.47-1.593-.75L66.01 41.39v-4.219L86.167 47.25v4.688z"/></svg>
+        <div data-hf-id="hf-2gsu" id="markdown-forge-card" class="markdown-card" data-layout-allow-overlap>
+          <div data-hf-id="hf-9gjc" class="md-card-header">
+            <div data-hf-id="hf-of0d" class="md-card-title-group">
+              <div data-hf-id="hf-537r" class="obsidian-icon-box">
+                <svg data-hf-id="hf-y7z7" viewBox="0 0 96 96"><circle data-hf-id="hf-p861" cx="48" cy="48" r="47" fill="none"/><path data-hf-id="hf-jq8x" d="M29.953 62.016 9.797 51.938V47.25l20.156-10.078v4.078l-14.531 7.125c-.594.281-1.156.531-1.688.75-.5.188-.875.313-1.125.375.282.063.688.203 1.22.422.53.187 1.062.422 1.593.703l14.531 7.172zm18.029-9.141c-1.188 0-2.141-.344-2.86-1.031-.687-.688-1.03-1.61-1.03-2.766 0-1.219.343-2.187 1.03-2.906.719-.719 1.672-1.078 2.86-1.078s2.125.36 2.812 1.078c.719.719 1.078 1.687 1.078 2.906 0 1.156-.36 2.078-1.078 2.766-.687.687-1.625 1.031-2.812 1.031m18.028 9.14v-4.077l14.532-7.126c.593-.28 1.14-.515 1.64-.703.531-.218.922-.359 1.172-.422-.281-.062-.688-.187-1.219-.374-.531-.22-1.062-.47-1.593-.75L66.01 41.39v-4.219L86.167 47.25v4.688z"/></svg>
               </div>
-              <span class="md-card-filename">2026-10-20-daily-note.md</span>
+              <span data-hf-id="hf-enl2" class="md-card-filename">2026-10-20-daily-note.md</span>
             </div>
-            <div class="md-card-status-pill">Synced to Vault</div>
+            <div data-hf-id="hf-kj2y" class="md-card-status-pill">Synced to Vault</div>
           </div>
 
-          <div class="md-card-body">
-            <div class="md-section-heading">## ⚡ Zero-Launch Captures</div>
-            <ul class="md-task-list">
-              <li class="md-task-item">
-                <div class="md-checkbox" id="check-1">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+          <div data-hf-id="hf-u6g7" class="md-card-body">
+            <div data-hf-id="hf-pgee" class="md-section-heading">## ⚡ Zero-Launch Captures</div>
+            <ul data-hf-id="hf-gg3c" class="md-task-list">
+              <li data-hf-id="hf-56df" class="md-task-item">
+                <div data-hf-id="hf-2u7d" class="md-checkbox" id="check-1">
+                  <svg data-hf-id="hf-a7md" viewBox="0 0 24 24" fill="none"><polyline data-hf-id="hf-mlxs" points="20 6 9 17 4 12"/></svg>
                 </div>
-                <span>Captured book quote via <strong>AI OCR Multi-Cap</strong></span>
+                <span data-hf-id="hf-o74o">Captured book quote via <strong data-hf-id="hf-s1dc">AI OCR Multi-Cap</strong></span>
               </li>
-              <li class="md-task-item">
-                <div class="md-checkbox" id="check-2">
-                  <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+              <li data-hf-id="hf-kgzn" class="md-task-item">
+                <div data-hf-id="hf-8zx6" class="md-checkbox" id="check-2">
+                  <svg data-hf-id="hf-k9qh" viewBox="0 0 24 24" fill="none"><polyline data-hf-id="hf-tizs" points="20 6 9 17 4 12"/></svg>
                 </div>
-                <span>Instant thought appended with <strong>zero vault delay</strong></span>
+                <span data-hf-id="hf-7hxw">Instant thought appended with <strong data-hf-id="hf-f6nn">zero vault delay</strong></span>
               </li>
             </ul>
-            <div class="md-tags-row">
-              <span class="md-tag">#obsidian</span>
-              <span class="md-tag">#capsidian</span>
-              <span class="md-tag">#local-first</span>
+            <div data-hf-id="hf-ai90" class="md-tags-row">
+              <span data-hf-id="hf-24tj" class="md-tag">#obsidian</span>
+              <span data-hf-id="hf-kcna" class="md-tag">#capsidian</span>
+              <span data-hf-id="hf-p3gi" class="md-tag">#local-first</span>
             </div>
           </div>
         </div>
@@ -770,31 +788,31 @@
       </div>
 
       <!-- Floating Telemetry Chips -->
-      <div id="badge-lag" class="telemetry-badge">
-        <span class="badge-icon">⚡</span>
-        <span>Zero Vault Startup Lag</span>
+      <div data-hf-id="hf-9e69" id="badge-lag" class="telemetry-badge">
+        <span data-hf-id="hf-fukf" class="badge-icon">⚡</span>
+        <span data-hf-id="hf-fkxi">Zero Vault Startup Lag</span>
       </div>
 
-      <div id="badge-ocr" class="telemetry-badge">
-        <span class="badge-icon">📷</span>
-        <span>10-Page Batch OCR</span>
+      <div data-hf-id="hf-o3ot" id="badge-ocr" class="telemetry-badge">
+        <span data-hf-id="hf-4uw4" class="badge-icon">📷</span>
+        <span data-hf-id="hf-pgzg">10-Page Batch OCR</span>
       </div>
 
-      <div id="badge-local" class="telemetry-badge">
-        <span class="badge-icon">🔒</span>
-        <span>100% Local-First Markdown</span>
+      <div data-hf-id="hf-5iw0" id="badge-local" class="telemetry-badge">
+        <span data-hf-id="hf-gk0b" class="badge-icon">🔒</span>
+        <span data-hf-id="hf-fjhk">100% Local-First Markdown</span>
       </div>
 
       <!-- Outro Lockup & CTA (Act 4) -->
-      <div id="outro-lockup">
-        <div class="outro-logo-group">
-          <img class="outro-logo-img" src="assets/capsidian-logo.webp" alt="Capsidian Logo" />
-          <div class="outro-wordmark">CAPSIDIAN</div>
+      <div data-hf-id="hf-50h1" id="outro-lockup">
+        <div data-hf-id="hf-4kph" class="outro-logo-group">
+          <img data-hf-id="hf-cirn" class="outro-logo-img" src="assets/capsidian-logo.webp" alt="Capsidian Logo" />
+          <div data-hf-id="hf-0i2v" class="outro-wordmark">CAPSIDIAN</div>
         </div>
-        <p class="outro-tagline">Turn Fleeting Thoughts Into <span>Permanent Obsidian Notes</span>.</p>
-        <div class="outro-cta-pill">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
-          <span>Available on Android & iOS — capsidian.com</span>
+        <p data-hf-id="hf-a4fc" class="outro-tagline">Turn Fleeting Thoughts Into <span data-hf-id="hf-jv2n">Permanent Obsidian Notes</span>.</p>
+        <div data-hf-id="hf-txws" class="outro-cta-pill">
+          <svg data-hf-id="hf-ulu9" viewBox="0 0 24 24"><path data-hf-id="hf-1j7b" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          <span data-hf-id="hf-zyay">Available on Android & iOS — capsidian.com</span>
         </div>
       </div>
     </div>
@@ -865,15 +883,15 @@
         2.9
       );
 
-      // iOS Hotspot pulse on Quick Append
+      // iOS Hotspot pulse on Camera OCR
       tl.fromTo(
-        "#hotspot-ios-append",
+        "#hotspot-ios-ocr",
         { opacity: 0, scale: 0.8 },
         { opacity: 1, scale: 1.05, duration: 0.4, ease: "power2.out" },
         2.6
       );
       tl.to(
-        "#hotspot-ios-append",
+        "#hotspot-ios-ocr",
         { scale: 1.3, opacity: 0, duration: 0.5, ease: "power1.out" },
         3.0
       );
@@ -886,7 +904,7 @@
         3.3
       );
       tl.fromTo(
-        "#tap-ios-append",
+        "#tap-ios-ocr",
         { scale: 0.4, opacity: 1 },
         { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" },
         3.3
@@ -912,20 +930,29 @@
         3.35
       );
 
-      // Laser scanline sweeping down the OCR document using y transform
+      // Screen transition on iOS: Home -> OCR Scanner
+      tl.to("#ios-img-home", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 3.35);
       tl.fromTo(
-        "#ocr-laser-line",
+        "#ios-img-scan",
+        { opacity: 0, scale: 1.04 },
+        { opacity: 1, scale: 1.0, duration: 0.45, ease: "power2.out" },
+        3.35
+      );
+
+      // Laser scanlines sweeping down both OCR documents
+      tl.fromTo(
+        ["#ocr-laser-line", "#ios-ocr-laser-line"],
         { opacity: 0, y: 120 },
         { opacity: 1, y: 180, duration: 0.25, ease: "power1.out" },
         3.7
       );
       tl.to(
-        "#ocr-laser-line",
+        ["#ocr-laser-line", "#ios-ocr-laser-line"],
         { y: 620, duration: 1.4, ease: "power1.inOut" },
         3.95
       );
       tl.to(
-        "#ocr-laser-line",
+        ["#ocr-laser-line", "#ios-ocr-laser-line"],
         { opacity: 0, duration: 0.2 },
         5.35
       );
@@ -938,23 +965,20 @@
         3.8
       );
 
-      // Screen transition on iOS: Home -> Quick Append
-      tl.to("#ios-img-home", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 3.35);
-      tl.fromTo(
-        "#ios-img-append",
-        { opacity: 0, scale: 1.04 },
-        { opacity: 1, scale: 1.0, duration: 0.45, ease: "power2.out" },
-        3.35
-      );
-
       // ════════════════════════════════════════════════════════════
       // ACT 3: The Markdown Forge (5.5s – 8.5s)
       // ════════════════════════════════════════════════════════════
 
-      // Android shows scanned result
-      tl.to("#android-img-scan", { opacity: 0, duration: 0.3 }, 5.4);
+      // Both phones show scanned result
+      tl.to(["#android-img-scan", "#ios-img-scan"], { opacity: 0, duration: 0.3 }, 5.4);
       tl.fromTo(
         "#android-img-res",
+        { opacity: 0, scale: 1.02 },
+        { opacity: 1, scale: 1.0, duration: 0.4, ease: "power2.out" },
+        5.4
+      );
+      tl.fromTo(
+        "#ios-img-res",
         { opacity: 0, scale: 1.02 },
         { opacity: 1, scale: 1.0, duration: 0.4, ease: "power2.out" },
         5.4
