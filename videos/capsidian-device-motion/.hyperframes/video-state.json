@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "dfdc239f-963f-4f27-9b1f-cb16828e5b9d",
-  "currentRevision": "24766c83-e3d3-406d-8c5d-8956acdb2f67",
+  "currentRevision": "c45e9516-8653-4415-8ce6-00356e2fef18",
   "pendingChanges": false,
   "files": {
     "assets/android-home.webp": {
@@ -33,8 +33,8 @@
       "content": "/Users/khoa/.cache/hyperframes/history/dfdc239f-963f-4f27-9b1f-cb16828e5b9d/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "7d39416102becce61b6948fa6f887a1ccc374303f6d608c701a6f2cb63492f7f",
-      "content": "/Users/khoa/.cache/hyperframes/history/dfdc239f-963f-4f27-9b1f-cb16828e5b9d/blobs/7d/7d39416102becce61b6948fa6f887a1ccc374303f6d608c701a6f2cb63492f7f"
+      "hash": "c24c639e90183c4a7c8494fd3a4eb2fc6280864a51fac9a02e0dd1257b45bb5e",
+      "content": "/Users/khoa/.cache/hyperframes/history/dfdc239f-963f-4f27-9b1f-cb16828e5b9d/blobs/c2/c24c639e90183c4a7c8494fd3a4eb2fc6280864a51fac9a02e0dd1257b45bb5e"
     },
     "shot-plan.json": {
       "hash": "38407658a02edae4ac7994192cd479fe74c4c71620024b5bd3bf7aa70f0fa4d7",
@@ -143,12 +143,27 @@
           "after": "/Users/khoa/.cache/hyperframes/history/dfdc239f-963f-4f27-9b1f-cb16828e5b9d/blobs/7d/7d39416102becce61b6948fa6f887a1ccc374303f6d608c701a6f2cb63492f7f"
         }
       }
+    },
+    "c45e9516-8653-4415-8ce6-00356e2fef18": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1792484122682,
+      "endedAt": 1792484124682,
+      "files": {
+        "index.html": {
+          "before": "/Users/khoa/.cache/hyperframes/history/dfdc239f-963f-4f27-9b1f-cb16828e5b9d/blobs/7d/7d39416102becce61b6948fa6f887a1ccc374303f6d608c701a6f2cb63492f7f",
+          "after": "/Users/khoa/.cache/hyperframes/history/dfdc239f-963f-4f27-9b1f-cb16828e5b9d/blobs/c2/c24c639e90183c4a7c8494fd3a4eb2fc6280864a51fac9a02e0dd1257b45bb5e"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "24766c83-e3d3-406d-8c5d-8956acdb2f67",
-      "id": "f5f80d06-db48-4d39-90d3-9deb0ae7c912"
+      "revision": "c45e9516-8653-4415-8ce6-00356e2fef18",
+      "id": "f80170dd-6ae6-4474-866b-8145501f602b"
     },
     "revisions": {
       "f4389c29-f21d-4143-9bf8-95c3d0a3ca42": [
@@ -208,6 +223,35 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "c45e9516-8653-4415-8ce6-00356e2fef18": [
+        {
+          "id": "f80170dd-6ae6-4474-866b-8145501f602b",
+          "scope": "project",
+          "report": "/Users/khoa/PROJECTS/Capsidian-landing-page/videos/capsidian-device-motion/.hyperframes/artifacts/checks/f80170dd-6ae6-4474-866b-8145501f602b.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 3000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1792484141409,
+          "contentHash": "a8932535b2fb4853d1a9b82974cb712502c7f148d61683f1f814d019ff47a934",
+          "revision": "c45e9516-8653-4415-8ce6-00356e2fef18",
+          "inputFingerprint": "98dfdaab885692fbbe716aa892613a747c2bf49eef1a69cccc02feced1849f5b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -242,8 +286,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "24766c83-e3d3-406d-8c5d-8956acdb2f67",
-      "id": "a18e1414-4ca7-4b7b-86a7-4477aaad3c50-4"
+      "revision": "c45e9516-8653-4415-8ce6-00356e2fef18",
+      "id": "a49554cc-6082-43a0-9336-f95be58a534d-1"
     },
     "revisions": {
       "f4389c29-f21d-4143-9bf8-95c3d0a3ca42": [
@@ -446,6 +490,48 @@
           "contentHash": "35c122fbeb7eaf9fa210e92e7fa2d914fc8f8367047554f8d07247bccc82c685",
           "revision": "24766c83-e3d3-406d-8c5d-8956acdb2f67",
           "inputFingerprint": "50f9c766fdde574143f163f52a0a045b85f1b3fd151113fd2b7589faae6d5f9b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "c45e9516-8653-4415-8ce6-00356e2fef18": [
+        {
+          "scope": "full",
+          "id": "a49554cc-6082-43a0-9336-f95be58a534d-0",
+          "image": "/Users/khoa/PROJECTS/Capsidian-landing-page/videos/capsidian-device-motion/.hyperframes/artifacts/snapshots/95f6400f-e00c-492d-8ff9-998364b361a5/frame-00-at-10.2s.png",
+          "time": 10.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1792484164523,
+          "contentHash": "188a5338617adf15f2d5ffd607aac011d330612f6520b0a185ff9a93b76d2ded",
+          "revision": "c45e9516-8653-4415-8ce6-00356e2fef18",
+          "inputFingerprint": "98dfdaab885692fbbe716aa892613a747c2bf49eef1a69cccc02feced1849f5b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a49554cc-6082-43a0-9336-f95be58a534d-1",
+          "image": "/Users/khoa/PROJECTS/Capsidian-landing-page/videos/capsidian-device-motion/.hyperframes/artifacts/snapshots/95f6400f-e00c-492d-8ff9-998364b361a5/frame-01-at-10.67s.png",
+          "time": 10.67,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1792484164523,
+          "contentHash": "2d0e1e110cccfc63755f62d442bd84b8f3088772d3ef54a7d6597d818b970c17",
+          "revision": "c45e9516-8653-4415-8ce6-00356e2fef18",
+          "inputFingerprint": "98dfdaab885692fbbe716aa892613a747c2bf49eef1a69cccc02feced1849f5b",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
