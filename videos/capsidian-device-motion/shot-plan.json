@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "name": "capsidian-device-motion",
+  "category": "webpage",
+  "duration": 11.0,
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fps": 60,
+  "asset_needs": [],
+  "assets": {
+    "android_home": "assets/android-home.webp",
+    "android_ocr_scan": "assets/android-ocr-scan.webp",
+    "android_ocr_res": "assets/android-ocr-res.webp",
+    "ios_home": "assets/ios-home.webp",
+    "ios_append": "assets/ios-append.webp"
+  },
+  "brief": "A high-fidelity, design-led motion graphic promoting Capsidian's cross-platform zero-latency Obsidian mobile capture. Highlights dual Android & iOS interactive device models in 3D perspective, showcasing instant widget capture, OCR scanning, and direct Markdown vault sync.",
+  "acts": [
+    {
+      "name": "Act 1: Zero-Launch Hook",
+      "start": 0.0,
+      "end": 2.5
+    },
+    {
+      "name": "Act 2: Interactive Widget Tap & Parity Sync",
+      "start": 2.5,
+      "end": 5.5
+    },
+    {
+      "name": "Act 3: The Markdown Forge",
+      "start": 5.5,
+      "end": 8.5
+    },
+    {
+      "name": "Act 4: Outro Lockup & CTA",
+      "start": 8.5,
+      "end": 11.0
+    }
+  ]
+}
