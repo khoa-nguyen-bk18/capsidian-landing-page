@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Capsidian — Cross-Platform Mobile Capture Motion Graphic</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- GSAP CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #07070a;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #f8fafc;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #07070a;
+      }
+
+      /* ═══ Background Atmosphere ═══ */
+      .bg-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .bg-radial-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 1400px;
+        height: 1400px;
+        margin-top: -700px;
+        margin-left: -700px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(124, 58, 237, 0.18) 0%, rgba(99, 102, 241, 0.08) 35%, transparent 70%);
+      }
+
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-size: 48px 48px;
+        background-image: 
+          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+      }
+
+      .ambient-purple-wave {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 800px;
+        height: 800px;
+        margin-top: -400px;
+        margin-left: -400px;
+        border-radius: 50%;
+        border: 2px solid rgba(139, 92, 246, 0.6);
+        box-shadow: 0 0 60px rgba(124, 58, 237, 0.4), inset 0 0 40px rgba(124, 58, 237, 0.2);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      /* ═══ Stage 3D Viewport ═══ */
+      .stage-3d {
+        position: absolute;
+        inset: 0;
+        perspective: 1400px;
+        transform-style: preserve-3d;
+        z-index: 10;
+      }
+
+      /* ═══ Phone Chassis Common ═══ */
+      .phone-chassis {
+        position: absolute;
+        top: 50%;
+        width: 350px;
+        height: 757px; /* 1156 x 2500 aspect ratio */
+        margin-top: -378px;
+        background: #121217;
+        border: 3px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 
+          0 35px 80px -15px rgba(0, 0, 0, 0.95),
+          0 0 50px -5px rgba(124, 58, 237, 0.28),
+          inset 0 1px 2px rgba(255, 255, 255, 0.35);
+        transform-style: preserve-3d;
+        will-change: transform, opacity;
+      }
+
+      .phone-screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .phone-screen-glare {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 25%, transparent 60%);
+        pointer-events: none;
+        z-index: 30;
+      }
+
+      .phone-viewport {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .screen-img {
+        position: absolute;
+        top: -2.72%;
+        left: 0;
+        width: 100%;
+        height: 102.72%;
+        object-fit: fill;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .screen-img.active {
+        opacity: 1;
+      }
+
+      /* ═══ Android Phone ═══ */
+      #phone-android {
+        left: 22%;
+        margin-left: -175px;
+        border-radius: 44px;
+        padding: 7px;
+      }
+
+      #phone-android .phone-screen {
+        border-radius: 38px;
+      }
+
+      .phone-camera-hole {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        margin-left: -6.5px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #000;
+        box-shadow: inset 0 0 3px #333, 0 0 0 1px rgba(255, 255, 255, 0.15);
+        z-index: 35;
+        pointer-events: none;
+      }
+
+      /* ═══ iOS Phone ═══ */
+      #phone-ios {
+        left: 78%;
+        margin-left: -175px;
+        border-radius: 52px;
+        padding: 7px;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      #phone-ios .phone-screen {
+        border-radius: 46px;
+      }
+
+      .phone-dynamic-island {
+        position: absolute;
+        top: 13px;
+        left: 50%;
+        margin-left: -41px;
+        width: 82px;
+        height: 24px;
+        border-radius: 20px;
+        background: #000;
+        box-shadow: inset 0 0 2px #1a1a1a, 0 0 0 1px rgba(255, 255, 255, 0.12);
+        z-index: 35;
+        pointer-events: none;
+      }
+
+      .phone-ios-home-bar {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        margin-left: -60px;
+        width: 120px;
+        height: 4px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.7);
+        z-index: 35;
+        pointer-events: none;
+      }
+
+      /* ═══ Platform Label Badges under phones ═══ */
+      .phone-os-badge {
+        position: absolute;
+        bottom: -46px;
+        left: 50%;
+        margin-left: -55px;
+        width: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 14px;
+        background: rgba(18, 18, 24, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        backdrop-filter: blur(8px);
+        font-size: 13px;
+        font-weight: 600;
+        color: #94a3b8;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .phone-os-badge svg {
+        fill: currentColor;
+      }
+
+      /* ═══ Hotspots & Sonar Ring ═══ */
+      .hotspot-ring {
+        position: absolute;
+        border-radius: 12px;
+        background: rgba(124, 58, 237, 0.22);
+        border: 2px solid #a855f7;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 25;
+      }
+
+      #hotspot-android-ocr {
+        top: 43.5%;
+        left: 26.3%;
+        width: 14.2%;
+        height: 6.8%;
+      }
+
+      #hotspot-ios-append {
+        top: 43.5%;
+        left: 76.3%;
+        width: 14.2%;
+        height: 6.8%;
+      }
+
+      .tap-ripple {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        margin-top: -15px;
+        margin-left: -15px;
+        border-radius: 50%;
+        border: 2.5px solid #06b6d4;
+        box-shadow: 0 0 20px #06b6d4;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 28;
+      }
+
+      /* ═══ Vertical Laser Scanline (Android OCR) ═══ */
+      .laser-scanline {
+        position: absolute;
+        left: 4%;
+        right: 4%;
+        top: 0;
+        height: 4px;
+        background: #06b6d4;
+        box-shadow: 
+          0 0 15px #06b6d4,
+          0 0 35px rgba(6, 182, 212, 0.8),
+          0 0 50px rgba(6, 182, 212, 0.4);
+        opacity: 0;
+        z-index: 26;
+        pointer-events: none;
+      }
+
+      /* ═══ Center Markdown Forge Card (Obsidian Daily Note) ═══ */
+      .markdown-card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 580px;
+        margin-top: -190px;
+        margin-left: -290px;
+        background: rgba(15, 15, 22, 0.94);
+        border: 1.5px solid rgba(139, 92, 246, 0.5);
+        border-radius: 24px;
+        padding: 30px 34px;
+        box-shadow: 
+          0 30px 70px -15px rgba(0, 0, 0, 0.95),
+          0 0 60px rgba(124, 58, 237, 0.35);
+        backdrop-filter: blur(20px);
+        z-index: 40;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      .md-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .md-card-title-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .obsidian-icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #7c3aed, #4f46e5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 16px rgba(124, 58, 237, 0.5);
+      }
+
+      .obsidian-icon-box svg {
+        width: 20px;
+        height: 20px;
+        fill: #ffffff;
+      }
+
+      .md-card-filename {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 16px;
+        font-weight: 700;
+        color: #f1f5f9;
+        letter-spacing: -0.01em;
+      }
+
+      .md-card-status-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #34d399;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .md-card-status-pill::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+      }
+
+      .md-card-body {
+        font-family: 'Inter', sans-serif;
+      }
+
+      .md-section-heading {
+        font-size: 14px;
+        font-weight: 700;
+        color: #a78bfa;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 14px;
+      }
+
+      .md-task-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .md-task-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        font-size: 15px;
+        color: #e2e8f0;
+      }
+
+      .md-checkbox {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        border: 2px solid #64748b;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .md-checkbox svg {
+        width: 12px;
+        height: 12px;
+        stroke: #fff;
+        stroke-width: 3;
+        display: none;
+      }
+
+      .md-tags-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .md-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 600;
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.12);
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      /* ═══ Floating Telemetry Badges ═══ */
+      .telemetry-badge {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        background: rgba(17, 17, 24, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 100px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(124, 58, 237, 0.25);
+        font-size: 16px;
+        font-weight: 700;
+        color: #f1f5f9;
+        letter-spacing: -0.01em;
+        opacity: 0;
+        z-index: 50;
+        will-change: transform, opacity;
+      }
+
+      .telemetry-badge .badge-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(124, 58, 237, 0.4);
+        color: #e9d5ff;
+      }
+
+      #badge-lag {
+        top: 220px;
+        left: 100px;
+      }
+
+      #badge-ocr {
+        top: 480px;
+        left: 80px;
+      }
+
+      #badge-local {
+        top: 240px;
+        right: 100px;
+      }
+
+      /* ═══ Intro Headline (Act 1) ═══ */
+      #intro-headline-wrap {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 60;
+        pointer-events: none;
+      }
+
+      .intro-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 18px;
+        border-radius: 100px;
+        background: rgba(124, 58, 237, 0.15);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        font-size: 14px;
+        font-weight: 700;
+        color: #c084fc;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 16px;
+      }
+
+      .intro-eyebrow::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #a855f7;
+        box-shadow: 0 0 10px #a855f7;
+      }
+
+      .intro-title {
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+        background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 75%, #a78bfa 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 12px;
+      }
+
+      .intro-subtitle {
+        font-size: 22px;
+        font-weight: 500;
+        color: #94a3b8;
+        letter-spacing: -0.01em;
+      }
+
+      /* ═══ Outro Brand Lockup & CTA (Act 4) ═══ */
+      #outro-lockup {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 70;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .outro-logo-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .outro-logo-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 22px;
+        box-shadow: 0 0 45px rgba(124, 58, 237, 0.6);
+      }
+
+      .outro-wordmark {
+        font-size: 78px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #ffffff 50%, #c4b5fd 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .outro-tagline {
+        font-size: 32px;
+        font-weight: 600;
+        color: #cbd5e1;
+        letter-spacing: -0.02em;
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .outro-tagline span {
+        color: #a855f7;
+      }
+
+      .outro-cta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 36px;
+        background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 100px;
+        box-shadow: 
+          0 20px 50px rgba(124, 58, 237, 0.5),
+          inset 0 1px 1px rgba(255, 255, 255, 0.4);
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+
+      .outro-cta-pill svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="11"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Background Atmosphere -->
+      <div class="bg-canvas">
+        <div class="bg-radial-glow"></div>
+        <div class="bg-grid"></div>
+        <div class="ambient-purple-wave" id="purple-wave"></div>
+      </div>
+
+      <!-- Intro Headline (Act 1) -->
+      <div id="intro-headline-wrap">
+        <div class="intro-eyebrow">Zero-Launch Mobile Capture</div>
+        <h1 class="intro-title">Capture at the Speed of Thought.</h1>
+        <p class="intro-subtitle">Instant widgets for Android & iOS — straight into your Obsidian vault.</p>
+      </div>
+
+      <!-- 3D Perspective Stage -->
+      <div class="stage-3d">
+
+        <!-- Android Device Chassis -->
+        <div id="phone-android" class="phone-chassis" data-layout-allow-overflow>
+          <div class="phone-screen">
+            <div class="phone-camera-hole"></div>
+            
+            <div class="phone-viewport" data-layout-allow-overflow>
+              <img
+                id="android-img-home"
+                class="screen-img active"
+                src="assets/android-home.webp"
+                alt="Android Home Screen"
+              />
+              <img
+                id="android-img-scan"
+                class="screen-img"
+                src="assets/android-ocr-scan.webp"
+                alt="Android OCR Scanner"
+              />
+              <img
+                id="android-img-res"
+                class="screen-img"
+                src="assets/android-ocr-res.webp"
+                alt="Android OCR Result"
+              />
+            </div>
+
+            <!-- Glowing Hotspot Circle (OCR) -->
+            <div id="hotspot-android-ocr" class="hotspot-ring"></div>
+            <div id="tap-android-ocr" class="tap-ripple"></div>
+
+            <!-- Vertical Laser Scanner -->
+            <div id="ocr-laser-line" class="laser-scanline"></div>
+
+            <div class="phone-screen-glare"></div>
+          </div>
+
+          <div class="phone-os-badge" data-layout-allow-overflow>
+            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5676-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.75h24c-.3432-4.0911-2.6889-7.5633-6.1185-9.4286"/></svg>
+            <span>Android</span>
+          </div>
+        </div>
+
+        <!-- iOS Device Chassis -->
+        <div id="phone-ios" class="phone-chassis" data-layout-allow-overflow>
+          <div class="phone-screen">
+            <div class="phone-dynamic-island"></div>
+            
+            <div class="phone-viewport" data-layout-allow-overflow>
+              <img
+                id="ios-img-home"
+                class="screen-img active"
+                src="assets/ios-home.webp"
+                alt="iOS Home Screen"
+              />
+              <img
+                id="ios-img-append"
+                class="screen-img"
+                src="assets/ios-append.webp"
+                alt="iOS Quick Append"
+              />
+            </div>
+
+            <!-- Glowing Hotspot Circle (Append) -->
+            <div id="hotspot-ios-append" class="hotspot-ring"></div>
+            <div id="tap-ios-append" class="tap-ripple"></div>
+
+            <div class="phone-ios-home-bar"></div>
+            <div class="phone-screen-glare"></div>
+          </div>
+
+          <div class="phone-os-badge" data-layout-allow-overflow>
+            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+            <span>iOS</span>
+          </div>
+        </div>
+
+        <!-- Central Obsidian Markdown Card (Act 3) -->
+        <div id="markdown-forge-card" class="markdown-card" data-layout-allow-overlap>
+          <div class="md-card-header">
+            <div class="md-card-title-group">
+              <div class="obsidian-icon-box">
+                <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="47" fill="none"/><path d="M29.953 62.016 9.797 51.938V47.25l20.156-10.078v4.078l-14.531 7.125c-.594.281-1.156.531-1.688.75-.5.188-.875.313-1.125.375.282.063.688.203 1.22.422.53.187 1.062.422 1.593.703l14.531 7.172zm18.029-9.141c-1.188 0-2.141-.344-2.86-1.031-.687-.688-1.03-1.61-1.03-2.766 0-1.219.343-2.187 1.03-2.906.719-.719 1.672-1.078 2.86-1.078s2.125.36 2.812 1.078c.719.719 1.078 1.687 1.078 2.906 0 1.156-.36 2.078-1.078 2.766-.687.687-1.625 1.031-2.812 1.031m18.028 9.14v-4.077l14.532-7.126c.593-.28 1.14-.515 1.64-.703.531-.218.922-.359 1.172-.422-.281-.062-.688-.187-1.219-.374-.531-.22-1.062-.47-1.593-.75L66.01 41.39v-4.219L86.167 47.25v4.688z"/></svg>
+              </div>
+              <span class="md-card-filename">2026-10-20-daily-note.md</span>
+            </div>
+            <div class="md-card-status-pill">Synced to Vault</div>
+          </div>
+
+          <div class="md-card-body">
+            <div class="md-section-heading">## ⚡ Zero-Launch Captures</div>
+            <ul class="md-task-list">
+              <li class="md-task-item">
+                <div class="md-checkbox" id="check-1">
+                  <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span>Captured book quote via <strong>AI OCR Multi-Cap</strong></span>
+              </li>
+              <li class="md-task-item">
+                <div class="md-checkbox" id="check-2">
+                  <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span>Instant thought appended with <strong>zero vault delay</strong></span>
+              </li>
+            </ul>
+            <div class="md-tags-row">
+              <span class="md-tag">#obsidian</span>
+              <span class="md-tag">#capsidian</span>
+              <span class="md-tag">#local-first</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Telemetry Chips -->
+      <div id="badge-lag" class="telemetry-badge">
+        <span class="badge-icon">⚡</span>
+        <span>Zero Vault Startup Lag</span>
+      </div>
+
+      <div id="badge-ocr" class="telemetry-badge">
+        <span class="badge-icon">📷</span>
+        <span>10-Page Batch OCR</span>
+      </div>
+
+      <div id="badge-local" class="telemetry-badge">
+        <span class="badge-icon">🔒</span>
+        <span>100% Local-First Markdown</span>
+      </div>
+
+      <!-- Outro Lockup & CTA (Act 4) -->
+      <div id="outro-lockup">
+        <div class="outro-logo-group">
+          <img class="outro-logo-img" src="assets/capsidian-logo.webp" alt="Capsidian Logo" />
+          <div class="outro-wordmark">CAPSIDIAN</div>
+        </div>
+        <p class="outro-tagline">Turn Fleeting Thoughts Into <span>Permanent Obsidian Notes</span>.</p>
+        <div class="outro-cta-pill">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          <span>Available on Android & iOS — capsidian.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GSAP Master Timeline Script -->
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // ════════════════════════════════════════════════════════════
+      // ACT 1: Zero-Launch Hook (0.0s – 2.5s)
+      // ════════════════════════════════════════════════════════════
+
+      // Intro Headline entrance & exit
+      tl.fromTo(
+        "#intro-headline-wrap",
+        { opacity: 0, y: -30, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" },
+        0.2
+      );
+      tl.to(
+        "#intro-headline-wrap",
+        { opacity: 0, y: -20, duration: 0.45, ease: "power2.in" },
+        2.2
+      );
+
+      // Android Phone 3D Entrance from left
+      tl.fromTo(
+        "#phone-android",
+        { x: -750, rotateY: 42, rotateX: 6, opacity: 0 },
+        { x: 0, rotateY: 16, rotateX: 3, opacity: 1, duration: 1.6, ease: "power4.out" },
+        0.4
+      );
+
+      // iOS Phone 3D Entrance from right
+      tl.fromTo(
+        "#phone-ios",
+        { x: 750, rotateY: -42, rotateX: 6, opacity: 0 },
+        { x: 0, rotateY: -16, rotateX: 3, opacity: 1, duration: 1.6, ease: "power4.out" },
+        0.5
+      );
+
+      // Subtle float bobbing on both phones
+      tl.to(
+        "#phone-android",
+        { y: -10, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        2.0
+      );
+      tl.to(
+        "#phone-ios",
+        { y: -10, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        2.1
+      );
+
+      // ════════════════════════════════════════════════════════════
+      // ACT 2: Interactive Widget Tap & Parity Sync (2.5s – 5.5s)
+      // ════════════════════════════════════════════════════════════
+
+      // Android Hotspot pulse on OCR button
+      tl.fromTo(
+        "#hotspot-android-ocr",
+        { opacity: 0, scale: 0.8 },
+        { opacity: 1, scale: 1.05, duration: 0.4, ease: "power2.out" },
+        2.5
+      );
+      tl.to(
+        "#hotspot-android-ocr",
+        { scale: 1.3, opacity: 0, duration: 0.5, ease: "power1.out" },
+        2.9
+      );
+
+      // iOS Hotspot pulse on Quick Append
+      tl.fromTo(
+        "#hotspot-ios-append",
+        { opacity: 0, scale: 0.8 },
+        { opacity: 1, scale: 1.05, duration: 0.4, ease: "power2.out" },
+        2.6
+      );
+      tl.to(
+        "#hotspot-ios-append",
+        { scale: 1.3, opacity: 0, duration: 0.5, ease: "power1.out" },
+        3.0
+      );
+
+      // Simulated "Tap" impact micro-recoil at 3.3s
+      tl.fromTo(
+        "#tap-android-ocr",
+        { scale: 0.4, opacity: 1 },
+        { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" },
+        3.3
+      );
+      tl.fromTo(
+        "#tap-ios-append",
+        { scale: 0.4, opacity: 1 },
+        { scale: 2.4, opacity: 0, duration: 0.6, ease: "power2.out" },
+        3.3
+      );
+
+      tl.to(
+        "#phone-android",
+        { scale: 0.96, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.inOut" },
+        3.3
+      );
+      tl.to(
+        "#phone-ios",
+        { scale: 0.96, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.inOut" },
+        3.3
+      );
+
+      // Screen transition on Android: Home -> OCR Scanner
+      tl.to("#android-img-home", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 3.35);
+      tl.fromTo(
+        "#android-img-scan",
+        { opacity: 0, scale: 1.04 },
+        { opacity: 1, scale: 1.0, duration: 0.45, ease: "power2.out" },
+        3.35
+      );
+
+      // Laser scanline sweeping down the OCR document using y transform
+      tl.fromTo(
+        "#ocr-laser-line",
+        { opacity: 0, y: 120 },
+        { opacity: 1, y: 180, duration: 0.25, ease: "power1.out" },
+        3.7
+      );
+      tl.to(
+        "#ocr-laser-line",
+        { y: 620, duration: 1.4, ease: "power1.inOut" },
+        3.95
+      );
+      tl.to(
+        "#ocr-laser-line",
+        { opacity: 0, duration: 0.2 },
+        5.35
+      );
+
+      // OCR Badge pops in
+      tl.fromTo(
+        "#badge-ocr",
+        { opacity: 0, scale: 0.7, x: -30 },
+        { opacity: 1, scale: 1.0, x: 0, duration: 0.5, ease: "back.out(1.5)" },
+        3.8
+      );
+
+      // Screen transition on iOS: Home -> Quick Append
+      tl.to("#ios-img-home", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 3.35);
+      tl.fromTo(
+        "#ios-img-append",
+        { opacity: 0, scale: 1.04 },
+        { opacity: 1, scale: 1.0, duration: 0.45, ease: "power2.out" },
+        3.35
+      );
+
+      // ════════════════════════════════════════════════════════════
+      // ACT 3: The Markdown Forge (5.5s – 8.5s)
+      // ════════════════════════════════════════════════════════════
+
+      // Android shows scanned result
+      tl.to("#android-img-scan", { opacity: 0, duration: 0.3 }, 5.4);
+      tl.fromTo(
+        "#android-img-res",
+        { opacity: 0, scale: 1.02 },
+        { opacity: 1, scale: 1.0, duration: 0.4, ease: "power2.out" },
+        5.4
+      );
+
+      // Phones rotate slightly inward to focus on center
+      tl.to("#phone-android", { rotateY: 10, x: 50, duration: 0.9, ease: "power3.out" }, 5.5);
+      tl.to("#phone-ios", { rotateY: -10, x: -50, duration: 0.9, ease: "power3.out" }, 5.5);
+
+      // Radial violet energy wave pulse
+      tl.fromTo(
+        "#purple-wave",
+        { opacity: 0.8, scale: 0.3 },
+        { opacity: 0, scale: 2.2, duration: 1.5, ease: "power2.out" },
+        5.4
+      );
+
+      // Central Markdown Forge Card ascends
+      tl.fromTo(
+        "#markdown-forge-card",
+        { opacity: 0, scale: 0.72, y: 50 },
+        { opacity: 1, scale: 1.0, y: 0, duration: 0.85, ease: "back.out(1.3)" },
+        5.5
+      );
+
+      // Checklist item 1 checks
+      tl.to(
+        "#check-1",
+        { backgroundColor: "#10b981", borderColor: "#10b981", duration: 0.2 },
+        6.4
+      );
+      tl.to(
+        "#check-1 svg",
+        { display: "block", duration: 0 },
+        6.4
+      );
+
+      // Checklist item 2 checks
+      tl.to(
+        "#check-2",
+        { backgroundColor: "#10b981", borderColor: "#10b981", duration: 0.2 },
+        7.0
+      );
+      tl.to(
+        "#check-2 svg",
+        { display: "block", duration: 0 },
+        7.0
+      );
+
+      // Telemetry badges burst outwards
+      tl.fromTo(
+        "#badge-lag",
+        { opacity: 0, scale: 0.7, x: -40 },
+        { opacity: 1, scale: 1.0, x: 0, duration: 0.5, ease: "back.out(1.5)" },
+        5.9
+      );
+      tl.fromTo(
+        "#badge-local",
+        { opacity: 0, scale: 0.7, x: 40 },
+        { opacity: 1, scale: 1.0, x: 0, duration: 0.5, ease: "back.out(1.5)" },
+        6.0
+      );
+
+      // ════════════════════════════════════════════════════════════
+      // ACT 4: Outro Lockup & CTA (8.5s – 11.0s)
+      // ════════════════════════════════════════════════════════════
+
+      // Markdown card & badges dissolve cleanly
+      tl.to(
+        "#markdown-forge-card",
+        { opacity: 0, scale: 0.88, y: -30, duration: 0.45, ease: "power2.in" },
+        8.0
+      );
+      tl.to(
+        ["#badge-lag", "#badge-ocr", "#badge-local"],
+        { opacity: 0, scale: 0.8, duration: 0.35, ease: "power2.in" },
+        8.1
+      );
+
+      // Phones settle into final hero stance on the flanks
+      tl.to(
+        "#phone-android",
+        { rotateY: 14, x: -90, scale: 0.92, duration: 0.9, ease: "power3.inOut" },
+        8.5
+      );
+      tl.to(
+        "#phone-ios",
+        { rotateY: -14, x: 90, scale: 0.92, duration: 0.9, ease: "power3.inOut" },
+        8.5
+      );
+
+      // Outro lockup reveals in center
+      tl.fromTo(
+        "#outro-lockup",
+        { opacity: 0, scale: 0.92, y: 30 },
+        { opacity: 1, scale: 1.0, y: 0, duration: 0.8, ease: "power3.out" },
+        8.7
+      );
+
+      // CTA pill glow bounce
+      tl.fromTo(
+        ".outro-cta-pill",
+        { scale: 0.94 },
+        { scale: 1.04, duration: 0.7, ease: "power2.out", yoyo: true, repeat: 1 },
+        9.5
+      );
+
+      // Hold until exactly 11.0s
+      tl.to({}, { duration: 0.5 }, 10.5);
+
+      // Register timeline with HyperFrames runtime
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
