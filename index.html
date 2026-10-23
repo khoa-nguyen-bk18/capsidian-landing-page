@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capsidian | Obsidian's Ultimate Mobile Companion for Android</title>
-    <meta name="description" content="Capture thoughts, not just text. Capsidian is a local-first Android companion for your Obsidian vault, featuring high-speed OCR, YouTube metadata extraction, and instant-access widgets.">
+    <title>Capsidian | Obsidian's Ultimate Mobile Companion</title>
+    <meta name="description" content="Capture thoughts, not just text. Capsidian is the local-first mobile companion for your Obsidian vault, featuring high-speed OCR, YouTube clipping, and instant-access widgets.">
     <meta name="theme-color" content="#09090b">
     <link rel="canonical" href="https://capsidian.com/">
     
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="Capsidian">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Capsidian | Obsidian's Ultimate Mobile Companion">
-    <meta property="og:description" content="The fastest way to capture, review, and interact with your Obsidian vault on Android. Local-first. Privacy-focused.">
+    <meta property="og:description" content="The fastest way to capture, review, and interact with your Obsidian vault on mobile. Local-first. Privacy-focused.">
     <meta property="og:image" content="https://capsidian.com/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1024">
@@ -24,7 +24,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Capsidian | Obsidian's Ultimate Mobile Companion">
-    <meta name="twitter:description" content="The fastest way to capture, review, and interact with your Obsidian vault on Android. Local-first. Privacy-focused.">
+    <meta name="twitter:description" content="The fastest way to capture, review, and interact with your Obsidian vault on mobile. Local-first. Privacy-focused.">
     <meta name="twitter:image" content="https://capsidian.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Capsidian mobile app interface">
 
@@ -43,9 +43,9 @@
                 <span>Capsidian</span>
             </a>
             <div class="nav-links">
-                <a href="#how-it-works" class="nav-link">How It Works</a>
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#privacy" class="nav-link">Privacy</a>
+                <a href="#simulator" class="nav-link">Simulator</a>
+                <a href="#sync-automation" class="nav-link">Automation</a>
+                <a href="#trust" class="nav-link">Local-First</a>
                 <a href="#faq" class="nav-link">FAQ</a>
                 <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track-cta="navbar">
                     <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -57,113 +57,30 @@
 
     <main id="main-content">
 
-        <!-- ═══ HERO ═══ -->
-        <section class="hero" aria-label="Product introduction">
-            <div class="container hero-content">
-                <div class="hero-text-block">
-                    <!-- Eyebrow 1 of 2 across page -->
-                    <div class="eyebrow reveal">
-                        <span class="status-indicator" aria-hidden="true"></span>
-                        <span>Public Beta</span>
-                    </div>
-                    <h1 class="reveal reveal-delay-1">
-                        Your Obsidian Vault,<br>
-                        <span class="text-accent">Accelerated.</span>
-                    </h1>
-                    <!-- Exactly 19 words (under 20-word cap) -->
-                    <p class="hero-desc reveal reveal-delay-2">
-                        The fastest way to capture, review, and interact with your vault on Android. Local-first, privacy-focused, and lightning fast.
-                    </p>
-                    <div class="hero-actions reveal reveal-delay-3">
-                        <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="hero">
-                            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                            <span>Get it on Google Play</span>
-                        </a>
-                        <a href="#features" class="btn btn-secondary">
-                            <span>Explore Features</span>
-                            <span class="arrow-char" aria-hidden="true">&darr;</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="hero-visual reveal reveal-delay-2">
-                    <div class="hero-mockup-frame" id="hero-tilt">
-                        <img src="./src/assets/hero-mockup.webp" alt="Capsidian Android app showing Obsidian mobile note interface" id="hero-img" width="1024" height="1024" fetchpriority="high" decoding="async">
-                    </div>
-                    <!-- Clean telemetry spec rail replacing former floating badges -->
-                    <div class="spec-rail">
-                        <div class="spec-item">
-                            <span class="spec-bullet" aria-hidden="true">&bull;</span>
-                            <span>100% On-Device</span>
-                        </div>
-                        <div class="spec-divider" aria-hidden="true"></div>
-                        <div class="spec-item">
-                            <span class="spec-bullet" aria-hidden="true">&bull;</span>
-                            <span>Zero Telemetry</span>
-                        </div>
-                        <div class="spec-divider" aria-hidden="true"></div>
-                        <div class="spec-item">
-                            <span class="spec-bullet" aria-hidden="true">&bull;</span>
-                            <span>Pure Markdown (.md)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══ SEE HOW IT WORKS / INTERACTIVE SIMULATOR ═══ -->
-        <section id="how-it-works" class="how-it-works-section" aria-label="Interactive Android simulator">
+        <!-- ═══ HERO & INTERACTIVE SIMULATOR (Side-by-side on desktop, phone on top on mobile) ═══ -->
+        <section id="simulator" class="simulator-hero-section" aria-label="Interactive mobile simulator">
             <div class="container">
-                <div class="section-header">
-                    <div class="eyebrow reveal">
-                        <span class="status-indicator" aria-hidden="true"></span>
-                        <span>Interactive Simulator</span>
-                    </div>
-                    <h2 class="section-title reveal reveal-delay-1">See How It <span class="text-accent">Works</span></h2>
-                    <p class="section-subtitle reveal reveal-delay-2">
-                        Click the glowing buttons on the widget or choose a flow below to test-drive Capsidian's capture speed.
-                    </p>
-                </div>
+                <div class="simulator-hero-grid">
+                    
+                    <!-- Left Column (Desktop): Interactive Simulator & Switcher & Tabs -->
+                    <div class="simulator-hero-interactive">
+                        <!-- Platform Switcher -->
+                        <div class="simulator-platform-switcher" role="radiogroup" aria-label="Device Simulator Platform">
+                            <button type="button" class="platform-toggle-btn active" data-platform-btn="android" role="radio" aria-checked="true" aria-label="Android Simulator">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5676-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.75h24c-.3432-4.0911-2.6889-7.5633-6.1185-9.4286"/>
+                                </svg>
+                                <span>Android</span>
+                            </button>
+                            <button type="button" class="platform-toggle-btn" data-platform-btn="ios" role="radio" aria-checked="false" aria-label="iOS Simulator">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
+                                </svg>
+                                <span>iOS</span>
+                            </button>
+                        </div>
 
-                <div class="simulator-wrapper reveal reveal-delay-2">
-                    <!-- Simulator Platform Switcher -->
-                    <div class="simulator-platform-switcher" role="radiogroup" aria-label="Device Simulator Platform">
-                        <button type="button" class="platform-toggle-btn active" data-platform-btn="android" role="radio" aria-checked="true" aria-label="Android Simulator">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5676-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.75h24c-.3432-4.0911-2.6889-7.5633-6.1185-9.4286"/>
-                            </svg>
-                            <span>Android</span>
-                        </button>
-                        <button type="button" class="platform-toggle-btn" data-platform-btn="ios" role="radio" aria-checked="false" aria-label="iOS Simulator">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
-                            </svg>
-                            <span>iOS</span>
-                        </button>
-                    </div>
-
-                    <!-- Flow Navigation Tabs -->
-                    <div class="simulator-tabs" id="simulator-tabs" role="tablist" aria-label="Simulator features">
-                        <button class="sim-tab active" data-flow="ocr" role="tab" aria-selected="true" aria-controls="sim-panel">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <span>OCR Multi-Cap</span>
-                        </button>
-                        <button class="sim-tab" data-flow="append" role="tab" aria-selected="false" aria-controls="sim-panel">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            <span>Quick Append</span>
-                        </button>
-                        <button class="sim-tab" data-flow="calendar" role="tab" aria-selected="false" aria-controls="sim-panel">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
-                            <span>Calendar Tasks</span>
-                        </button>
-                        <button class="sim-tab" data-flow="share" role="tab" aria-selected="false" aria-controls="sim-panel">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                            <span>Universal Share</span>
-                        </button>
-                    </div>
-
-                    <div class="simulator-layout">
-                        <!-- Left: Interactive Phone Mockup -->
+                        <!-- Interactive Phone Container -->
                         <div class="simulator-phone-container">
                             <div class="phone-chassis platform-android" id="phone-chassis">
                                 <div class="phone-screen" id="phone-screen">
@@ -204,11 +121,71 @@
                             </div>
                             <div class="phone-hint">
                                 <span class="hint-dot" aria-hidden="true"></span>
-                                <span id="phone-hint-text">Click any highlighted icon on screen or switch tabs above</span>
+                                <span id="phone-hint-text">Click highlighted icons or switch flows below to test-drive Capsidian</span>
                             </div>
                         </div>
 
-                        <!-- Right: Story Narrator & Step Controller -->
+                        <!-- Core Offer Functions / Flow Tabs (Placed Below Phone Container) -->
+                        <div class="simulator-tabs" id="simulator-tabs" role="tablist" aria-label="Simulator features">
+                            <button class="sim-tab active" data-flow="ocr" role="tab" aria-selected="true" aria-controls="sim-panel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                <span>AI OCR Multi-Cap</span>
+                            </button>
+                            <button class="sim-tab" data-flow="append" role="tab" aria-selected="false" aria-controls="sim-panel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                <span>Quick Append</span>
+                            </button>
+                            <button class="sim-tab" data-flow="calendar" role="tab" aria-selected="false" aria-controls="sim-panel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+                                <span>Calendar Tasks</span>
+                            </button>
+                            <button class="sim-tab" data-flow="share" role="tab" aria-selected="false" aria-controls="sim-panel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                <span>Universal Share</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Desktop): Narrative & Stepper -->
+                    <div class="simulator-hero-narrative">
+                        <!-- Header block -->
+                        <div class="hero-header-block">
+                            <div class="eyebrow reveal">
+                                <span class="status-indicator" aria-hidden="true"></span>
+                                <span>Interactive Simulator</span>
+                            </div>
+                            <h1 class="hero-title reveal reveal-delay-1">
+                                Your Obsidian Vault, <span class="text-accent">Accelerated.</span>
+                            </h1>
+                            <p class="hero-desc reveal reveal-delay-2">
+                                The fastest way to capture, review, and interact with your second brain. Zero friction, AI OCR, and widgets right on your home screen.
+                            </p>
+                            <div class="hero-actions reveal reveal-delay-3">
+                                <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="hero">
+                                    <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Get it on Google Play</span>
+                                </a>
+                                <div class="btn-apple-coming-soon" role="status" aria-label="Apple App Store coming soon, in review" title="iOS build is currently undergoing Apple App Store review">
+                                    <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
+                                    </svg>
+                                    <span class="btn-text-group">
+                                        <span class="btn-subtext">Apple App Store</span>
+                                        <span class="btn-maintext">Coming Soon</span>
+                                    </span>
+                                    <span class="badge-in-review">
+                                        <span class="status-dot-pulse" aria-hidden="true"></span>
+                                        <span>In Review</span>
+                                    </span>
+                                </div>
+                                <div class="hero-spec-tag">
+                                    <span class="spec-dot" aria-hidden="true"></span>
+                                    <span>100% On-Device · Pure .md</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Story Narrator & Step Controller -->
                         <div class="simulator-info-panel" id="sim-panel" role="tabpanel">
                             <div class="info-card">
                                 <div class="info-badge-row">
@@ -239,7 +216,7 @@
                                         <span>Next Step</span>
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                                     </button>
-                                    <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sim" title="Return to Android Home Screen">
+                                    <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sim" title="Return to Home Screen">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
                                         <span>Home Screen</span>
                                     </button>
@@ -253,200 +230,212 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- ═══ FRICTION / PROBLEM TO SOLUTION ═══ -->
-        <section id="friction" aria-label="Pain points and solutions">
+        <!-- ═══ BACKGROUND AUTOMATION OBSIDIAN SYNC SECTION ═══ -->
+        <section id="sync-automation" class="sync-automation-section" aria-label="Background automation and Obsidian sync">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title reveal">Mobile Obsidian is <span class="text-accent">Frustrating</span></h2>
-                    <p class="section-subtitle reveal reveal-delay-1">Sound familiar? You are not alone.</p>
+                    <div class="eyebrow reveal">
+                        <span class="status-indicator status-sync-active" aria-hidden="true"></span>
+                        <span>Background Automation</span>
+                    </div>
+                    <h2 class="section-title reveal reveal-delay-1">Silent, Automated <span class="text-accent">Obsidian Sync</span></h2>
+                    <p class="section-subtitle reveal reveal-delay-2">
+                        Never worry about manual transfers or missing notes. Capsidian silently syncs your mobile captures into your Obsidian vault in the background—customized to your schedule, battery, and network preferences.
+                    </p>
                 </div>
 
-                <div class="friction-grid">
-                    <!-- Friction Card 1 -->
-                    <div class="friction-card reveal">
-                        <div class="card-icon-wrap" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="sync-automation-grid">
+                    <!-- Left: Interactive Sync Engine Console Card -->
+                    <div class="sync-console-card reveal">
+                        <div class="sync-console-header">
+                            <div class="sync-console-title-group">
+                                <span class="sync-daemon-indicator" aria-hidden="true"></span>
+                                <span class="sync-console-title">Sync Engine Daemon</span>
+                            </div>
+                            <span class="sync-daemon-badge">Active · In Background</span>
                         </div>
-                        <h3 class="card-title">Slow Vault Access</h3>
-                        <p class="pain-statement">"Opening my vault on mobile takes forever..."</p>
-                        <div class="solution-block">
-                            <span class="solution-tag">Capsidian Solution</span>
-                            <p class="solution-text">Instant-access home screen widgets display your Daily Note, recent files, and calendar. No app launch required.</p>
-                        </div>
-                    </div>
 
-                    <!-- Friction Card 2 -->
-                    <div class="friction-card reveal reveal-delay-1">
-                        <div class="card-icon-wrap" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <!-- Sync Frequency Selector (Interactive) -->
+                        <div class="sync-control-group">
+                            <label class="sync-control-label">
+                                <span>Automation Frequency</span>
+                                <span class="sync-label-desc">Choose how frequently Capsidian updates your vault automatically</span>
+                            </label>
+                            <div class="sync-frequency-options" role="radiogroup" aria-label="Vault sync frequency options">
+                                <button type="button" class="sync-freq-btn" data-freq="instant" role="radio" aria-checked="false">
+                                    <span class="freq-name">Instant</span>
+                                    <span class="freq-meta">On Capture</span>
+                                </button>
+                                <button type="button" class="sync-freq-btn active" data-freq="15m" role="radio" aria-checked="true">
+                                    <span class="freq-name">Every 15 min</span>
+                                    <span class="freq-badge">Recommended</span>
+                                </button>
+                                <button type="button" class="sync-freq-btn" data-freq="hourly" role="radio" aria-checked="false">
+                                    <span class="freq-name">Hourly</span>
+                                    <span class="freq-meta">Low Impact</span>
+                                </button>
+                                <button type="button" class="sync-freq-btn" data-freq="daily" role="radio" aria-checked="false">
+                                    <span class="freq-name">Every 6 hrs</span>
+                                    <span class="freq-meta">Batch Mode</span>
+                                </button>
+                            </div>
                         </div>
-                        <h3 class="card-title">Clunky Mobile Input</h3>
-                        <p class="pain-statement">"I have to manually type everything on a tiny keyboard..."</p>
-                        <div class="solution-block">
-                            <span class="solution-tag">Capsidian Solution</span>
-                            <p class="solution-text">AI-powered OCR captures text from books, whiteboards, and handwritten notes. Speech-to-text handles the rest.</p>
-                        </div>
-                    </div>
 
-                    <!-- Friction Card 3 -->
-                    <div class="friction-card reveal reveal-delay-2">
-                        <div class="card-icon-wrap" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                        <!-- User Options & Policy Rules -->
+                        <div class="sync-policy-switches">
+                            <div class="sync-switch-row">
+                                <div class="sync-switch-info">
+                                    <span class="sync-switch-name">Sync on App Close</span>
+                                    <span class="sync-switch-hint">Triggers automated background push immediately after capturing</span>
+                                </div>
+                                <span class="sync-toggle-mock active" aria-hidden="true"><span class="toggle-knob"></span></span>
+                            </div>
+                            <div class="sync-switch-row">
+                                <div class="sync-switch-info">
+                                    <span class="sync-switch-name">Wi-Fi Only Mode</span>
+                                    <span class="sync-switch-hint">Conserves cellular data for large multi-page OCR image attachments</span>
+                                </div>
+                                <span class="sync-toggle-mock active" aria-hidden="true"><span class="toggle-knob"></span></span>
+                            </div>
+                            <div class="sync-switch-row">
+                                <div class="sync-switch-info">
+                                    <span class="sync-switch-name">Battery Saver Pause</span>
+                                    <span class="sync-switch-hint">Pauses background tasks when device battery drops below 20%</span>
+                                </div>
+                                <span class="sync-toggle-mock active" aria-hidden="true"><span class="toggle-knob"></span></span>
+                            </div>
                         </div>
-                        <h3 class="card-title">Messy Research</h3>
-                        <p class="pain-statement">"My YouTube notes are a disaster of copy-pasted links..."</p>
-                        <div class="solution-block">
-                            <span class="solution-tag">Capsidian Solution</span>
-                            <p class="solution-text">Share a YouTube URL and Capsidian extracts the title, channel, metadata, and full subtitles into a clean Markdown note.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- ═══ FEATURE DEEP-DIVES ═══ -->
-        <section id="features" aria-label="Core features">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title reveal">Engineered for <span class="text-accent">Speed &amp; Flow</span></h2>
-                    <p class="section-subtitle reveal reveal-delay-1">Capture knowledge from any format and interact with your second brain in one touch.</p>
-                </div>
-
-                <div class="features-stack">
-                    <!-- Feature Tile 1: Capture Suite -->
-                    <div class="feature-card reveal">
-                        <div class="feature-copy">
-                            <h3 class="feature-heading">The Knowledge Snatcher</h3>
-                            <p class="feature-lead">Turn any source of incoming information into a perfectly structured Markdown note in seconds.</p>
-                            
-                            <ul class="feature-bullets">
-                                <li class="bullet-item">
-                                    <div class="bullet-icon" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </div>
-                                    <div class="bullet-content">
-                                        <strong>AI-Powered OCR:</strong> Extract text from images, book pages, and handwritten notes with near-perfect accuracy.
-                                    </div>
-                                </li>
-                                <li class="bullet-item">
-                                    <div class="bullet-icon" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </div>
-                                    <div class="bullet-content">
-                                        <strong>YouTube Integration:</strong> Share a video link to automatically save title, channel, timestamps, and full subtitles.
-                                    </div>
-                                </li>
-                                <li class="bullet-item">
-                                    <div class="bullet-icon" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </div>
-                                    <div class="bullet-content">
-                                        <strong>Voice-to-Vault:</strong> High-fidelity speech transcription that writes directly into your vault.
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="feature-media">
-                            <div class="media-frame">
-                                <img src="./src/assets/ocr-feature.webp" alt="AI OCR capturing text from a book into Markdown note" width="1200" height="900" loading="lazy" decoding="async">
+                        <!-- Live Vault Stream Simulation -->
+                        <div class="sync-console-feed">
+                            <div class="sync-feed-header">
+                                <span class="feed-header-text">Live Vault Activity</span>
+                                <span class="feed-status-text" id="sync-feed-status">Active schedule · Next background sync in ~12 min</span>
+                            </div>
+                            <div class="sync-log-entries">
+                                <div class="sync-log-item">
+                                    <span class="log-time">13:30:12</span>
+                                    <span class="log-icon sync-success" aria-hidden="true">✓</span>
+                                    <span class="log-msg">Appended 2 quick notes &rarr; <code>Daily/2026-10-23.md</code></span>
+                                    <span class="log-dur">12ms</span>
+                                </div>
+                                <div class="sync-log-item">
+                                    <span class="log-time">13:15:00</span>
+                                    <span class="log-icon sync-success" aria-hidden="true">✓</span>
+                                    <span class="log-msg">Processed OCR scan &rarr; <code>Inbox/Book-Notes.md</code></span>
+                                    <span class="log-dur">18ms</span>
+                                </div>
+                                <div class="sync-log-item">
+                                    <span class="log-time">13:00:00</span>
+                                    <span class="log-icon sync-success" aria-hidden="true">✓</span>
+                                    <span class="log-msg">Scheduled background check &bull; 0 conflicts &bull; Vault clean</span>
+                                    <span class="log-dur">4ms</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Feature Tile 2: Widgets & Visibility -->
-                    <div class="feature-card feature-card-alt reveal">
-                        <div class="feature-media">
-                            <div class="media-frame">
-                                <img src="./src/assets/widget-showcase.webp" alt="Android home screen widgets displaying Obsidian vault data" width="1024" height="1024" loading="lazy" decoding="async">
+                    <!-- Right: Key Architectural Pillars (3 feature cards) -->
+                    <div class="sync-pillars-col">
+                        <div class="sync-pillar-card reveal reveal-delay-1">
+                            <div class="pillar-icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="pillar-content">
+                                <h3 class="pillar-title">Automated Frequency Options</h3>
+                                <p class="pillar-desc">
+                                    Full control over when and how your vault syncs. Choose immediate push on every capture, background intervals every 15 minutes, or hourly sweeps.
+                                </p>
                             </div>
                         </div>
-                        <div class="feature-copy">
-                            <h3 class="feature-heading">Your Vault, At a Glance</h3>
-                            <p class="feature-lead">Customizable Android widgets keep your most critical Obsidian notes always visible on your home screen.</p>
-                            
-                            <ul class="feature-bullets">
-                                <li class="bullet-item">
-                                    <div class="bullet-icon" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </div>
-                                    <div class="bullet-content">
-                                        <strong>Daily Note Preview:</strong> See your morning plan, checklist, and journal without opening anything.
-                                    </div>
-                                </li>
-                                <li class="bullet-item">
-                                    <div class="bullet-icon" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </div>
-                                    <div class="bullet-content">
-                                        <strong>Recently Modified:</strong> One tap to jump back into your most active notes.
-                                    </div>
-                                </li>
-                                <li class="bullet-item">
-                                    <div class="bullet-icon" aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </div>
-                                    <div class="bullet-content">
-                                        <strong>Quick Capture Widget:</strong> A single tap to create a new note directly from your home screen.
-                                    </div>
-                                </li>
-                            </ul>
+
+                        <div class="sync-pillar-card reveal reveal-delay-2">
+                            <div class="pillar-icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div class="pillar-content">
+                                <h3 class="pillar-title">Battery &amp; Network Conscious</h3>
+                                <p class="pillar-desc">
+                                    Leverages native OS background tasks (Android WorkManager &amp; iOS BGTaskScheduler) with Doze mode compatibility, Wi-Fi only mode, and zero CPU drain.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="sync-pillar-card reveal reveal-delay-3">
+                            <div class="pillar-icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3L21.5 8"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2L2.5 16"/></svg>
+                            </div>
+                            <div class="pillar-content">
+                                <h3 class="pillar-title">Obsidian Sync &amp; Syncthing Ready</h3>
+                                <p class="pillar-desc">
+                                    Operates directly on standard Markdown files. Plays flawlessly alongside official Obsidian Sync, Syncthing, Git, Dropbox, or iCloud Drive.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ TRUST & PRIVACY ═══ -->
-        <section id="privacy" aria-label="Privacy and architecture">
+        <!-- ═══ TRUST & ARCHITECTURE (Minimal Swiss Grid) ═══ -->
+        <section id="trust" class="trust-section" aria-label="Privacy and architecture">
             <div class="container">
                 <div class="section-header">
-                    <!-- Eyebrow 2 of 2 across page -->
                     <div class="eyebrow reveal">
                         <span class="status-indicator" aria-hidden="true"></span>
                         <span>Local-First Architecture</span>
                     </div>
                     <h2 class="section-title reveal reveal-delay-1">Built for the <span class="text-accent">Privacy-Conscious</span></h2>
-                    <p class="section-subtitle reveal reveal-delay-2">Your ideas are your own. Capsidian respects that by staying completely out of the way.</p>
+                    <p class="section-subtitle reveal reveal-delay-2">Your ideas are your own. Capsidian stays completely on-device and out of the way.</p>
                 </div>
 
                 <div class="trust-grid">
                     <div class="trust-card reveal">
                         <div class="trust-icon-box" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         </div>
                         <h3 class="trust-title">100% Local-First</h3>
-                        <p class="trust-desc">No servers, no accounts, no telemetry. Your files never leave your device. Period.</p>
+                        <p class="trust-desc">No servers, no accounts, no sign-up. Your vault files never leave your device.</p>
                     </div>
 
                     <div class="trust-card reveal reveal-delay-1">
                         <div class="trust-icon-box" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                         </div>
-                        <h3 class="trust-title">Respects Your Structure</h3>
-                        <p class="trust-desc">No proprietary folders or hidden metadata. Standard Markdown files in your existing folder structure.</p>
+                        <h3 class="trust-title">Pure Markdown (.md)</h3>
+                        <p class="trust-desc">No proprietary folders or lock-in. Standard Markdown directly in your vault hierarchy.</p>
                     </div>
 
                     <div class="trust-card reveal reveal-delay-2">
                         <div class="trust-icon-box" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3L21.5 8"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2L2.5 16"/></svg>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         </div>
-                        <h3 class="trust-title">Open &amp; Independent</h3>
-                        <p class="trust-desc">Built by Obsidian fans, for Obsidian fans. Works seamlessly with Sync, Syncthing, Git, or Dropbox.</p>
+                        <h3 class="trust-title">Private by Design</h3>
+                        <p class="trust-desc">We never inspect, log, or track your personal thoughts or note contents.</p>
+                    </div>
+
+                    <div class="trust-card reveal reveal-delay-3">
+                        <div class="trust-icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3L21.5 8"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2L2.5 16"/></svg>
+                        </div>
+                        <h3 class="trust-title">Open Sync Ready</h3>
+                        <p class="trust-desc">Compatible with Obsidian Sync, Syncthing, Git, Dropbox, or standard local folders.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ FAQ ═══ -->
-        <section id="faq" aria-label="Frequently asked questions">
+        <!-- ═══ ESSENTIAL FAQ ═══ -->
+        <section id="faq" class="faq-section" aria-label="Frequently asked questions">
             <div class="container">
                 <div class="section-header">
                     <h2 class="section-title reveal">Frequently Asked Questions</h2>
-                    <p class="section-subtitle reveal reveal-delay-1">Everything you need to know about compatibility, storage, and privacy.</p>
+                    <p class="section-subtitle reveal reveal-delay-1">Quick answers on storage, compatibility, and privacy.</p>
                 </div>
 
                 <div class="faq-container">
@@ -458,7 +447,7 @@
                             </span>
                         </button>
                         <div class="faq-answer">
-                            <p>Absolutely. Capsidian only writes standard Markdown (.md) files and properties. Capsidian follows Obsidian's file structure conventions precisely, ensuring 100% compatibility with your existing notes and plugins.</p>
+                            <p>Absolutely. Capsidian only writes standard Markdown (.md) files. It follows Obsidian's folder conventions precisely, ensuring 100% compatibility with your existing notes, links, and community plugins.</p>
                         </div>
                     </div>
 
@@ -470,7 +459,7 @@
                             </span>
                         </button>
                         <div class="faq-answer">
-                            <p>Yes! Capsidian writes to your local Android folder. Obsidian Sync, Syncthing, Dropbox, or any folder-based sync tool will pick up the changes automatically. We do not interfere with your sync workflow.</p>
+                            <p>Yes. Capsidian writes to your local vault folder. Obsidian Sync, Syncthing, Dropbox, or Git will detect the file changes automatically without conflict.</p>
                         </div>
                     </div>
 
@@ -482,55 +471,7 @@
                             </span>
                         </button>
                         <div class="faq-answer">
-                            <p>Capsidian is currently in Beta and free to use. We plan to keep the core local-first features free forever, with premium AI-powered features (OCR, transcription) available via an optional subscription.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item reveal reveal-delay-3">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Will this mess up my vault?</span>
-                            <span class="faq-icon" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            </span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>No. Capsidian creates clean Markdown files and never modifies your existing notes. No hidden migrations, no proprietary formats. What you see is what Obsidian sees.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item reveal reveal-delay-4">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Which devices support Capsidian?</span>
-                            <span class="faq-icon" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            </span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>Capsidian is currently available for Android devices through Google Play.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item reveal reveal-delay-5">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Can Capsidian use my existing Obsidian vault?</span>
-                            <span class="faq-icon" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            </span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>Yes. Choose your existing local vault folder and Capsidian will work with its standard Markdown files and folder structure.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item reveal reveal-delay-5">
-                        <button class="faq-question" type="button" aria-expanded="false">
-                            <span>Does Capsidian require an account?</span>
-                            <span class="faq-icon" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            </span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>No. Capsidian is local-first, so you can use the core app without creating an account or sending your vault to our servers.</p>
+                            <p>Capsidian is free to use. Core local-first capture and widgets remain free forever.</p>
                         </div>
                     </div>
                 </div>
@@ -541,12 +482,25 @@
         <section class="cta-section" aria-label="Download call to action">
             <div class="container cta-content">
                 <h2 class="section-title reveal">Don't let your best ideas <span class="text-accent">evaporate.</span></h2>
-                <p class="section-subtitle reveal reveal-delay-1">Capture ideas faster and keep your Obsidian workflow moving wherever you are.</p>
+                <p class="section-subtitle reveal reveal-delay-1">Instant capture, high-speed OCR, and local-first peace of mind for Obsidian.</p>
                 <div class="hero-actions reveal reveal-delay-2">
                     <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="bottom_cta">
                         <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                         <span>Get it on Google Play</span>
                     </a>
+                    <div class="btn-apple-coming-soon" role="status" aria-label="Apple App Store coming soon, in review" title="iOS build is currently undergoing Apple App Store review">
+                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
+                        </svg>
+                        <span class="btn-text-group">
+                            <span class="btn-subtext">Apple App Store</span>
+                            <span class="btn-maintext">Coming Soon</span>
+                        </span>
+                        <span class="badge-in-review">
+                            <span class="status-dot-pulse" aria-hidden="true"></span>
+                            <span>In Review</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -565,16 +519,16 @@
                     <p class="footer-brand-desc">The local-first mobile companion for your second brain. Capture faster. Think bigger.</p>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-col-title">Product</h3>
+                    <h3 class="footer-col-title">Navigation</h3>
                     <ul class="footer-links-list">
-                        <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
-                        <li><a href="#features" class="footer-link">Features</a></li>
-                        <li><a href="#privacy" class="footer-link">Privacy</a></li>
+                        <li><a href="#simulator" class="footer-link">Simulator</a></li>
+                        <li><a href="#sync-automation" class="footer-link">Background Sync</a></li>
+                        <li><a href="#trust" class="footer-link">Local-First</a></li>
                         <li><a href="#faq" class="footer-link">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-col-title">Support & Legal</h3>
+                    <h3 class="footer-col-title">Community & Legal</h3>
                     <ul class="footer-links-list">
                         <li><a href="/support" class="footer-link">Support</a></li>
                         <li><a href="https://t.me/capsidian" target="_blank" rel="noopener" class="footer-link" data-track-outbound="telegram">Telegram Channel</a></li>
@@ -584,7 +538,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>2026 Capsidian. Built by Obsidian fans, for Obsidian fans. Not affiliated with <a href="https://obsidian.md" target="_blank" rel="noopener" data-track-outbound="obsidian">Obsidian.md</a>.</p>
+                <p>&copy; 2026 Capsidian. Built by Obsidian fans, for Obsidian fans. Not affiliated with <a href="https://obsidian.md" target="_blank" rel="noopener" data-track-outbound="obsidian">Obsidian.md</a>.</p>
             </div>
         </div>
     </footer>

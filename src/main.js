@@ -1060,7 +1060,7 @@ if (typeof window !== 'undefined') {
     }
   };
 
-  const simSection = document.getElementById('interactive-demo');
+  const simSection = document.getElementById('simulator') || document.getElementById('interactive-demo') || document.getElementById('how-it-works');
   if (simSection && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some(e => e.isIntersecting)) {
@@ -1297,14 +1297,14 @@ function updateSimulator(transitionImage = true) {
   if (phoneHintText) {
     if (isHome) {
       phoneHintText.textContent = currentPlatform === 'ios'
-        ? 'Select glowing icons on the iOS widget or choose a flow tab above'
-        : 'Select any glowing icon on screen or choose a flow tab above';
+        ? 'Select glowing icons on the iOS widget or choose a flow tab below'
+        : 'Select any glowing icon on screen or choose a flow tab below';
     } else if (step.hint) {
       phoneHintText.textContent = step.hint;
     } else if (step.isResult) {
       phoneHintText.textContent = currentPlatform === 'ios'
-        ? 'Capture complete! Tap bottom Home bar or switch tabs above'
-        : 'Capture complete! Select Home (O) on phone or try another tab';
+        ? 'Capture complete! Tap bottom Home bar or switch tabs below'
+        : 'Capture complete! Select Home (O) on phone or try another tab below';
     } else {
       phoneHintText.textContent = 'Select highlighted action on screen or click Next Step';
     }
@@ -1520,6 +1520,35 @@ if (backToTopBtn) {
 
   backToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// Sync Automation Frequency Switcher Interactivity
+const syncFreqBtns = document.querySelectorAll('.sync-freq-btn');
+const syncFeedStatus = document.getElementById('sync-feed-status');
+
+if (syncFreqBtns.length > 0) {
+  const syncStatusMessages = {
+    instant: 'Instant sync · Push directly on every capture',
+    '15m': 'Active schedule · Next background sync in ~12 min',
+    hourly: 'Low-impact mode · Next sync at the top of the hour',
+    daily: 'Batch mode · Next sync scheduled for evening window'
+  };
+
+  syncFreqBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      syncFreqBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-checked', 'true');
+
+      const freqKey = btn.getAttribute('data-freq');
+      if (syncFeedStatus && syncStatusMessages[freqKey]) {
+        syncFeedStatus.textContent = syncStatusMessages[freqKey];
+      }
+    });
   });
 }
 
