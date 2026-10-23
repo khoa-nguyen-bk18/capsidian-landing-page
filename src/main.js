@@ -125,8 +125,8 @@ if (prefersReducedMotion) {
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0,
+    rootMargin: '150px 0px 150px 0px'
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
@@ -1234,10 +1234,12 @@ function updateSimulator(transitionImage = true) {
       flowStatus.textContent = currentPlatform === 'ios' ? 'INTERACTIVE WIDGET (iOS)' : 'INTERACTIVE WIDGET';
     } else if (step.isResult) {
       flowStatus.textContent = 'SAVED TO OBSIDIAN';
-      trackSimulatorFlowComplete(currentFlowId, currentPlatform);
     } else {
       flowStatus.textContent = `STEP ${currentStepIndex + 1} OF ${flow.steps.length}`;
     }
+  }
+  if (step && step.isResult) {
+    trackSimulatorFlowComplete(currentFlowId, currentPlatform);
   }
   if (flowTitle) {
     flowTitle.textContent = flow.title;
