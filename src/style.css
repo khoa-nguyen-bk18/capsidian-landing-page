@@ -2039,16 +2039,25 @@ footer {
   }
 
   .simulator-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
     max-width: 100%;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.25rem;
+    gap: 0.35rem;
     padding: 4px;
   }
 
+  .simulator-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .sim-tab {
-    padding: 0.35rem 0.25rem;
-    font-size: 0.65rem;
-    gap: 0.2rem;
+    flex: 0 0 auto;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.68rem;
+    gap: 0.25rem;
   }
 
   .sim-tab svg {
