@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import {
   parseUtmParams,
   formatPlayStoreReferrer,
+  formatAppStoreCampaignParams,
+  detectStorePlatform,
   getUtmParams,
   enrichPlayStoreLinks,
+  enrichAppStoreLinks,
+  enrichStoreLinks,
   initAnalytics,
   firebaseConfig,
   trackPageView,
@@ -231,6 +235,121 @@ describe('Play Store Link Enrichment', () => {
   });
 });
 
+describe('Apple App Store Campaign Attribution & Store Detection', () => {
+  test('detectStorePlatform resolves from explicit platform or URL', () => {
+    assert.strictEqual(detectStorePlatform('https://apps.apple.com/app/id6810911436'), 'ios');
+    assert.strictEqual(detectStorePlatform('https://itunes.apple.com/app/id6810911436'), 'ios');
+    assert.strictEqual(detectStorePlatform('https://play.google.com/store/apps/details?id=com.devindie.keepsidian'), 'android');
+    assert.strictEqual(detectStorePlatform('https://example.com', 'ios'), 'ios');
+    assert.strictEqual(detectStorePlatform('https://example.com', 'ANDROID'), 'android');
+    assert.strictEqual(detectStorePlatform('https://example.com'), 'unknown');
+  });
+
+  test('formatAppStoreCampaignParams generates ct and mt=8 without pt when token is empty', () => {
+    const query = formatAppStoreCampaignParams('hero', {
+      utm_source: 'twitter',
+      utm_medium: 'social',
+      utm_campaign: 'ios_launch'
+    }, '');
+    const params = new URLSearchParams(query);
+    assert.strictEqual(params.get('pt'), null);
+    assert.strictEqual(params.get('ct'), 'twitter_ios_launch_hero');
+    assert.strictEqual(params.get('mt'), '8');
+  });
+
+  test('formatAppStoreCampaignParams includes pt when providerToken is provided and normalizes aliases', () => {
+    const query = formatAppStoreCampaignParams('nav', {
+      utm_source: 'capsidian_landing_page',
+      utm_campaign: 'direct'
+    }, '123456789');
+    const params = new URLSearchParams(query);
+    assert.strictEqual(params.get('pt'), '123456789');
+    assert.strictEqual(params.get('ct'), 'web_direct_navbar');
+    assert.strictEqual(params.get('mt'), '8');
+  });
+
+  test('formatAppStoreCampaignParams sanitizes special chars and enforces 30-char ct limit', () => {
+    const query = formatAppStoreCampaignParams('bottom_cta', {
+      utm_source: 'reddit community ads!',
+      utm_campaign: 'super_long_campaign_name_2026_release'
+    });
+    const params = new URLSearchParams(query);
+    const ct = params.get('ct');
+    assert.ok(ct.length <= 30, `Expected ct length <= 30, got ${ct.length}`);
+    assert.match(ct, /^[a-zA-Z0-9._-]+$/);
+  });
+
+  test('enrichAppStoreLinks runs safely in Node and enriches/updates idempotently', () => {
+    assert.doesNotThrow(() => enrichAppStoreLinks());
+
+    const mockIosAnchor = {
+      _href: 'https://apps.apple.com/app/capsidian-quick-vault-notes/id6810911436',
+      get href() { return this._href; },
+      set href(val) { this._href = val; },
+      getAttribute(attr) {
+        if (attr === 'data-track-cta') return 'hero';
+        if (attr === 'href') return this._href;
+        return null;
+      }
+    };
+
+    globalThis.document = {
+      querySelectorAll(selector) {
+        if (selector === 'a[href*="apps.apple.com"]') return [mockIosAnchor];
+        return [];
+      }
+    };
+
+    try {
+      enrichAppStoreLinks('998877');
+      assert.strictEqual(
+        mockIosAnchor.href,
+        'https://apps.apple.com/app/capsidian-quick-vault-notes/id6810911436?pt=998877&ct=web_direct_hero&mt=8'
+      );
+
+      // Idempotent second call
+      enrichAppStoreLinks('998877');
+      assert.strictEqual((mockIosAnchor.href.match(/ct=/g) || []).length, 1);
+      assert.strictEqual((mockIosAnchor.href.match(/mt=8/g) || []).length, 1);
+    } finally {
+      delete globalThis.document;
+    }
+  });
+
+  test('enrichStoreLinks enriches both Google Play and App Store anchors', () => {
+    const mockAndroid = {
+      href: 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian',
+      getAttribute(attr) {
+        if (attr === 'data-track-cta') return 'hero';
+        return null;
+      }
+    };
+    const mockIos = {
+      href: 'https://apps.apple.com/app/apple-store/id6810911436',
+      getAttribute(attr) {
+        if (attr === 'data-track-cta') return 'bottom';
+        return null;
+      }
+    };
+
+    globalThis.document = {
+      querySelectorAll(selector) {
+        if (selector === 'a[href*="play.google.com"]') return [mockAndroid];
+        if (selector === 'a[href*="apps.apple.com"]') return [mockIos];
+        return [];
+      }
+    };
+
+    try {
+      enrichStoreLinks();
+      assert.ok(mockAndroid.href.includes('referrer=utm_source%3Dcapsidian_landing_page'));
+      assert.ok(mockIos.href.includes('pt=129433154&ct=web_direct_bottom_cta&mt=8'));
+    } finally {
+      delete globalThis.document;
+    }
+  });
+});
+
 describe('Firebase Configuration & Core Module', () => {
   test('exports valid firebaseConfig matching keepsidian project', () => {
     assert.strictEqual(firebaseConfig.projectId, 'keepsidian');
@@ -301,7 +420,7 @@ describe('Event Logging & Taxonomy Adherence', () => {
     assert.strictEqual(event.params.utm_campaign, 'direct');
   });
 
-  test('trackClickInstall logs click_install event and automatically injects campaign parameters', () => {
+  test('trackClickInstall logs click_install event and automatically injects campaign parameters and platform', () => {
     const destUrl = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=...';
     trackClickInstall('hero', destUrl);
 
@@ -310,12 +429,25 @@ describe('Event Logging & Taxonomy Adherence', () => {
     assert.strictEqual(event.name, 'click_install');
     assert.deepStrictEqual(event.params, {
       cta_location: 'hero',
+      platform: 'android',
       dest_url: destUrl,
       utm_source: 'capsidian_landing_page',
       utm_campaign: 'direct',
       utm_medium: 'web',
       utm_content: 'hero'
     });
+  });
+
+  test('trackClickInstall detects ios platform from App Store URL or explicit parameter', () => {
+    const iosUrl = 'https://apps.apple.com/app/capsidian-quick-vault-notes/id6810911436?ct=web_direct_hero&mt=8';
+    trackClickInstall('hero', iosUrl);
+    trackClickInstall('navbar', 'https://custom.link', 'ios');
+
+    assert.strictEqual(loggedEvents.length, 2);
+    assert.strictEqual(loggedEvents[0].params.platform, 'ios');
+    assert.strictEqual(loggedEvents[0].params.cta_location, 'hero');
+    assert.strictEqual(loggedEvents[1].params.platform, 'ios');
+    assert.strictEqual(loggedEvents[1].params.cta_location, 'navbar');
   });
 
   test('trackScrollMilestone logs scroll_milestone with numeric depth_percentage', () => {

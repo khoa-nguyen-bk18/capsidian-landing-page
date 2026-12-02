@@ -22,7 +22,7 @@ describe('main.js Analytics Wiring Verification', () => {
   test('imports all required analytics functions from ./analytics.js', () => {
     const requiredImports = [
       'initAnalytics',
-      'enrichPlayStoreLinks',
+      'enrichStoreLinks',
       'trackPageView',
       'trackClickInstall',
       'trackScrollMilestone',
@@ -42,12 +42,13 @@ describe('main.js Analytics Wiring Verification', () => {
 
   test('initializes analytics, enriches links, and tracks page view at startup', () => {
     assert.match(mainJsSource, /initAnalytics\s*\(\s*\)/);
-    assert.match(mainJsSource, /enrichPlayStoreLinks\s*\(\s*\)/);
+    assert.match(mainJsSource, /enrichStoreLinks\s*\(\s*\)/);
     assert.match(mainJsSource, /trackPageView\s*\(\s*\)/);
   });
 
-  test('wires CTA click tracking on [data-track-cta]', () => {
+  test('wires CTA click tracking on [data-track-cta] with data-track-platform', () => {
     assert.match(mainJsSource, /data-track-cta/);
+    assert.match(mainJsSource, /data-track-platform/);
     assert.match(mainJsSource, /trackClickInstall\s*\(/);
   });
 
@@ -78,8 +79,9 @@ describe('main.js Analytics Wiring Verification', () => {
     });
 
     try {
-      // 1. CTA
-      trackClickInstall('hero', 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian');
+      // 1. CTAs (Android & iOS)
+      trackClickInstall('hero', 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian', 'android');
+      trackClickInstall('hero', 'https://apps.apple.com/app/capsidian-quick-vault-notes/id6810911436', 'ios');
       // 2. Outbound
       trackOutboundClick('https://obsidian.md', 'obsidian');
       // 3. Scroll milestones
@@ -90,16 +92,19 @@ describe('main.js Analytics Wiring Verification', () => {
       // 5. FAQ
       trackFaqToggle('Is Capsidian safe for my vault?', 'expand');
 
-      assert.strictEqual(events.length, 9);
+      assert.strictEqual(events.length, 10);
       assert.strictEqual(events[0].name, 'click_install');
-      assert.strictEqual(events[1].name, 'outbound_click');
-      assert.strictEqual(events[2].name, 'scroll_milestone');
+      assert.strictEqual(events[0].params.platform, 'android');
+      assert.strictEqual(events[1].name, 'click_install');
+      assert.strictEqual(events[1].params.platform, 'ios');
+      assert.strictEqual(events[2].name, 'outbound_click');
       assert.strictEqual(events[3].name, 'scroll_milestone');
       assert.strictEqual(events[4].name, 'scroll_milestone');
       assert.strictEqual(events[5].name, 'scroll_milestone');
-      assert.strictEqual(events[6].name, 'simulator_select_feature');
-      assert.strictEqual(events[7].name, 'simulator_step_navigate');
-      assert.strictEqual(events[8].name, 'faq_toggle');
+      assert.strictEqual(events[6].name, 'scroll_milestone');
+      assert.strictEqual(events[7].name, 'simulator_select_feature');
+      assert.strictEqual(events[8].name, 'simulator_step_navigate');
+      assert.strictEqual(events[9].name, 'faq_toggle');
     } finally {
       unsubscribe();
     }

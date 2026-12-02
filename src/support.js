@@ -3,7 +3,7 @@ import { db } from './firebase.js';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore/lite';
 import {
   initAnalytics,
-  enrichPlayStoreLinks,
+  enrichStoreLinks,
   trackPageView,
   trackSupportSubmit,
   trackSupportError,
@@ -12,7 +12,7 @@ import {
 
 // Initialize analytics and enrich links
 initAnalytics();
-enrichPlayStoreLinks();
+enrichStoreLinks();
 trackPageView({ page_title: 'Capsidian Support & Help Center' });
 
 // Track outbound links

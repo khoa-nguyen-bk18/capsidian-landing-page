@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Capsidian Blog — Obsidian Mobile Guides</title>
+    <link>https://capsidian.com/blog</link>
+    <description>Practical guides on Obsidian mobile quick capture, local-first alternatives, and interactive home screen widgets for iOS and Android.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://capsidian.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Obsidian Quick Capture Mobile: How to Save Notes in Under 1 Second (iOS &amp; Android)</title>
+      <link>https://capsidian.com/blog/obsidian-quick-capture-mobile</link>
+      <guid isPermaLink="true">https://capsidian.com/blog/obsidian-quick-capture-mobile</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Stop waiting 8 seconds for Obsidian mobile to load. Capture text, on-device OCR, background voice, and web clips to your vault in &lt;1s on iOS &amp; Android.</description>
+      <category>Workflow Guide</category>
+    </item>
+    <item>
+      <title>Best Fleeting Notes Alternative Obsidian Users Can Trust in 2026 (iOS &amp; Android)</title>
+      <link>https://capsidian.com/blog/fleeting-notes-alternative-obsidian</link>
+      <guid isPermaLink="true">https://capsidian.com/blog/fleeting-notes-alternative-obsidian</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Looking for a Fleeting Notes alternative for Obsidian? Compare Capsidian, Drafts, Google Keep, and Quick Draft for fast, local-first mobile capture.</description>
+      <category>Comparison</category>
+    </item>
+    <item>
+      <title>Obsidian Home Screen Widget Guide: Interactive Daily To-Dos &amp; 14-Day Agenda (iOS &amp; Android)</title>
+      <link>https://capsidian.com/blog/obsidian-home-screen-widget</link>
+      <guid isPermaLink="true">https://capsidian.com/blog/obsidian-home-screen-widget</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Set up an interactive Obsidian home screen widget on iOS and Android. Check off - [ ] tasks, view a 14-day agenda, and launch quick capture in Light/Dark mode.</description>
+      <category>Widget Guide</category>
+    </item>
+    <item>
+      <title>Second Brain Obsidian on Mobile: How to Capture in Under 1 Second and Curate Anywhere</title>
+      <link>https://capsidian.com/blog/second-brain-obsidian-mobile</link>
+      <guid isPermaLink="true">https://capsidian.com/blog/second-brain-obsidian-mobile</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Build a frictionless Second Brain Obsidian workflow on iOS &amp; Android. Capture notes, OCR scans &amp; voice memos in &lt;1s and review in Reading View. Free.</description>
+      <category>PKM Strategy</category>
+    </item>
+    <item>
+      <title>Obsidian OCR on Mobile: How to Scan Books and Whiteboards Straight to Markdown (100% On-Device)</title>
+      <link>https://capsidian.com/blog/obsidian-ocr-mobile-guide</link>
+      <guid isPermaLink="true">https://capsidian.com/blog/obsidian-ocr-mobile-guide</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Extract text from books and whiteboards into Markdown with Obsidian OCR. 100% on-device Apple Vision &amp; ML Kit via Capsidian 3.0.0—free &amp; unlimited.</description>
+      <category>Feature Guide</category>
+    </item>
+    <item>
+      <title>Obsidian App &amp; Second Brain trên Mobile: Cách Ghi Chú &lt;1 Giây Không Cần Chờ Load Plugin</title>
+      <link>https://capsidian.com/blog/obsidian-mobile-second-brain-tieng-viet</link>
+      <guid isPermaLink="true">https://capsidian.com/blog/obsidian-mobile-second-brain-tieng-viet</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Hướng dẫn dùng Obsidian App xây dựng Second Brain trên iOS &amp; Android không cần chờ 8s. Ghi chú nhanh, OCR tiếng Việt &amp; widget với Capsidian 3.0.0.</description>
+      <category>Hướng Dẫn PKM</category>
+    </item>
+  </channel>
+</rss>

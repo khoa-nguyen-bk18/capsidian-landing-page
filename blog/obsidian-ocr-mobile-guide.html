@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-article-id="ART-05" data-article-slug="obsidian-ocr-mobile-guide">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian OCR on Mobile: Free On-Device Scanner Guide</title>
+    <meta name="description" content="Extract text from books and whiteboards into Markdown with Obsidian OCR. 100% on-device Apple Vision &amp; ML Kit via Capsidian 3.0.0—free &amp; unlimited.">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="apple-itunes-app" content="app-id=6810911436">
+    <link rel="canonical" href="https://capsidian.com/blog/obsidian-ocr-mobile-guide">
+    <link rel="alternate" type="application/rss+xml" title="Capsidian Blog RSS" href="https://capsidian.com/rss.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://capsidian.com/blog/obsidian-ocr-mobile-guide">
+    <meta property="og:site_name" content="Capsidian">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Obsidian OCR on Mobile: Free On-Device Scanner Guide">
+    <meta property="og:description" content="Extract text from books and whiteboards into Markdown with Obsidian OCR. 100% on-device Apple Vision &amp; ML Kit via Capsidian 3.0.0—free &amp; unlimited.">
+    <meta property="og:image" content="https://capsidian.com/og-image.jpg">
+    <meta property="og:image:alt" content="Capsidian 3.0.0 Quick Capture and On-Device OCR scanner interface saving Markdown and images to an Obsidian vault">
+    <meta property="article:published_time" content="2026-12-02T00:00:00Z">
+    <meta property="article:modified_time" content="2026-12-02T00:00:00Z">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Obsidian OCR on Mobile: Free On-Device Scanner Guide">
+    <meta name="twitter:description" content="Extract text from books and whiteboards into Markdown with Obsidian OCR. 100% on-device Apple Vision &amp; ML Kit via Capsidian 3.0.0—free &amp; unlimited.">
+    <meta name="twitter:image" content="https://capsidian.com/og-image.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+    <link rel="preload" href="/src/assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://capsidian.com/blog/obsidian-ocr-mobile-guide#article",
+      "headline": "Obsidian OCR on Mobile: How to Scan Books and Whiteboards Straight to Markdown (100% On-Device)",
+      "name": "Obsidian OCR on Mobile: Free On-Device Scanner Guide",
+      "description": "Extract text from books and whiteboards into Markdown with Obsidian OCR. 100% on-device Apple Vision & ML Kit via Capsidian 3.0.0—free & unlimited.",
+      "datePublished": "2026-12-02T00:00:00Z",
+      "dateModified": "2026-12-02T00:00:00Z",
+      "wordCount": 1275,
+      "inLanguage": "en-US",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://capsidian.com/blog/obsidian-ocr-mobile-guide"
+      },
+      "image": [
+        "https://capsidian.com/blog/images/quick-capture-3.webp",
+        "https://capsidian.com/og-image.jpg"
+      ],
+      "keywords": "obsidian ocr, ocr obsidian, obsidian ocr plugin, taskbone ocr",
+      "author": {
+        "@type": "Organization",
+        "name": "Capsidian Team",
+        "url": "https://capsidian.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Capsidian",
+        "url": "https://capsidian.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://capsidian.com/og-image.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://capsidian.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://capsidian.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Obsidian OCR on Mobile: How to Scan Books and Whiteboards Straight to Markdown (100% On-Device)",
+          "item": "https://capsidian.com/blog/obsidian-ocr-mobile-guide"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Capsidian's Obsidian OCR really free and unlimited?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On-device OCR scanning via Apple Vision (iOS) and Google ML Kit (Android) is 100% free and unlimited in Capsidian 3.0.0—with no page caps, no credit packs, and no account required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Capsidian send my scanned book pages or whiteboards to a cloud server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All text recognition runs strictly on your device's local processor. Your photos and extracted Markdown are written directly to your local vault folder (or synced via your chosen method, including optional E2EE Obsidian Sync)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep the original photo alongside the OCR text in my Obsidian vault?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When you commit an OCR scan in Capsidian, you can save both the editable Markdown text and the image attachment into your vault's attachment folder, properly embedded with standard Markdown syntax."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Capsidian compare to an Obsidian OCR plugin on desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desktop obsidian ocr plugin tools are great for batch-indexing old screenshots already sitting on your hard drive, whereas Capsidian is purpose-built for real-time mobile capture—turning physical books, receipts, and whiteboards into clean .md notes the moment you see them."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Obsidian OCR on Mobile: How to Scan Books and Whiteboards Straight to Markdown (100% On-Device)",
+      "description": "Extract text from books and whiteboards into Markdown with Obsidian OCR. 100% on-device Apple Vision & ML Kit via Capsidian 3.0.0—free & unlimited.",
+      "totalTime": "PT3M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Launch Capsidian OCR in Under 1 Second",
+          "text": "Open Capsidian (or tap the OCR shortcut directly from the Quick Actions Launcher Home Screen widget). Because Capsidian does not boot Obsidian's desktop plugin runtime, the camera scanner opens almost instantaneously."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Scan with the Live OCR Laser Preview",
+          "text": "Point your phone at a book page, printed article, or whiteboard. Capsidian runs Apple Vision (iOS) or Google ML Kit (Android) directly on your device's neural hardware. A live OCR laser scan preview highlights detected text regions so you know the text is readable before you even commit. Working offline on a flight or in a basement archive? On-device ocr obsidian requires zero internet connection."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Batch Multiple Pages with the Multi-Shot Capture Tray",
+          "text": "Reading a multi-page chapter or capturing two sides of a whiteboard? Instead of creating five fragmented one-line notes in your Daily Note, use Capsidian's Multi-Shot Capture Tray: Snap multiple photos or OCR scans in rapid succession. Review and edit the recognized text together in the staged tray (fix a typo, add a #book-notes tag, or wrap a quote in a Markdown callout). Commit the entire batch into your note target in one clean save."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Save Safely via the Durable Capture Outbox & Review in Reading View",
+          "text": "Tap Save and lock your phone immediately. Capsidian's disk-first Durable Capture Outbox stages both your extracted Markdown text and the original image attachment atomically, then appends them to today's Daily Note (or your chosen inbox file). When you want to review your scanned quotes later, open the note in Capsidian's Obsidian Reading View—complete with an image lightbox, interactive Outline, and Find-in-Note search—or see how this feeds your broader Second Brain Obsidian mobile workflow."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="blog-page">
+
+    <!-- ═══ Navigation ═══ -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo" aria-label="Capsidian Home">
+                <img class="logo-icon" src="/src/assets/main-icon.webp" alt="Capsidian logo" width="34" height="34">
+                <span>Capsidian</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#simulator" class="nav-link">Simulator</a>
+                <a href="/#sync-automation" class="nav-link">Automation</a>
+                <a href="/#trust" class="nav-link">Local-First</a>
+                <a href="/#faq" class="nav-link">FAQ</a>
+                <a href="/blog" class="nav-link nav-link-active">Blog</a>
+                <a href="/vi" class="nav-link" hreflang="vi" lang="vi" title="Phiên bản Tiếng Việt">VI</a>
+                <div class="nav-download-dropdown" data-download-dropdown>
+                    <button type="button" class="btn btn-primary btn-sm nav-download-trigger" aria-haspopup="menu" aria-expanded="false">
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download</span>
+                        <svg class="nav-download-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="nav-download-menu" role="menu" aria-label="Download Capsidian">
+                        <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar" data-track-platform="ios">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+                            <span>App Store (iOS)</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar" data-track-platform="android">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Google Play (Android)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="blog-main">
+        <div class="container">
+            <div class="blog-top-bar">
+                <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
+                    <a href="/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="/blog">Blog</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Feature Guide</span>
+                </nav>
+                <a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-05" class="blog-back-home">Explore Capsidian 3.0.0 &rarr;</a>
+            </div>
+
+            <!-- Mobile Sticky Horizontal TOC -->
+            <div class="blog-mobile-bar" aria-label="Article sections">
+                <div class="blog-mobile-chips">
+                    <a href="#why-traditional-obsidian-ocr-plugins-fall-short-on-mobile" class="blog-mobile-chip active">Why Traditional Obsidian OCR Plugins Fall Short on Mobile</a>
+                    <a href="#comparing-obsidian-ocr-approaches-2026" class="blog-mobile-chip">Comparing Obsidian OCR Approaches (2026)</a>
+                    <a href="#how-to-use-on-device-obsidian-ocr-on-ios-&amp;-android-step-by-step" class="blog-mobile-chip">How to Use On-Device Obsidian OCR on iOS &amp; Android (Step-by-Step)</a>
+                    <a href="#3-pro-tips-for-cleaner-book-&amp;-whiteboard-ocr-in-obsidian" class="blog-mobile-chip">3 Pro Tips for Cleaner Book &amp; Whiteboard OCR in Obsidian</a>
+                    <a href="#frequently-asked-questions" class="blog-mobile-chip">Frequently Asked Questions</a>
+                    <a href="#start-scanning-physical-notes-into-markdown-in-seconds" class="blog-mobile-chip">Start Scanning Physical Notes into Markdown in Seconds</a>
+                </div>
+            </div>
+
+            <div class="blog-layout">
+                <!-- Desktop Sticky TOC Sidebar -->
+                <aside class="blog-sidebar" aria-label="Table of contents">
+                    <div class="blog-sidebar-card">
+                        <div class="blog-sidebar-title">On This Page</div>
+                        <nav class="blog-toc-nav">
+                        <a href="#why-traditional-obsidian-ocr-plugins-fall-short-on-mobile" class="blog-toc-link active"><span class="blog-toc-idx">01</span><span class="blog-toc-label">Why Traditional Obsidian OCR Plugins Fall Short on Mobile</span></a>
+                        <a href="#comparing-obsidian-ocr-approaches-2026" class="blog-toc-link"><span class="blog-toc-idx">02</span><span class="blog-toc-label">Comparing Obsidian OCR Approaches (2026)</span></a>
+                        <a href="#how-to-use-on-device-obsidian-ocr-on-ios-&amp;-android-step-by-step" class="blog-toc-link"><span class="blog-toc-idx">03</span><span class="blog-toc-label">How to Use On-Device Obsidian OCR on iOS &amp; Android (Step-by-Step)</span></a>
+                        <a href="#3-pro-tips-for-cleaner-book-&amp;-whiteboard-ocr-in-obsidian" class="blog-toc-link"><span class="blog-toc-idx">04</span><span class="blog-toc-label">3 Pro Tips for Cleaner Book &amp; Whiteboard OCR in Obsidian</span></a>
+                        <a href="#frequently-asked-questions" class="blog-toc-link"><span class="blog-toc-idx">05</span><span class="blog-toc-label">Frequently Asked Questions</span></a>
+                        <a href="#start-scanning-physical-notes-into-markdown-in-seconds" class="blog-toc-link"><span class="blog-toc-idx">06</span><span class="blog-toc-label">Start Scanning Physical Notes into Markdown in Seconds</span></a>
+                        </nav>
+                    </div>
+                    <div class="blog-sidebar-cta">
+                        <div class="blog-sidebar-cta-title">Capture in &lt;1 Second</div>
+                        <p>100% local-first mobile companion for Obsidian on iOS &amp; Android.</p>
+                        <div class="blog-sidebar-cta-actions">
+                            <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track-cta="blog_sidebar_ART-05" data-track-platform="ios">App Store (iOS)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-track-cta="blog_sidebar_ART-05" data-track-platform="android">Google Play</a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Article Column -->
+                <article class="blog-article-column">
+                    <header class="blog-article-header">
+                        <div class="blog-article-badges">
+                            <span class="eyebrow"><span class="status-indicator" aria-hidden="true"></span>Feature Guide</span>
+                            <span class="blog-platform-pill">iOS &amp; Android &middot; Capsidian 3.0.0</span>
+                        </div>
+                        <h1 class="blog-article-title">Obsidian OCR on Mobile: How to Scan Books and Whiteboards Straight to Markdown (100% On-Device)</h1>
+                        <div class="blog-article-meta">
+                            <span>Published <time datetime="2026-12-02">Dec 2, 2026</time></span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>7 min read</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>1,275 words</span>
+                        </div>
+                    </header>
+
+                    <div class="blog-prose">
+<blockquote class="blog-tldr-card"><p><strong>TL;DR — The Fastest Free Obsidian OCR Workflow:</strong></p><p>If you have searched for <strong>obsidian ocr</strong> solutions, you have probably run into clunky desktop scripts, paid cloud vision APIs, or community plugins that struggle on mobile. With <strong><a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-05">Capsidian 3.0.0</a></strong> on iOS and Android, you get <strong>unlimited, free, 100% on-device OCR</strong> powered by Apple Vision and Google ML Kit. Snap a book page, receipt, or whiteboard with a live laser scan preview, edit the extracted text, and save both the Markdown quote and original image directly into your Obsidian vault—with zero cloud uploads.</p></blockquote>
+<p>Every reader and researcher eventually hits the same wall with <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" data-track-outbound="obsidian.md">Obsidian</a>: your digital notes are searchable and linked, while your best highlights from physical books, printed PDFs, and conference whiteboards are trapped on paper or buried in your phone&#39;s Camera Roll.</p>
+<p>Historically, setting up <strong>obsidian ocr</strong> meant choosing between compromises—installing heavy desktop plugins, configuring external paid tools like <strong>taskbone ocr</strong>, or copying and pasting text from your phone&#39;s Photos app one paragraph at a time. None of those work smoothly when you are sitting in a café with a paperback or standing in front of a whiteboard after a meeting.</p>
+<p>In this guide, we compare the main <strong>ocr obsidian</strong> options available today and walk through a zero-cost, privacy-first mobile OCR workflow that writes clean Markdown straight to your vault.</p>
+<hr class="blog-divider">
+<h2 id="why-traditional-obsidian-ocr-plugins-fall-short-on-mobile">Why Traditional Obsidian OCR Plugins Fall Short on Mobile</h2>
+<p>If you search the community directory for an <strong>obsidian ocr plugin</strong>, you will notice two recurring limitations:</p>
+<ol><li><strong>Desktop-First Dependencies:</strong> Many community OCR plugins rely on local desktop binaries (such as Tesseract), Python environments, or desktop-only filesystem hooks—meaning they either do not run on iOS/Android or require complex workarounds.</li><li><strong>Cloud API Keys &amp; Per-Page Costs:</strong> Cloud-based <strong>ocr obsidian</strong> tools (including external services like <strong>taskbone ocr</strong> or third-party AI vision APIs) often require you to create an account, manage API tokens, pay per scan beyond a small quota, and upload photos of your private notes to external servers.</li></ol>
+<p>For mobile capture, your phone already has hardware-accelerated neural engines built in. Using native on-device frameworks (<a href="https://developer.apple.com/documentation/vision" target="_blank" rel="noopener noreferrer" data-track-outbound="developer.apple.com">Apple Vision</a> on iOS and <a href="https://developers.google.com/ml-kit/vision/text-recognition/v2" target="_blank" rel="noopener noreferrer" data-track-outbound="developers.google.com">Google ML Kit Text Recognition</a> on Android) eliminates API keys, latency, and privacy trade-offs completely.</p>
+<hr class="blog-divider">
+<h2 id="comparing-obsidian-ocr-approaches-2026">Comparing Obsidian OCR Approaches (2026)</h2>
+<div class="blog-table-wrap"><table class="blog-table"><thead><tr><th style="text-align:left">Approach</th><th style="text-align:center">Platforms</th><th style="text-align:center">Processing Location</th><th style="text-align:center">Cost / Limits</th><th style="text-align:center">Saves Image + Markdown?</th><th style="text-align:left">Best For</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Capsidian 3.0.0</strong> <em>(Native Mobile OCR)</em></td><td style="text-align:center"><strong>iOS &amp; Android</strong></td><td style="text-align:center"><strong>100% On-Device</strong> (Apple Vision / ML Kit)</td><td style="text-align:center"><strong>Free &amp; Unlimited</strong></td><td style="text-align:center"><strong>Yes</strong> (editable text + <code>.webp</code>/image embed)</td><td style="text-align:left">Scanning books, whiteboards &amp; printed docs directly into your vault</td></tr><tr><td style="text-align:left"><strong>Desktop OCR Plugins</strong> <em>(e.g., Tesseract-based)</em></td><td style="text-align:center">Desktop (or slow JS on mobile)</td><td style="text-align:center">Local</td><td style="text-align:center">Free (complex setup)</td><td style="text-align:center">Varies by plugin</td><td style="text-align:left">Indexing legacy image folders on a laptop</td></tr><tr><td style="text-align:left"><strong>Cloud OCR Services</strong> <em>(e.g., Taskbone OCR)</em></td><td style="text-align:center">Cross-platform</td><td style="text-align:center">Cloud API</td><td style="text-align:center">Free (light use) / $20/yr+</td><td style="text-align:center">Depends on workflow</td><td style="text-align:left">Users already paying for cloud automation pipelines</td></tr><tr><td style="text-align:left"><strong>Manual OS Copy-Paste</strong> <em>(Live Text / Lens)</em></td><td style="text-align:center">iOS &amp; Android</td><td style="text-align:center">On-Device</td><td style="text-align:center">Free</td><td style="text-align:center">No (requires manual paste &amp; attachment)</td><td style="text-align:left">Occasional single-line phone number grabs</td></tr></tbody></table></div>
+<hr class="blog-divider">
+<h2 id="how-to-use-on-device-obsidian-ocr-on-ios-&-android-step-by-step">How to Use On-Device Obsidian OCR on iOS &amp; Android (Step-by-Step)</h2>
+<p>With <strong><a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-05">Capsidian 3.0.0</a></strong>, <strong>obsidian ocr</strong> becomes a single-tap habit from your Today tab or Home Screen widget. Here is how to set it up in under a minute.</p>
+<figure class="blog-figure"><img src="/blog/images/quick-capture-3.webp" alt="Capsidian 3.0.0 Quick Capture and On-Device OCR scanner interface saving Markdown and images to an Obsidian vault" width="720" height="1565" loading="lazy" decoding="async"><figcaption>Capsidian 3.0.0 Quick Capture and On-Device OCR scanner interface saving Markdown and images to an Obsidian vault</figcaption></figure>
+<h3 id="step-1-launch-capsidian-ocr-in-under-1-second">Step 1: Launch Capsidian OCR in Under 1 Second</h3>
+<p>Open Capsidian (or tap the <strong>OCR</strong> shortcut directly from the <strong>Quick Actions Launcher</strong> Home Screen widget). Because Capsidian does not boot Obsidian&#39;s desktop plugin runtime, the camera scanner opens almost instantaneously.</p>
+<h3 id="step-2-scan-with-the-live-ocr-laser-preview">Step 2: Scan with the Live OCR Laser Preview</h3>
+<p>Point your phone at a book page, printed article, or whiteboard.</p>
+<ul><li>Capsidian runs <strong>Apple Vision</strong> (iOS) or <strong>Google ML Kit</strong> (Android) directly on your device&#39;s neural hardware.</li><li>A live <strong>OCR laser scan preview</strong> highlights detected text regions so you know the text is readable before you even commit.</li><li>Working offline on a flight or in a basement archive? On-device <strong>ocr obsidian</strong> requires zero internet connection.</li></ul>
+<h3 id="step-3-batch-multiple-pages-with-the-multi-shot-capture-tray">Step 3: Batch Multiple Pages with the Multi-Shot Capture Tray</h3>
+<p>Reading a multi-page chapter or capturing two sides of a whiteboard? Instead of creating five fragmented one-line notes in your Daily Note, use Capsidian&#39;s <strong>Multi-Shot Capture Tray</strong>:</p>
+<ol><li>Snap multiple photos or OCR scans in rapid succession.</li><li>Review and edit the recognized text together in the staged tray (fix a typo, add a <code>#book-notes</code> tag, or wrap a quote in a Markdown callout).</li><li>Commit the entire batch into your note target in one clean save.</li></ol>
+<h3 id="step-4-save-safely-via-the-durable-capture-outbox-&-review-in-reading-view">Step 4: Save Safely via the Durable Capture Outbox &amp; Review in Reading View</h3>
+<p>Tap <strong>Save</strong> and lock your phone immediately. Capsidian&#39;s disk-first <strong>Durable Capture Outbox</strong> stages both your extracted Markdown text and the original image attachment atomically, then appends them to today&#39;s Daily Note (or your chosen inbox file).</p>
+<p>When you want to review your scanned quotes later, open the note in Capsidian&#39;s <strong>Obsidian Reading View</strong>—complete with an image lightbox, interactive Outline, and Find-in-Note search—or see how this feeds your broader <a href="/blog/second-brain-obsidian-mobile">Second Brain Obsidian mobile workflow</a>.</p>
+<figure class="blog-figure"><img src="/blog/images/reading-view-3.webp" alt="Capsidian 3.0.0 Obsidian Reading View displaying scanned Markdown notes and attachments cleanly on mobile" width="720" height="1565" loading="lazy" decoding="async"><figcaption>Capsidian 3.0.0 Obsidian Reading View displaying scanned Markdown notes and attachments cleanly on mobile</figcaption></figure>
+<hr class="blog-divider">
+<h2 id="3-pro-tips-for-cleaner-book-&-whiteboard-ocr-in-obsidian">3 Pro Tips for Cleaner Book &amp; Whiteboard OCR in Obsidian</h2>
+<ol><li><strong>Use Good Lighting &amp; Angle Control:</strong> Even though Apple Vision and Google ML Kit handle skewed angles well, holding your phone parallel to the page prevents line-wrap breaks in multi-column books.</li><li><strong>Tag Your Source Immediately:</strong> Add a quick <code>#book/title</code> or <code>#whiteboard</code> tag using Capsidian&#39;s Markdown formatting toolbar right in the OCR preview before saving.</li><li><strong>Target Specific Headings (Pro):</strong> If your Daily Note template has a <code>## Reading Notes</code> or <code>## Meeting Captures</code> section, Capsidian Pro&#39;s <strong>Smart Insertion</strong> lets you route OCR scans directly under that exact heading automatically.</li></ol>
+<p>For even faster daily capture beyond OCR—including background voice memos and headless web clipping—check out our <a href="/blog/obsidian-quick-capture-mobile">Obsidian quick capture mobile guide</a>.</p>
+<hr class="blog-divider">
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="is-capsidian-s-obsidian-ocr-really-free-and-unlimited">Is Capsidian&#39;s Obsidian OCR really free and unlimited?</h3>
+<p>Yes. On-device OCR scanning via Apple Vision (iOS) and Google ML Kit (Android) is 100% free and unlimited in Capsidian 3.0.0—with no page caps, no credit packs, and no account required.</p>
+<h3 id="does-capsidian-send-my-scanned-book-pages-or-whiteboards-to-a-cloud-server">Does Capsidian send my scanned book pages or whiteboards to a cloud server?</h3>
+<p>No. All text recognition runs strictly on your device&#39;s local processor. Your photos and extracted Markdown are written directly to your local vault folder (or synced via your chosen method, including optional E2EE Obsidian Sync).</p>
+<h3 id="can-i-keep-the-original-photo-alongside-the-ocr-text-in-my-obsidian-vault">Can I keep the original photo alongside the OCR text in my Obsidian vault?</h3>
+<p>Yes. When you commit an OCR scan in Capsidian, you can save both the editable Markdown text and the image attachment into your vault&#39;s attachment folder, properly embedded with standard Markdown syntax.</p>
+<h3 id="how-does-capsidian-compare-to-an-obsidian-ocr-plugin-on-desktop">How does Capsidian compare to an Obsidian OCR plugin on desktop?</h3>
+<p>Desktop <strong>obsidian ocr plugin</strong> tools are great for batch-indexing old screenshots already sitting on your hard drive, whereas Capsidian is purpose-built for <strong>real-time mobile capture</strong>—turning physical books, receipts, and whiteboards into clean <code>.md</code> notes the moment you see them.</p>
+<hr class="blog-divider">
+<h2 id="start-scanning-physical-notes-into-markdown-in-seconds">Start Scanning Physical Notes into Markdown in Seconds</h2>
+<p>Stop leaving your best highlights trapped on paper. <strong><a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-05">Download Capsidian 3.0.0 free on iOS &amp; Android</a></strong> and get unlimited, 100% on-device OCR right in your pocket.</p>
+                    </div>
+
+                    <!-- Dual-Platform Conversion CTA Box -->
+                    <section class="blog-cta-box" aria-label="Download Capsidian 3.0.0">
+                        <div class="blog-cta-copy">
+                            <h2>Try Capsidian 3.0.0 Free on iOS &amp; Android</h2>
+                            <p>Sub-second quick capture, unlimited on-device OCR, lock-screen voice memos, Reading View, and 4 interactive Home Screen widgets. No account required.</p>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="blog_ART-05" data-track-platform="android">
+                                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Get it on Google Play</span>
+                            </a>
+                            <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-apple" data-track-cta="blog_ART-05" data-track-platform="ios">
+                                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+                                <span>Download on App Store</span>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Related Guides -->
+                    <section class="blog-related-section" aria-label="Related guides">
+                        <h2 class="blog-related-heading">Continue Reading</h2>
+                        <div class="blog-related-grid">
+                        <a href="/blog/obsidian-quick-capture-mobile" class="blog-card blog-related-card">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Workflow Guide</span>
+                                <span class="blog-reading-time">7 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Obsidian Quick Capture Mobile: How to Save Notes in Under 1 Second (iOS &amp; Android)</h3>
+                            <p class="blog-card-excerpt">Separate capture from curation. Learn why Obsidian Mobile takes 4–10s to boot and how to capture text, OCR scans, lock-screen voice memos, and web clips in under 1 second.</p>
+                            <span class="blog-card-cta">Read guide &rarr;</span>
+                        </a>
+                        <a href="/blog/fleeting-notes-alternative-obsidian" class="blog-card blog-related-card">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Comparison</span>
+                                <span class="blog-reading-time">6 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Best Fleeting Notes Alternative Obsidian Users Can Trust in 2026 (iOS &amp; Android)</h3>
+                            <p class="blog-card-excerpt">Comparing Capsidian 3.0.0, Drafts, Quick Draft, Google Keep, and Official Obsidian Mobile for users migrating off Fleeting Notes without cloud lock-in.</p>
+                            <span class="blog-card-cta">Read guide &rarr;</span>
+                        </a>
+                        </div>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo" aria-label="Capsidian Home">
+                        <img class="logo-icon" src="/src/assets/main-icon.webp" alt="Capsidian logo" width="34" height="34" loading="lazy" decoding="async">
+                        <span>Capsidian</span>
+                    </a>
+                    <p class="footer-brand-desc">The local-first mobile companion for your second brain. Capture faster. Think bigger.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">Guides &amp; Product</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="/blog" class="footer-link">Blog &amp; Guides</a></li>
+                        <li><a href="/blog/obsidian-quick-capture-mobile" class="footer-link">Quick Capture Guide</a></li>
+                        <li><a href="/blog/fleeting-notes-alternative-obsidian" class="footer-link">Fleeting Notes Alternative</a></li>
+                        <li><a href="/blog/obsidian-home-screen-widget" class="footer-link">Home Screen Widgets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">Community &amp; Legal</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="/support" class="footer-link">Support</a></li>
+                        <li><a href="https://t.me/capsidian" target="_blank" rel="noopener noreferrer" class="footer-link" data-track-outbound="telegram">Telegram Channel</a></li>
+                        <li><a href="/terms" class="footer-link">Terms of Service</a></li>
+                        <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="/vi" class="footer-link" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Capsidian. Built by Obsidian fans, for Obsidian fans. Not affiliated with <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer" data-track-outbound="obsidian">Obsidian.md</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/blog.js"></script>
+</body>
+</html>

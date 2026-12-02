@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-article-id="ART-03" data-article-slug="obsidian-home-screen-widget">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian Home Screen Widget Guide: To-Dos &amp; Agenda (2026)</title>
+    <meta name="description" content="Set up an interactive Obsidian home screen widget on iOS and Android. Check off - [ ] tasks, view a 14-day agenda, and launch quick capture in Light/Dark mode.">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="apple-itunes-app" content="app-id=6810911436">
+    <link rel="canonical" href="https://capsidian.com/blog/obsidian-home-screen-widget">
+    <link rel="alternate" type="application/rss+xml" title="Capsidian Blog RSS" href="https://capsidian.com/rss.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://capsidian.com/blog/obsidian-home-screen-widget">
+    <meta property="og:site_name" content="Capsidian">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Obsidian Home Screen Widget Guide: To-Dos &amp; Agenda (2026)">
+    <meta property="og:description" content="Set up an interactive Obsidian home screen widget on iOS and Android. Check off - [ ] tasks, view a 14-day agenda, and launch quick capture in Light/Dark mode.">
+    <meta property="og:image" content="https://capsidian.com/og-image.jpg">
+    <meta property="og:image:alt" content="Capsidian 3.0.0 Widgets &amp; Sync tab showcasing Daily To-Do, 14-day Event Agenda, Quick Actions, and Single Note widgets">
+    <meta property="article:published_time" content="2026-12-01T00:00:00Z">
+    <meta property="article:modified_time" content="2026-12-01T00:00:00Z">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Obsidian Home Screen Widget Guide: To-Dos &amp; Agenda (2026)">
+    <meta name="twitter:description" content="Set up an interactive Obsidian home screen widget on iOS and Android. Check off - [ ] tasks, view a 14-day agenda, and launch quick capture in Light/Dark mode.">
+    <meta name="twitter:image" content="https://capsidian.com/og-image.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+    <link rel="preload" href="/src/assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://capsidian.com/blog/obsidian-home-screen-widget#article",
+      "headline": "Obsidian Home Screen Widget Guide: Interactive Daily To-Dos & 14-Day Agenda (iOS & Android)",
+      "name": "Obsidian Home Screen Widget Guide: To-Dos & Agenda (2026)",
+      "description": "Set up an interactive Obsidian home screen widget on iOS and Android. Check off - [ ] tasks, view a 14-day agenda, and launch quick capture in Light/Dark mode.",
+      "datePublished": "2026-12-01T00:00:00Z",
+      "dateModified": "2026-12-01T00:00:00Z",
+      "wordCount": 1286,
+      "inLanguage": "en-US",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://capsidian.com/blog/obsidian-home-screen-widget"
+      },
+      "image": [
+        "https://capsidian.com/blog/images/widgets-showcase-3.webp",
+        "https://capsidian.com/og-image.jpg"
+      ],
+      "keywords": "obsidian home screen widget, obsidian todo widget android, obsidian widget ios, obsidian daily note widget, interactive obsidian checklist widget",
+      "author": {
+        "@type": "Organization",
+        "name": "Capsidian Team",
+        "url": "https://capsidian.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Capsidian",
+        "url": "https://capsidian.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://capsidian.com/og-image.jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://capsidian.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://capsidian.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Obsidian Home Screen Widget Guide: Interactive Daily To-Dos & 14-Day Agenda (iOS & Android)",
+          "item": "https://capsidian.com/blog/obsidian-home-screen-widget"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do interactive checkbox taps break my Obsidian YAML frontmatter or formatting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Capsidian modifies only the specific - [ ] / - [x] task token in your Markdown file, preserving your frontmatter, headings, callouts, and indentation intact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the widgets work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Because Capsidian reads and writes directly to your local vault storage, all four widgets work 100% offline. If you use Obsidian Sync (Beta) Pro, automated background sync keeps your widgets updated even before you unlock your phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are all four widgets included in the free tier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Daily To-Do, Event Agenda, Quick Actions, and Single Note—along with Light, Dark, and System theme synchronization—are 100% free with no ads."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Obsidian Home Screen Widget Guide: Interactive Daily To-Dos & 14-Day Agenda (iOS & Android)",
+      "description": "Set up an interactive Obsidian home screen widget on iOS and Android. Check off - [ ] tasks, view a 14-day agenda, and launch quick capture in Light/Dark mode.",
+      "totalTime": "PT3M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Link Your Vault & Daily Note Format",
+          "text": "Install Capsidian 3.0.0 on iOS via the Capsidian website or on Android via Google Play. No account or login is required. Open the Settings tab → select your local vault folder (or connect Obsidian Sync (Beta)). Verify your Daily Note folder and date format (e.g., YYYY-MM-DD) so the Daily To-Do and Event Agenda widgets read the exact files your desktop vault uses."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose Light, Dark, or System Theme",
+          "text": "In Settings → Appearance, choose Light, Dark, or System. Unlike static widgets that clash with your wallpaper, all four Capsidian widgets update instantaneously to match your app theme—crisp Light mode outdoors in bright sunlight, and Obsidian Slate & Violet Dark mode at night."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Add the Widgets to Your Home Screen",
+          "text": "On iOS (iPhone / iPad): Long-press an empty area of your Home Screen → tap Edit / + in the top corner → search Capsidian → choose between Daily To-Do, Event Agenda, Quick Actions, or Single Note and tap Add Widget. On Android: Long-press your Home Screen → tap Widgets → scroll to Capsidian → drag your preferred widget onto your screen and resize it to fit your grid."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="blog-page">
+
+    <!-- ═══ Navigation ═══ -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo" aria-label="Capsidian Home">
+                <img class="logo-icon" src="/src/assets/main-icon.webp" alt="Capsidian logo" width="34" height="34">
+                <span>Capsidian</span>
+            </a>
+            <div class="nav-links">
+                <a href="/#simulator" class="nav-link">Simulator</a>
+                <a href="/#sync-automation" class="nav-link">Automation</a>
+                <a href="/#trust" class="nav-link">Local-First</a>
+                <a href="/#faq" class="nav-link">FAQ</a>
+                <a href="/blog" class="nav-link nav-link-active">Blog</a>
+                <a href="/vi" class="nav-link" hreflang="vi" lang="vi" title="Phiên bản Tiếng Việt">VI</a>
+                <div class="nav-download-dropdown" data-download-dropdown>
+                    <button type="button" class="btn btn-primary btn-sm nav-download-trigger" aria-haspopup="menu" aria-expanded="false">
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download</span>
+                        <svg class="nav-download-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="nav-download-menu" role="menu" aria-label="Download Capsidian">
+                        <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar" data-track-platform="ios">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+                            <span>App Store (iOS)</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar" data-track-platform="android">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Google Play (Android)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="blog-main">
+        <div class="container">
+            <div class="blog-top-bar">
+                <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
+                    <a href="/">Home</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="/blog">Blog</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Widget Guide</span>
+                </nav>
+                <a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-03" class="blog-back-home">Explore Capsidian 3.0.0 &rarr;</a>
+            </div>
+
+            <!-- Mobile Sticky Horizontal TOC -->
+            <div class="blog-mobile-bar" aria-label="Article sections">
+                <div class="blog-mobile-chips">
+                    <a href="#native-obsidian-widgets-vs-dedicated-interactive-widgets" class="blog-mobile-chip active">Native Obsidian Widgets vs. Dedicated Interactive Widgets</a>
+                    <a href="#inside-capsidian-3-0-0-s-4-interactive-obsidian-home-screen-widgets" class="blog-mobile-chip">Inside Capsidian 3.0.0&#39;s 4 Interactive Obsidian Home Screen Widgets</a>
+                    <a href="#how-to-set-up-your-obsidian-home-screen-widget-in-3-minutes" class="blog-mobile-chip">How to Set Up Your Obsidian Home Screen Widget in 3 Minutes</a>
+                    <a href="#best-practices-for-clean-daily-note-widgets" class="blog-mobile-chip">Best Practices for Clean Daily Note Widgets</a>
+                    <a href="#frequently-asked-questions-faq" class="blog-mobile-chip">Frequently Asked Questions (FAQ)</a>
+                    <a href="#bring-your-obsidian-daily-notes-to-your-home-screen" class="blog-mobile-chip">Bring Your Obsidian Daily Notes to Your Home Screen</a>
+                </div>
+            </div>
+
+            <div class="blog-layout">
+                <!-- Desktop Sticky TOC Sidebar -->
+                <aside class="blog-sidebar" aria-label="Table of contents">
+                    <div class="blog-sidebar-card">
+                        <div class="blog-sidebar-title">On This Page</div>
+                        <nav class="blog-toc-nav">
+                        <a href="#native-obsidian-widgets-vs-dedicated-interactive-widgets" class="blog-toc-link active"><span class="blog-toc-idx">01</span><span class="blog-toc-label">Native Obsidian Widgets vs. Dedicated Interactive Widgets</span></a>
+                        <a href="#inside-capsidian-3-0-0-s-4-interactive-obsidian-home-screen-widgets" class="blog-toc-link"><span class="blog-toc-idx">02</span><span class="blog-toc-label">Inside Capsidian 3.0.0&#39;s 4 Interactive Obsidian Home Screen Widgets</span></a>
+                        <a href="#how-to-set-up-your-obsidian-home-screen-widget-in-3-minutes" class="blog-toc-link"><span class="blog-toc-idx">03</span><span class="blog-toc-label">How to Set Up Your Obsidian Home Screen Widget in 3 Minutes</span></a>
+                        <a href="#best-practices-for-clean-daily-note-widgets" class="blog-toc-link"><span class="blog-toc-idx">04</span><span class="blog-toc-label">Best Practices for Clean Daily Note Widgets</span></a>
+                        <a href="#frequently-asked-questions-faq" class="blog-toc-link"><span class="blog-toc-idx">05</span><span class="blog-toc-label">Frequently Asked Questions (FAQ)</span></a>
+                        <a href="#bring-your-obsidian-daily-notes-to-your-home-screen" class="blog-toc-link"><span class="blog-toc-idx">06</span><span class="blog-toc-label">Bring Your Obsidian Daily Notes to Your Home Screen</span></a>
+                        </nav>
+                    </div>
+                    <div class="blog-sidebar-cta">
+                        <div class="blog-sidebar-cta-title">Capture in &lt;1 Second</div>
+                        <p>100% local-first mobile companion for Obsidian on iOS &amp; Android.</p>
+                        <div class="blog-sidebar-cta-actions">
+                            <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track-cta="blog_sidebar_ART-03" data-track-platform="ios">App Store (iOS)</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-track-cta="blog_sidebar_ART-03" data-track-platform="android">Google Play</a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Article Column -->
+                <article class="blog-article-column">
+                    <header class="blog-article-header">
+                        <div class="blog-article-badges">
+                            <span class="eyebrow"><span class="status-indicator" aria-hidden="true"></span>Widget Guide</span>
+                            <span class="blog-platform-pill">iOS &amp; Android &middot; Capsidian 3.0.0</span>
+                        </div>
+                        <h1 class="blog-article-title">Obsidian Home Screen Widget Guide: Interactive Daily To-Dos &amp; 14-Day Agenda (iOS &amp; Android)</h1>
+                        <div class="blog-article-meta">
+                            <span>Published <time datetime="2026-12-01">Dec 1, 2026</time></span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>6 min read</span>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>1,286 words</span>
+                        </div>
+                    </header>
+
+                    <div class="blog-prose">
+<blockquote class="blog-tldr-card"><p><strong>TL;DR — The Best Obsidian Home Screen Widget Setup:</strong></p><p>Native Obsidian widgets are useful shortcuts, but they often force you to open the full app just to cross off a single <code>- [ ]</code> task. With <strong><a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-03">Capsidian 3.0.0</a></strong>, you get four free, theme-aware <strong>obsidian home screen widget</strong> types on both <strong>iOS and Android</strong>: an interactive <strong>Daily To-Do</strong> widget, a 14-day <strong>Event Agenda</strong> timeline, a 1-tap <strong>Quick Actions</strong> launcher, and a <strong>Single Note</strong> pin—all reading and writing directly to your local <code>.md</code> files without breaking frontmatter or indentation.</p></blockquote>
+<p>If you keep your daily tasks inside your <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" data-track-outbound="obsidian.md">Obsidian</a> Daily Notes (<code>- [ ] Review PR #42</code>), you have probably hit the same frustrating wall: opening a full Markdown editor with 20 community plugins just to check off <em>&quot;Buy espresso beans&quot;</em> feels absurd. Many users end up duplicating their tasks into Apple Reminders, Google Tasks, or Todoist—breaking Obsidian&#39;s promise of a single source of truth.</p>
+<p>A well-configured <strong>obsidian home screen widget</strong> eliminates that split. Below, we compare native Obsidian widgets against dedicated widget companions and walk through how to set up an <strong>interactive obsidian checklist widget</strong> and rolling Daily Note agenda on both iOS and Android.</p>
+<hr class="blog-divider">
+<h2 id="native-obsidian-widgets-vs-dedicated-interactive-widgets">Native Obsidian Widgets vs. Dedicated Interactive Widgets</h2>
+<p>Obsidian has improved its mobile app with native Home Screen and Lock Screen shortcuts, so when should you stick with native widgets versus a dedicated companion?</p>
+<div class="blog-table-wrap"><table class="blog-table"><thead><tr><th style="text-align:left">Capability</th><th style="text-align:left">Official Obsidian Mobile Widgets</th><th style="text-align:left">Dedicated Task Widgets (e.g., TaskForge)</th><th style="text-align:left"><strong>Capsidian 3.0.0 Widgets</strong></th></tr></thead><tbody><tr><td style="text-align:left"><strong>Platform Support</strong></td><td style="text-align:left">iOS &amp; Android</td><td style="text-align:left">iOS &amp; Android</td><td style="text-align:left"><strong>iOS &amp; Android</strong></td></tr><tr><td style="text-align:left"><strong>Check Off <code>- [ ]</code> Tasks on Home Screen</strong></td><td style="text-align:left">Limited (often opens main app)</td><td style="text-align:left">Yes (focused on tasks)</td><td style="text-align:left"><strong>Yes (Direct <code>.md</code> update, preserves formatting)</strong></td></tr><tr><td style="text-align:left"><strong>14-Day Daily Note Agenda Timeline</strong></td><td style="text-align:left">No</td><td style="text-align:left">Task due-date views</td><td style="text-align:left"><strong>Yes (Rolling today ± 7 days with tags &amp; ratios)</strong></td></tr><tr><td style="text-align:left"><strong>1-Tap Quick Capture (Text / OCR / Voice)</strong></td><td style="text-align:left">Text / launcher</td><td style="text-align:left">Task entry only</td><td style="text-align:left"><strong>Yes (Text, On-Device OCR, Background Voice)</strong></td></tr><tr><td style="text-align:left"><strong>Pin a Single Note / Scratchpad</strong></td><td style="text-align:left">View Note widget</td><td style="text-align:left">No</td><td style="text-align:left"><strong>Yes (Single Note Widget + Reading View)</strong></td></tr><tr><td style="text-align:left"><strong>Light, Dark &amp; System Theme Sync</strong></td><td style="text-align:left">Basic</td><td style="text-align:left">Basic</td><td style="text-align:left"><strong>Yes (Syncs across app &amp; all 4 widgets)</strong></td></tr><tr><td style="text-align:left"><strong>Price for Widgets</strong></td><td style="text-align:left">Free</td><td style="text-align:left">Freemium / Paid</td><td style="text-align:left"><strong>All 4 Widgets Permanently Free</strong></td></tr></tbody></table></div>
+<hr class="blog-divider">
+<h2 id="inside-capsidian-3-0-0-s-4-interactive-obsidian-home-screen-widgets">Inside Capsidian 3.0.0&#39;s 4 Interactive Obsidian Home Screen Widgets</h2>
+<p>All four widgets in <strong><a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-03">Capsidian</a></strong> are included in the permanently free tier and work with local vaults (Android Storage Access Framework, iOS Files / iCloud Drive, Syncthing, Git) as well as optional Obsidian Sync (Beta).</p>
+<figure class="blog-figure"><img src="/blog/images/widgets-showcase-3.webp" alt="Capsidian 3.0.0 four interactive Obsidian home screen widgets and background sync controls" width="720" height="1565" loading="lazy" decoding="async"><figcaption>Capsidian 3.0.0 four interactive Obsidian home screen widgets and background sync controls</figcaption></figure>
+<h3 id="1-daily-to-do-widget-interactive-checklist">1. Daily To-Do Widget (Interactive Checklist)</h3>
+<p>Built for users searching for an <strong>obsidian todo widget android</strong> or <strong>obsidian widget ios</strong> solution that actually edits the underlying file:</p>
+<ul><li>Displays tasks (<code>- [ ]</code> and <code>- [x]</code>) directly from today&#39;s Daily Note.</li><li>Tap any checkbox right on your home screen to toggle it complete.</li><li>Updates your local Markdown file cleanly in place without stripping YAML frontmatter, callouts, or nested list indentation.</li></ul>
+<h3 id="2-event-agenda-widget-14-day-rolling-timeline">2. Event Agenda Widget (14-Day Rolling Timeline)</h3>
+<p>Your Daily Notes already act as a chronological log. The Event Agenda widget visualizes a rolling <strong>14-day timeline (today −7 to +7 days)</strong> right on your home screen:</p>
+<ul><li>See Daily Note previews, <code>#tags</code>, and task completion ratios (e.g., <code>3/5</code> completed) at a glance.</li><li>Tap any day to jump straight into that note in Capsidian&#39;s fast on-device <strong>Obsidian Reading View</strong>—no plugin startup lag.</li></ul>
+<h3 id="3-quick-actions-launcher-widget">3. Quick Actions Launcher Widget</h3>
+<p>Designed for sub-second <strong>obsidian daily note widget</strong> capture:</p>
+<ul><li>Place 1-tap buttons on your home screen for <strong>Text Capture</strong>, <strong>On-Device OCR Scan</strong>, or <strong>Background Voice Recording</strong>.</li><li>Pairs directly with Capsidian&#39;s disk-first <strong>Durable Capture Outbox</strong>, so you can jot a thought, hit Save, and return to what you were doing in under a second. Learn more in our <a href="/blog/obsidian-quick-capture-mobile">Obsidian quick capture mobile guide</a>.</li></ul>
+<h3 id="4-single-note-widget">4. Single Note Widget</h3>
+<p>Pin a project dashboard, grocery list, or ongoing scratchpad note directly to your home screen for instant glanceability—ideal for reference notes you check ten times a day.</p>
+<hr class="blog-divider">
+<h2 id="how-to-set-up-your-obsidian-home-screen-widget-in-3-minutes">How to Set Up Your Obsidian Home Screen Widget in 3 Minutes</h2>
+<h3 id="step-1-link-your-vault-&-daily-note-format">Step 1: Link Your Vault &amp; Daily Note Format</h3>
+<ol><li>Install Capsidian 3.0.0 on iOS via the <a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-03">Capsidian website</a> or on Android via <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian&amp;referrer=utm_source%3Dblog%26utm_medium%3Dorganic_search%26utm_campaign%3Dcapsidian_seo%26utm_content%3DART-03" target="_blank" rel="noopener noreferrer" data-track-outbound="play.google.com">Google Play</a>. No account or login is required.</li><li>Open the <strong>Settings</strong> tab → select your local vault folder (or connect <strong>Obsidian Sync (Beta)</strong>).</li><li>Verify your <strong>Daily Note</strong> folder and date format (e.g., <code>YYYY-MM-DD</code>) so the Daily To-Do and Event Agenda widgets read the exact files your desktop vault uses.</li></ol>
+<h3 id="step-2-choose-light-dark-or-system-theme">Step 2: Choose Light, Dark, or System Theme</h3>
+<p>In <strong>Settings → Appearance</strong>, choose <strong>Light</strong>, <strong>Dark</strong>, or <strong>System</strong>. Unlike static widgets that clash with your wallpaper, all four Capsidian widgets update instantaneously to match your app theme—crisp Light mode outdoors in bright sunlight, and Obsidian Slate &amp; Violet Dark mode at night.</p>
+<figure class="blog-figure"><img src="/blog/images/themes-sync-3.webp" alt="Capsidian 3.0.0 Settings screen showing Light, Dark, and System theme sync across app and widgets" width="720" height="1565" loading="lazy" decoding="async"><figcaption>Capsidian 3.0.0 Settings screen showing Light, Dark, and System theme sync across app and widgets</figcaption></figure>
+<h3 id="step-3-add-the-widgets-to-your-home-screen">Step 3: Add the Widgets to Your Home Screen</h3>
+<ul><li><strong>On iOS (iPhone / iPad):</strong> Long-press an empty area of your Home Screen → tap <strong>Edit / +</strong> in the top corner → search <strong>Capsidian</strong> → choose between <strong>Daily To-Do</strong>, <strong>Event Agenda</strong>, <strong>Quick Actions</strong>, or <strong>Single Note</strong> and tap <strong>Add Widget</strong>.</li><li><strong>On Android:</strong> Long-press your Home Screen → tap <strong>Widgets</strong> → scroll to <strong>Capsidian</strong> → drag your preferred widget onto your screen and resize it to fit your grid.</li></ul>
+<hr class="blog-divider">
+<h2 id="best-practices-for-clean-daily-note-widgets">Best Practices for Clean Daily Note Widgets</h2>
+<p>To get the most out of an <strong>interactive obsidian checklist widget</strong> without cluttering your vault:</p>
+<ul><li><strong>Keep Tasks Under a Clear Heading:</strong> Use a consistent <code>## Tasks</code> or <code>## Today</code> section in your Daily Note template so your to-dos stay organized and easy to scan.</li><li><strong>Avoid Proprietary Task Metadata:</strong> Stick to standard <code>- [ ]</code> and <code>- [x]</code> Markdown checkboxes rather than app-specific syntax, ensuring every checkoff on your home screen syncs cleanly to Obsidian Desktop, Dataview, and the Tasks plugin.</li><li><strong>Pair with a Local-First Companion Workflow:</strong> Use widgets for quick checkoffs and 1-tap capture on mobile, and let desktop Obsidian handle weekly reviews and graph linking. If you are still relying on Google Keep or legacy tools, see our <a href="/blog/fleeting-notes-alternative-obsidian">Fleeting Notes alternative comparison</a>.</li><li><strong>Use Light &amp; Dark Mode Intentionally:</strong> Set Appearance to <strong>System</strong> so your widgets automatically switch to crisp Light mode outdoors in bright sunlight and Obsidian Slate &amp; Violet Dark mode in the evening.</li></ul>
+<hr class="blog-divider">
+<h2 id="frequently-asked-questions-faq">Frequently Asked Questions (FAQ)</h2>
+<h3 id="do-interactive-checkbox-taps-break-my-obsidian-yaml-frontmatter-or-formatting">Do interactive checkbox taps break my Obsidian YAML frontmatter or formatting?</h3>
+<p>No. Capsidian modifies only the specific <code>- [ ]</code> / <code>- [x]</code> task token in your Markdown file, preserving your frontmatter, headings, callouts, and indentation intact.</p>
+<h3 id="do-the-widgets-work-offline">Do the widgets work offline?</h3>
+<p>Yes. Because Capsidian reads and writes directly to your local vault storage, all four widgets work 100% offline. If you use Obsidian Sync (Beta) Pro, automated background sync keeps your widgets updated even before you unlock your phone.</p>
+<h3 id="are-all-four-widgets-included-in-the-free-tier">Are all four widgets included in the free tier?</h3>
+<p>Yes. Daily To-Do, Event Agenda, Quick Actions, and Single Note—along with Light, Dark, and System theme synchronization—are 100% free with no ads.</p>
+<hr class="blog-divider">
+<h2 id="bring-your-obsidian-daily-notes-to-your-home-screen">Bring Your Obsidian Daily Notes to Your Home Screen</h2>
+<p>Stop opening a full Markdown editor just to check off today&#39;s tasks.</p>
+<p><strong><a href="https://capsidian.com/?utm_source=blog&amp;utm_medium=organic_search&amp;utm_campaign=capsidian_seo&amp;utm_content=ART-03">Get Capsidian 3.0.0 Free on iOS &amp; Android →</a></strong></p>
+                    </div>
+
+                    <!-- Dual-Platform Conversion CTA Box -->
+                    <section class="blog-cta-box" aria-label="Download Capsidian 3.0.0">
+                        <div class="blog-cta-copy">
+                            <h2>Try Capsidian 3.0.0 Free on iOS &amp; Android</h2>
+                            <p>Sub-second quick capture, unlimited on-device OCR, lock-screen voice memos, Reading View, and 4 interactive Home Screen widgets. No account required.</p>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="blog_ART-03" data-track-platform="android">
+                                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Get it on Google Play</span>
+                            </a>
+                            <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-apple" data-track-cta="blog_ART-03" data-track-platform="ios">
+                                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+                                <span>Download on App Store</span>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Related Guides -->
+                    <section class="blog-related-section" aria-label="Related guides">
+                        <h2 class="blog-related-heading">Continue Reading</h2>
+                        <div class="blog-related-grid">
+                        <a href="/blog/obsidian-quick-capture-mobile" class="blog-card blog-related-card">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Workflow Guide</span>
+                                <span class="blog-reading-time">7 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Obsidian Quick Capture Mobile: How to Save Notes in Under 1 Second (iOS &amp; Android)</h3>
+                            <p class="blog-card-excerpt">Separate capture from curation. Learn why Obsidian Mobile takes 4–10s to boot and how to capture text, OCR scans, lock-screen voice memos, and web clips in under 1 second.</p>
+                            <span class="blog-card-cta">Read guide &rarr;</span>
+                        </a>
+                        <a href="/blog/fleeting-notes-alternative-obsidian" class="blog-card blog-related-card">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Comparison</span>
+                                <span class="blog-reading-time">6 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Best Fleeting Notes Alternative Obsidian Users Can Trust in 2026 (iOS &amp; Android)</h3>
+                            <p class="blog-card-excerpt">Comparing Capsidian 3.0.0, Drafts, Quick Draft, Google Keep, and Official Obsidian Mobile for users migrating off Fleeting Notes without cloud lock-in.</p>
+                            <span class="blog-card-cta">Read guide &rarr;</span>
+                        </a>
+                        </div>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo" aria-label="Capsidian Home">
+                        <img class="logo-icon" src="/src/assets/main-icon.webp" alt="Capsidian logo" width="34" height="34" loading="lazy" decoding="async">
+                        <span>Capsidian</span>
+                    </a>
+                    <p class="footer-brand-desc">The local-first mobile companion for your second brain. Capture faster. Think bigger.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">Guides &amp; Product</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="/blog" class="footer-link">Blog &amp; Guides</a></li>
+                        <li><a href="/blog/obsidian-quick-capture-mobile" class="footer-link">Quick Capture Guide</a></li>
+                        <li><a href="/blog/fleeting-notes-alternative-obsidian" class="footer-link">Fleeting Notes Alternative</a></li>
+                        <li><a href="/blog/obsidian-home-screen-widget" class="footer-link">Home Screen Widgets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">Community &amp; Legal</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="/support" class="footer-link">Support</a></li>
+                        <li><a href="https://t.me/capsidian" target="_blank" rel="noopener noreferrer" class="footer-link" data-track-outbound="telegram">Telegram Channel</a></li>
+                        <li><a href="/terms" class="footer-link">Terms of Service</a></li>
+                        <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="/vi" class="footer-link" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Capsidian. Built by Obsidian fans, for Obsidian fans. Not affiliated with <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer" data-track-outbound="obsidian">Obsidian.md</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/blog.js"></script>
+</body>
+</html>

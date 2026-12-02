@@ -10,7 +10,14 @@ Key highlights:
 - **Local-First & Private**: Direct file-system integration with Obsidian vaults via Android Storage Access Framework (SAF) and iOS Files. Zero cloud middleman, no account required, 100% on-device data ownership.
 - **Native Home Screen Widgets**: Interactive single note pins, recent notes list, quick action bars, and voice memo recording buttons.
 - **Smart Capturing**: Quick note entry, voice-to-text recording, OCR image text recognition, and YouTube/web link metadata extraction.
-- **Dual Platform Support**: Available for Android (Google Play Store) and iOS (Apple App Store / TestFlight).
+- **Dual Platform Support**: Available for Android (Google Play Store) and iOS (Apple App Store) — Capsidian 3.0.0 with 3-tab dashboard, Reading View with inline audio, Durable Capture Outbox, background voice recording, on-device OCR, headless Defuddle web clipper, 4 themed Home Screen widgets, and optional E2EE Obsidian Sync (Beta).
+
+## Guides & Blog Articles
+
+- [Capsidian Blog](https://capsidian.com/blog): Obsidian mobile capture, workflow comparisons, and widget setup guides.
+- [Obsidian Quick Capture Mobile Guide](https://capsidian.com/blog/obsidian-quick-capture-mobile): Sub-second quick capture setup for iOS & Android.
+- [Best Fleeting Notes Alternative for Obsidian](https://capsidian.com/blog/fleeting-notes-alternative-obsidian): Local-first comparison of Capsidian 3.0.0, Drafts, Quick Draft, and Google Keep.
+- [Obsidian Home Screen Widget Guide](https://capsidian.com/blog/obsidian-home-screen-widget): Interactive Daily To-Do, 14-day Event Agenda, Quick Actions, and Single Note widgets.
 
 ## Core Documentation & Links
 
@@ -26,7 +33,8 @@ Key highlights:
 ## External Resources
 
 - [Obsidian.md](https://obsidian.md/): The official Obsidian website and markdown knowledge base software.
-- [Google Play Store](https://play.google.com/store/apps/details?id=com.khoa.capsidian): Download Capsidian for Android devices.
+- [Google Play Store](https://play.google.com/store/apps/details?id=com.devindie.keepsidian): Download Capsidian for Android devices.
+- [Apple App Store](https://apps.apple.com/app/capsidian-quick-vault-notes/id6810911436): Download Capsidian for iOS devices.
 - [Agent Catalog](https://capsidian.com/.well-known/ai-catalog.json): Machine-readable Agent Resource Discovery (ARD) catalog.
 
 ## Technical Specifications

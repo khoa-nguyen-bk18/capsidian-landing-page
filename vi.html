@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capsidian | Ứng Dụng Ghi Chú Nhanh, OCR &amp; Widget Cho Obsidian</title>
+    <meta name="description" content="Ghi chú ý tưởng vào Obsidian dưới 1 giây trên iOS &amp; Android. Capsidian là ứng dụng local-first hỗ trợ OCR trên thiết bị, ghi âm nền và widget tương tác.">
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="apple-itunes-app" content="app-id=6810911436">
+    <link rel="canonical" href="https://capsidian.com/vi">
+    <link rel="alternate" hreflang="en" href="https://capsidian.com/">
+    <link rel="alternate" hreflang="vi" href="https://capsidian.com/vi">
+    <link rel="alternate" hreflang="x-default" href="https://capsidian.com/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://capsidian.com/vi">
+    <meta property="og:site_name" content="Capsidian">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="Capsidian | Ứng Dụng Ghi Chú Nhanh, OCR &amp; Widget Cho Obsidian">
+    <meta property="og:description" content="Ghi chú nhanh dưới 1 giây, quét OCR, ghi âm nền và widget màn hình chính cho Obsidian trên iOS &amp; Android. 100% local-first.">
+    <meta property="og:image" content="https://capsidian.com/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="Giao diện ứng dụng di động Capsidian cho Obsidian">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Capsidian | Ứng Dụng Ghi Chú Nhanh, OCR &amp; Widget Cho Obsidian">
+    <meta name="twitter:description" content="Ghi chú nhanh dưới 1 giây, quét OCR, ghi âm nền và widget màn hình chính cho Obsidian trên iOS &amp; Android. 100% local-first.">
+    <meta name="twitter:image" content="https://capsidian.com/og-image.jpg">
+    <meta name="twitter:image:alt" content="Giao diện ứng dụng di động Capsidian cho Obsidian">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate" type="application/rss+xml" title="Capsidian Blog RSS" href="https://capsidian.com/rss.xml">
+    <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
+    <link rel="preload" href="/src/assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://capsidian.com/#organization",
+          "name": "Capsidian",
+          "url": "https://capsidian.com/",
+          "logo": "https://capsidian.com/og-image.jpg",
+          "sameAs": [
+            "https://t.me/capsidian",
+            "https://play.google.com/store/apps/details?id=com.devindie.keepsidian",
+            "https://apps.apple.com/app/apple-store/id6810911436"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://capsidian.com/vi#app",
+          "name": "Capsidian",
+          "inLanguage": "vi",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "iOS 16.0+, Android 8.0+",
+          "softwareVersion": "3.0.0",
+          "description": "Ứng dụng di động đồng hành cho Obsidian trên iOS và Android: ghi chú nhanh dưới 1 giây, OCR trên thiết bị, ghi âm nền, đọc Markdown và 4 widget tương tác.",
+          "url": "https://capsidian.com/vi",
+          "downloadUrl": [
+            "https://apps.apple.com/app/apple-store/id6810911436",
+            "https://play.google.com/store/apps/details?id=com.devindie.keepsidian"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Capsidian có an toàn cho Obsidian vault của tôi không?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Hoàn toàn an toàn. Capsidian chỉ ghi trực tiếp các tệp Markdown (.md) tiêu chuẩn theo đúng cấu trúc thư mục Obsidian của bạn, tương thích 100% với mọi ghi chú, liên kết và plugin."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Capsidian có hoạt động cùng Obsidian Sync không?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Có. Capsidian ghi trực tiếp vào thư mục vault cục bộ, nên Obsidian Sync, Syncthing, Dropbox, Git hoặc iCloud Drive tự động nhận diện thay đổi mà không xung đột."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Capsidian có miễn phí không?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Capsidian miễn phí sử dụng. Các tính năng ghi chú nhanh local-first và widget cốt lõi luôn miễn phí."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <!-- ═══ Navigation ═══ -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="/vi" class="logo" aria-label="Trang chủ Capsidian">
+                <img class="logo-icon" src="/src/assets/main-icon.webp" alt="Logo Capsidian" width="34" height="34">
+                <span>Capsidian</span>
+            </a>
+            <div class="nav-links">
+                <a href="#simulator" class="nav-link">Mô phỏng</a>
+                <a href="#sync-automation" class="nav-link">Đồng bộ</a>
+                <a href="#trust" class="nav-link">Local-First</a>
+                <a href="#faq" class="nav-link">Hỏi đáp</a>
+                <a href="/blog" class="nav-link">Blog</a>
+                <a href="/" class="nav-link" hreflang="en" lang="en" title="English Version">EN</a>
+                <div class="nav-download-dropdown" data-download-dropdown>
+                    <button type="button" class="btn btn-primary btn-sm nav-download-trigger" aria-haspopup="menu" aria-expanded="false">
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Tải app</span>
+                        <svg class="nav-download-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="nav-download-menu" role="menu" aria-label="Tải Capsidian">
+                        <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar_vi" data-track-platform="ios">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+                            <span>App Store (iOS)</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar_vi" data-track-platform="android">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Google Play (Android)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- ═══ HERO & INTERACTIVE SIMULATOR ═══ -->
+        <section id="simulator" class="simulator-hero-section" aria-label="Mô phỏng ứng dụng di động">
+            <div class="container">
+                <div class="simulator-hero-grid">
+                    
+                    <!-- Left Column: Interactive Simulator & Switcher -->
+                    <div class="simulator-hero-interactive">
+                        <div class="simulator-platform-switcher" role="radiogroup" aria-label="Chọn nền tảng mô phỏng">
+                            <button type="button" class="platform-toggle-btn active" data-platform-btn="android" role="radio" aria-checked="true" aria-label="Mô phỏng Android">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0003 0-.5517.4482-1.0003.9993-1.0003.5517 0 .9999.4486.9999 1.0003 0 .5517-.4482 1.0003-.9999 1.0003m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5676-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.75h24c-.3432-4.0911-2.6889-7.5633-6.1185-9.4286"/>
+                                </svg>
+                                <span>Android</span>
+                            </button>
+                            <button type="button" class="platform-toggle-btn" data-platform-btn="ios" role="radio" aria-checked="false" aria-label="Mô phỏng iOS">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
+                                </svg>
+                                <span>iOS</span>
+                            </button>
+                        </div>
+
+                        <div class="simulator-phone-container">
+                            <div class="phone-chassis platform-android" id="phone-chassis">
+                                <div class="phone-screen" id="phone-screen">
+                                    <div class="phone-camera-hole" id="phone-camera-hole" aria-hidden="true"></div>
+                                    <div class="phone-dynamic-island" id="phone-dynamic-island" aria-hidden="true"></div>
+                                    
+                                    <div class="phone-viewport">
+                                        <img id="phone-screen-img" src="/material_android/entry_point.webp" alt="Màn hình mô phỏng Capsidian" width="1156" height="2568" loading="lazy" decoding="async">
+                                    </div>
+
+                                    <div class="phone-hotspot-layer" id="phone-hotspot-layer" aria-live="polite"></div>
+                                    <div class="phone-screen-glare" aria-hidden="true"></div>
+
+                                    <div class="phone-nav-bar" id="phone-nav-bar" aria-label="Điều hướng điện thoại">
+                                        <button type="button" class="nav-btn nav-btn-recents" id="phone-btn-recents" title="Tổng quan" aria-label="Ứng dụng gần đây">
+                                            <span class="nav-icon recents-icon"></span>
+                                        </button>
+                                        <button type="button" class="nav-btn nav-btn-home" id="phone-btn-home" title="Màn hình chính" aria-label="Về màn hình chính">
+                                            <span class="nav-icon home-icon"></span>
+                                        </button>
+                                        <button type="button" class="nav-btn nav-btn-back" id="phone-btn-back" title="Quay lại" aria-label="Quay lại">
+                                            <span class="nav-icon back-icon"></span>
+                                        </button>
+                                    </div>
+
+                                    <div class="phone-ios-home-bar" id="phone-ios-home-bar" role="button" tabindex="0" title="Về màn hình chính" aria-label="Về màn hình chính">
+                                        <span class="ios-indicator-line"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Narrative & Stepper -->
+                    <div class="simulator-hero-narrative">
+                        <div class="hero-header-block">
+                            <h1 class="hero-title">
+                                Obsidian Vault của bạn, <span class="text-accent">Nhanh Gấp Bội.</span>
+                            </h1>
+                            <p class="hero-desc">
+                                Ghi chú nhanh dưới 1 giây, quét OCR, ghi âm nền và widget tương tác cho Second Brain trên iOS &amp; Android.
+                            </p>
+                            <div class="hero-actions">
+                                <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="hero_vi" data-track-platform="android">
+                                    <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Tải trên Google Play</span>
+                                </a>
+                                <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-apple" data-track-cta="hero_vi" data-track-platform="ios">
+                                    <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
+                                    </svg>
+                                    <span>Tải trên App Store</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="simulator-info-panel" id="sim-panel" role="tabpanel">
+                            <div class="info-card">
+                                <h3 class="info-title" id="flow-title">AI OCR Multi-Capture</h3>
+                                <p class="info-lead" id="flow-tagline">Chụp chữ từ sách giấy và ghi chú viết tay thành Markdown sạch đẹp ngay trong vault.</p>
+
+                                <div class="step-tracker" id="step-tracker"></div>
+
+                                <div class="simulator-controls">
+                                    <button type="button" class="btn btn-primary btn-sm" id="btn-next-step">
+                                        <span>Bước tiếp</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                                    </button>
+                                    <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sim" title="Về màn hình chính">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                                        <span>Màn hình chính</span>
+                                    </button>
+                                </div>
+
+                                <div class="flow-features">
+                                    <h4 class="flow-features-title">Điểm nổi bật</h4>
+                                    <ul class="flow-features-list" id="flow-specs"></ul>
+                                </div>
+                            </div>
+
+                            <div class="simulator-tabs" id="simulator-tabs" role="tablist" aria-label="Tính năng mô phỏng">
+                                <button class="sim-tab active" data-flow="ocr" role="tab" aria-selected="true" aria-controls="sim-panel">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                    <span>Quét OCR</span>
+                                </button>
+                                <button class="sim-tab" data-flow="append" role="tab" aria-selected="false" aria-controls="sim-panel">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                    <span>Nối ghi chú</span>
+                                </button>
+                                <button class="sim-tab" data-flow="calendar" role="tab" aria-selected="false" aria-controls="sim-panel">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+                                    <span>Lịch &amp; Task</span>
+                                </button>
+                                <button class="sim-tab" data-flow="share" role="tab" aria-selected="false" aria-controls="sim-panel">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                    <span>Chia sẻ nhanh</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ BACKGROUND AUTOMATION OBSIDIAN SYNC SECTION ═══ -->
+        <section id="sync-automation" class="sync-automation-section" aria-label="Đồng bộ nền tự động cho Obsidian">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title reveal">Đồng bộ Obsidian <span class="text-accent">Chạy Nền Tự Động</span></h2>
+                    <p class="section-subtitle reveal reveal-delay-1">
+                        Không còn lo quên đồng bộ hay mất ghi chú. Capsidian tự động đẩy dữ liệu ghi nhanh vào Obsidian vault chạy nền—tùy chỉnh theo lịch trình, pin và Wi-Fi.
+                    </p>
+                </div>
+
+                <div class="sync-automation-grid">
+                    <div class="sync-console-card reveal">
+                        <div class="sync-console-header">
+                            <div class="sync-console-title-group">
+                                <span class="sync-daemon-indicator" aria-hidden="true"></span>
+                                <span class="sync-console-title">Sync Engine Daemon</span>
+                            </div>
+                            <span class="sync-daemon-badge">Đang chạy · Nền</span>
+                        </div>
+
+                        <div class="sync-control-group">
+                            <label class="sync-control-label">
+                                <span>Tần suất tự động</span>
+                                <span class="sync-label-desc">Chọn nhịp độ Capsidian cập nhật vào vault của bạn</span>
+                            </label>
+                            <div class="sync-frequency-options" role="radiogroup" aria-label="Tần suất đồng bộ vault">
+                                <button type="button" class="sync-freq-btn" data-freq="instant" role="radio" aria-checked="false">
+                                    <span class="freq-name">Tức thì</span>
+                                    <span class="freq-meta">Khi vừa lưu</span>
+                                </button>
+                                <button type="button" class="sync-freq-btn active" data-freq="15m" role="radio" aria-checked="true">
+                                    <span class="freq-name">Mỗi 15 phút</span>
+                                    <span class="freq-badge">Khuyên dùng</span>
+                                </button>
+                                <button type="button" class="sync-freq-btn" data-freq="hourly" role="radio" aria-checked="false">
+                                    <span class="freq-name">Mỗi giờ</span>
+                                    <span class="freq-meta">Tiết kiệm pin</span>
+                                </button>
+                                <button type="button" class="sync-freq-btn" data-freq="daily" role="radio" aria-checked="false">
+                                    <span class="freq-name">Mỗi 6 giờ</span>
+                                    <span class="freq-meta">Gom lô</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sync-policy-switches">
+                            <div class="sync-switch-row">
+                                <div class="sync-switch-info">
+                                    <span class="sync-switch-name">Đồng bộ khi đóng app</span>
+                                    <span class="sync-switch-hint">Đẩy thay đổi chạy nền ngay sau khi bạn ghi chú xong</span>
+                                </div>
+                                <span class="sync-toggle-mock active" aria-hidden="true"><span class="toggle-knob"></span></span>
+                            </div>
+                            <div class="sync-switch-row">
+                                <div class="sync-switch-info">
+                                    <span class="sync-switch-name">Chỉ đồng bộ qua Wi-Fi</span>
+                                    <span class="sync-switch-hint">Tiết kiệm 4G/5G khi kèm nhiều ảnh quét OCR</span>
+                                </div>
+                                <span class="sync-toggle-mock active" aria-hidden="true"><span class="toggle-knob"></span></span>
+                            </div>
+                            <div class="sync-switch-row">
+                                <div class="sync-switch-info">
+                                    <span class="sync-switch-name">Tạm dừng khi pin yếu</span>
+                                    <span class="sync-switch-hint">Tạm hoãn tác vụ nền khi pin dưới 20%</span>
+                                </div>
+                                <span class="sync-toggle-mock active" aria-hidden="true"><span class="toggle-knob"></span></span>
+                            </div>
+                        </div>
+
+                        <div class="sync-console-feed">
+                            <div class="sync-feed-header">
+                                <span class="feed-header-text">Nhật ký Vault trực tiếp</span>
+                                <span class="feed-status-text" id="sync-feed-status">Lịch hoạt động · Đồng bộ kế tiếp sau ~12 phút</span>
+                            </div>
+                            <div class="sync-log-entries">
+                                <div class="sync-log-item">
+                                    <span class="log-time">13:30:12</span>
+                                    <span class="log-icon sync-success" aria-hidden="true">✓</span>
+                                    <span class="log-msg">Đã nối 2 ghi chú nhanh &rarr; <code>Daily/2026-10-23.md</code></span>
+                                    <span class="log-dur">12ms</span>
+                                </div>
+                                <div class="sync-log-item">
+                                    <span class="log-time">13:15:00</span>
+                                    <span class="log-icon sync-success" aria-hidden="true">✓</span>
+                                    <span class="log-msg">Đã xử lý bản quét OCR &rarr; <code>Inbox/Book-Notes.md</code></span>
+                                    <span class="log-dur">18ms</span>
+                                </div>
+                                <div class="sync-log-item">
+                                    <span class="log-time">13:00:00</span>
+                                    <span class="log-icon sync-success" aria-hidden="true">✓</span>
+                                    <span class="log-msg">Kiểm tra định kỳ &bull; 0 xung đột &bull; Vault sạch</span>
+                                    <span class="log-dur">4ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sync-pillars-col">
+                        <div class="sync-pillar-card reveal reveal-delay-1">
+                            <div class="pillar-icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div class="pillar-content">
+                                <h3 class="pillar-title">Tùy chọn tần suất linh hoạt</h3>
+                                <p class="pillar-desc">
+                                    Kiểm soát hoàn toàn thời điểm đồng bộ vault: đẩy ngay sau khi ghi chú, chạy nền mỗi 15 phút, hoặc gom theo giờ.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="sync-pillar-card reveal reveal-delay-2">
+                            <div class="pillar-icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div class="pillar-content">
+                                <h3 class="pillar-title">Tối ưu pin &amp; băng thông</h3>
+                                <p class="pillar-desc">
+                                    Tận dụng WorkManager (Android) và BGTaskScheduler (iOS) chuẩn hệ điều hành, hỗ trợ chế độ chỉ Wi-Fi và không hao pin.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="sync-pillar-card reveal reveal-delay-3">
+                            <div class="pillar-icon-box" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3L21.5 8"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2L2.5 16"/></svg>
+                            </div>
+                            <div class="pillar-content">
+                                <h3 class="pillar-title">Tương thích Obsidian Sync &amp; Syncthing</h3>
+                                <p class="pillar-desc">
+                                    Ghi trực tiếp tệp Markdown chuẩn, phối hợp mượt mà với Obsidian Sync, Syncthing, Git, Dropbox hoặc iCloud Drive.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ TRUST & ARCHITECTURE + FAQ ═══ -->
+        <section id="trust" class="trust-faq-section" aria-label="Quyền riêng tư, kiến trúc và hỏi đáp">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title reveal">Thiết kế vì Riêng tư. <span class="text-accent">Minh bạch &amp; Mở.</span></h2>
+                    <p class="section-subtitle reveal reveal-delay-1">100% lưu trữ local-first, Markdown thuần túy và giải đáp các câu hỏi thường gặp.</p>
+                </div>
+
+                <div class="trust-grid">
+                    <div class="trust-card reveal">
+                        <div class="trust-icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3 class="trust-title">100% Local-First</h3>
+                        <p class="trust-desc">Không máy chủ trung gian, không bắt tạo tài khoản. Tệp vault luôn nằm trên thiết bị của bạn.</p>
+                    </div>
+
+                    <div class="trust-card reveal reveal-delay-1">
+                        <div class="trust-icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <h3 class="trust-title">Markdown thuần (.md)</h3>
+                        <p class="trust-desc">Không khóa định dạng độc quyền. Ghi đúng chuẩn Markdown vào thư mục Obsidian sẵn có.</p>
+                    </div>
+
+                    <div class="trust-card reveal reveal-delay-2">
+                        <div class="trust-icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3 class="trust-title">Bảo mật mặc định</h3>
+                        <p class="trust-desc">Chúng tôi không đọc, ghi log hay theo dõi nội dung ghi chú cá nhân của bạn.</p>
+                    </div>
+
+                    <div class="trust-card reveal reveal-delay-3">
+                        <div class="trust-icon-box" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3L21.5 8"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2L2.5 16"/></svg>
+                        </div>
+                        <h3 class="trust-title">Đồng bộ mở linh hoạt</h3>
+                        <p class="trust-desc">Tương thích Obsidian Sync, Syncthing, Git, Dropbox hoặc thư mục cục bộ tiêu chuẩn.</p>
+                    </div>
+                </div>
+
+                <!-- Combined FAQ Block -->
+                <div class="faq-subblock" id="faq">
+                    <div class="faq-subblock-header">
+                        <h3 class="faq-subblock-title reveal">Câu hỏi thường gặp</h3>
+                        <p class="faq-subblock-subtitle reveal reveal-delay-1">Giải đáp nhanh về lưu trữ, tương thích và quyền riêng tư.</p>
+                    </div>
+
+                    <div class="faq-container">
+                        <div class="faq-item reveal">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span>Capsidian có an toàn cho Obsidian vault của tôi không?</span>
+                                <span class="faq-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                </span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Hoàn toàn an toàn. Capsidian chỉ ghi trực tiếp các tệp Markdown (.md) tiêu chuẩn theo đúng cấu trúc thư mục Obsidian của bạn, đảm bảo tương thích 100% với ghi chú, liên kết và community plugins.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item reveal reveal-delay-1">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span>Capsidian có hoạt động cùng Obsidian Sync không?</span>
+                                <span class="faq-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                </span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Có. Capsidian ghi vào thư mục vault cục bộ, nên Obsidian Sync, Syncthing, Dropbox hoặc Git sẽ tự động nhận diện thay đổi mà không gây xung đột.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item reveal reveal-delay-2">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span>Capsidian có miễn phí không?</span>
+                                <span class="faq-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                </span>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Capsidian miễn phí sử dụng. Các tính năng ghi chú nhanh local-first và widget cốt lõi luôn miễn phí.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ OBSIDIAN MOBILE GUIDES (SEO HUB) ═══ -->
+        <section id="guides" class="guides-section" aria-label="Hướng dẫn sử dụng Obsidian trên di động">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow"><span class="status-indicator" aria-hidden="true"></span>Hướng dẫn Obsidian Mobile</span>
+                    <h2 class="section-title reveal">Làm chủ Ghi chú nhanh &amp; <span class="text-accent">Widgets</span></h2>
+                    <p class="section-subtitle reveal reveal-delay-1">Quy trình thực chiến, so sánh công cụ và hướng dẫn thiết lập widget trên iOS &amp; Android.</p>
+                </div>
+
+                <div class="blog-card-grid">
+                    <a href="/blog/obsidian-mobile-second-brain-tieng-viet" class="blog-card reveal">
+                        <div class="blog-card-thumb">
+                            <img src="/blog/images/widgets-showcase-3.webp" alt="Giao diện Capsidian 3.0.0 hỗ trợ Obsidian App trên điện thoại với 4 Home Screen Widget và chế độ Sáng Tối" width="720" height="1565" loading="lazy" decoding="async">
+                        </div>
+                        <div class="blog-card-body">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Hướng Dẫn PKM</span>
+                                <span class="blog-reading-time">8 phút đọc</span>
+                            </div>
+                            <h3 class="blog-card-title">Obsidian App &amp; Second Brain trên Mobile: Hướng dẫn 2026</h3>
+                            <p class="blog-card-excerpt">Xây dựng Second Brain với Obsidian App trên iOS &amp; Android không cần chờ 8s: ghi chú &lt;1s, quét OCR và ghi âm nền.</p>
+                            <div class="blog-card-footer">
+                                <span>Dec 2, 2026</span>
+                                <span class="blog-card-cta">Đọc hướng dẫn &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/blog/fleeting-notes-alternative-obsidian" class="blog-card reveal reveal-delay-1">
+                        <div class="blog-card-thumb">
+                            <img src="/blog/images/today-dashboard-3.webp" alt="Today Dashboard trên Capsidian 3.0.0 hiển thị Daily Notes Obsidian local-first và tác vụ trong ngày" width="720" height="1565" loading="lazy" decoding="async">
+                        </div>
+                        <div class="blog-card-body">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Comparison</span>
+                                <span class="blog-reading-time">6 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Giải pháp thay thế Fleeting Notes tốt nhất cho Obsidian năm 2026</h3>
+                            <p class="blog-card-excerpt">So sánh Capsidian 3.0.0, Drafts, Quick Draft và Google Keep cho quy trình ghi chú local-first không phụ thuộc cloud.</p>
+                            <div class="blog-card-footer">
+                                <span>Dec 1, 2026</span>
+                                <span class="blog-card-cta">Xem so sánh &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/blog/obsidian-home-screen-widget" class="blog-card reveal reveal-delay-2">
+                        <div class="blog-card-thumb">
+                            <img src="/blog/images/widgets-showcase-3.webp" alt="Bộ 4 widget màn hình chính của Capsidian 3.0.0 gồm Daily To-Do, Agenda 14 ngày, Quick Actions và Single Note" width="720" height="1565" loading="lazy" decoding="async">
+                        </div>
+                        <div class="blog-card-body">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Widget Guide</span>
+                                <span class="blog-reading-time">6 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Hướng dẫn Widget Obsidian: Daily To-Do &amp; Lịch trình 14 ngày ngoài màn hình</h3>
+                            <p class="blog-card-excerpt">Tick trực tiếp tác vụ Markdown - [ ], xem lịch 14 ngày và mở nhanh ghi chú ngay từ màn hình chính.</p>
+                            <div class="blog-card-footer">
+                                <span>Dec 1, 2026</span>
+                                <span class="blog-card-cta">Đọc hướng dẫn &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="guides-footer-cta">
+                    <a href="/blog" class="btn btn-ghost">Xem tất cả bài viết &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ FINAL CTA ═══ -->
+        <section class="cta-section" aria-label="Tải ứng dụng Capsidian">
+            <div class="container cta-content">
+                <h2 class="section-title reveal">Đừng để ý tưởng hay nhất của bạn <span class="text-accent">trôi mất.</span></h2>
+                <p class="section-subtitle reveal reveal-delay-1">Ghi chú tức thì, quét OCR tốc độ cao và lưu trữ local-first an tâm cho Obsidian.</p>
+                <div class="hero-actions reveal reveal-delay-2">
+                    <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="bottom_cta_vi" data-track-platform="android">
+                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Tải trên Google Play</span>
+                    </a>
+                    <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-apple" data-track-cta="bottom_cta_vi" data-track-platform="ios">
+                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
+                        </svg>
+                        <span>Tải trên App Store</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/vi" class="logo" aria-label="Trang chủ Capsidian">
+                        <img class="logo-icon" src="/src/assets/main-icon.webp" alt="Logo Capsidian" width="34" height="34" loading="lazy" decoding="async">
+                        <span>Capsidian</span>
+                    </a>
+                    <p class="footer-brand-desc">Ứng dụng di động local-first đồng hành cùng Second Brain của bạn. Ghi nhanh hơn. Nghĩ lớn hơn.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">Hướng dẫn &amp; Sản phẩm</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="/blog" class="footer-link">Blog &amp; Hướng dẫn</a></li>
+                        <li><a href="/blog/obsidian-quick-capture-mobile" class="footer-link">Quick Capture Guide</a></li>
+                        <li><a href="/blog/fleeting-notes-alternative-obsidian" class="footer-link">Fleeting Notes Alternative</a></li>
+                        <li><a href="/blog/obsidian-home-screen-widget" class="footer-link">Home Screen Widgets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">Cộng đồng &amp; Pháp lý</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="/support" class="footer-link">Hỗ trợ</a></li>
+                        <li><a href="https://t.me/capsidian" target="_blank" rel="noopener" class="footer-link" data-track-outbound="telegram">Kênh Telegram</a></li>
+                        <li><a href="/terms" class="footer-link">Điều khoản dịch vụ</a></li>
+                        <li><a href="/privacy" class="footer-link">Chính sách bảo mật</a></li>
+                        <li><a href="/" class="footer-link" hreflang="en" lang="en">English</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Capsidian. Xây dựng bởi cộng đồng yêu Obsidian. Không liên kết chính thức với <a href="https://obsidian.md" target="_blank" rel="noopener" data-track-outbound="obsidian">Obsidian.md</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

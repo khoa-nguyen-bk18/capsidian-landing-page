@@ -37,6 +37,11 @@ Capsidian is designed to be an ultra-responsive companion app to Obsidian. While
 ## Machine Discoverability & AI Resources
 
 - [Capsidian Home](https://capsidian.com/): Official landing page.
+- [Capsidian Blog](https://capsidian.com/blog): Guides on mobile quick capture, Fleeting Notes alternatives, and home screen widgets.
+- [Obsidian Quick Capture Mobile](https://capsidian.com/blog/obsidian-quick-capture-mobile): Save notes, OCR scans, voice memos, and web clips in under 1 second on iOS & Android.
+- [Fleeting Notes Alternative for Obsidian](https://capsidian.com/blog/fleeting-notes-alternative-obsidian): Local-first mobile capture comparison without third-party servers.
+- [Obsidian Home Screen Widget Guide](https://capsidian.com/blog/obsidian-home-screen-widget): Interactive Daily To-Dos & 14-day Event Agenda on iOS and Android.
+- [RSS Feed](https://capsidian.com/rss.xml): Blog RSS 2.0 feed.
 - [llms.txt](https://capsidian.com/llms.txt): Core llms.txt index.
 - [Agent Resource Discovery Catalog](https://capsidian.com/.well-known/ai-catalog.json): ARD 1.0 JSON manifest.
 - [Support Center](https://capsidian.com/support.html): Bug reports and support.

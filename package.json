@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "generate:blog": "node scripts/generate-blog.mjs",
+    "predev": "npm run generate:blog",
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run generate:blog && vite build",
     "preview": "vite preview",
     "test": "node --test",
     "deploy": "npm run build && firebase deploy --only firestore:rules,hosting",

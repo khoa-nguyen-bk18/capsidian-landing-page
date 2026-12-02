@@ -5,7 +5,44 @@
   "hosting": {
     "public": "dist",
     "cleanUrls": true,
+    "trailingSlash": false,
     "rewrites": [
+      {
+        "source": "/vi",
+        "destination": "/vi.html"
+      },
+      {
+        "source": "/vi/",
+        "destination": "/vi.html"
+      },
+      {
+        "source": "/blog",
+        "destination": "/blog.html"
+      },
+      {
+        "source": "/blog/obsidian-quick-capture-mobile",
+        "destination": "/blog/obsidian-quick-capture-mobile.html"
+      },
+      {
+        "source": "/blog/fleeting-notes-alternative-obsidian",
+        "destination": "/blog/fleeting-notes-alternative-obsidian.html"
+      },
+      {
+        "source": "/blog/obsidian-home-screen-widget",
+        "destination": "/blog/obsidian-home-screen-widget.html"
+      },
+      {
+        "source": "/blog/second-brain-obsidian-mobile",
+        "destination": "/blog/second-brain-obsidian-mobile.html"
+      },
+      {
+        "source": "/blog/obsidian-ocr-mobile-guide",
+        "destination": "/blog/obsidian-ocr-mobile-guide.html"
+      },
+      {
+        "source": "/blog/obsidian-mobile-second-brain-tieng-viet",
+        "destination": "/blog/obsidian-mobile-second-brain-tieng-viet.html"
+      },
       {
         "source": "/support",
         "destination": "/support.html"
@@ -48,6 +85,28 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/blog/images/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
+        "source": "/rss.xml",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/rss+xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
           }
         ]
       },

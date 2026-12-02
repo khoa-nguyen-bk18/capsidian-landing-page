@@ -1,8 +1,8 @@
 # Capsidian Landing Page
 
-Marketing site for [Capsidian](https://capsidian.com/) — a local-first Android companion for [Obsidian](https://obsidian.md/) vaults. The page covers capture (OCR, YouTube metadata, voice-to-vault), home screen widgets, privacy, and FAQ.
+Marketing site for [Capsidian](https://capsidian.com/) — a local-first Android and iOS companion for [Obsidian](https://obsidian.md/) vaults. The page covers capture (OCR, YouTube metadata, voice-to-vault), home screen widgets, privacy, and FAQ.
 
-Live: [capsidian.com](https://capsidian.com/) · App: [Google Play](https://play.google.com/store/apps/details?id=com.devindie.keepsidian)
+Live: [capsidian.com](https://capsidian.com/) · Apps: [Google Play](https://play.google.com/store/apps/details?id=com.devindie.keepsidian) · [App Store](https://apps.apple.com/app/capsidian-quick-vault-notes/id6810911436)
 
 ## Stack
 
@@ -56,22 +56,23 @@ The landing page integrates with Firebase Analytics and Google Analytics 4 (GA4)
 - **Firebase Project ID**: `keepsidian`
 - **Measurement ID**: `G-0H1YXBPJ8L`
 - **Target Android App Package**: `com.devindie.keepsidian`
+- **Target iOS App Store ID**: `id6810911436`
 
-### Dynamic Google Play Install Referrer Engine
+### Dual-Platform Store Attribution (`enrichStoreLinks`)
 
-To measure marketing return without compromising privacy, the site dynamically captures inbound campaign UTM tags and forwards them into Google Play's standard Install Referrer API:
+To measure marketing return across both Android and iOS without compromising privacy, `enrichStoreLinks()` dynamically captures inbound campaign UTM tags and forwards them into each store's native campaign mechanism:
 
 1. **Inbound UTM Preservation**: When visitors land via external campaigns (e.g. `https://capsidian.com/?utm_source=twitter&utm_medium=social&utm_campaign=launch`), query parameters are parsed and cached in `sessionStorage` (`capsidian_utm_data`). In-page navigation, section jumps, and reloads retain the campaign context.
-2. **Dynamic Link Referrer Enrichment**: On page load, all Google Play download anchors (`a[href*="play.google.com"]`) are automatically enriched with an encoded `&referrer=` query parameter containing the campaign UTM parameters and the specific CTA button location (`navbar`, `hero`, `bottom_cta`):
+2. **Google Play Install Referrer (`enrichPlayStoreLinks`)**: All Google Play download anchors (`a[href*="play.google.com"]`) are enriched with an encoded `&referrer=` query parameter containing the campaign UTM parameters and CTA location (`navbar`, `hero`, `bottom_cta`):
    ```
    https://play.google.com/store/apps/details?id=com.devindie.keepsidian&referrer=utm_source%3Dtwitter%26utm_medium%3Dsocial%26utm_campaign%3Dlaunch%26utm_content%3Dhero
    ```
-3. **Fail-Safe Fallbacks**: Direct visits without UTM parameters automatically receive default fallback attribution:
-   - `utm_source`: `capsidian_landing_page`
-   - `utm_medium`: `web`
-   - `utm_campaign`: `direct`
-   - `utm_content`: `<cta_location>` (e.g. `hero`)
-4. **Android App First-Open Attribution**: When a visitor installs and opens Capsidian for the first time, the Android Firebase SDK reads Google Play's Install Referrer API and attributes `first_open` directly to the landing page campaign source and medium, bridging web visits and mobile app installs in unified Firebase / GA4 reports.
+3. **Apple App Store Connect Campaign Attribution (`enrichAppStoreLinks`)**: All Apple App Store anchors (`a[href*="apps.apple.com"]`) are enriched with `pt=129433154`, `ct` (30-char bounded `<source>_<campaign>_<cta_location>`), and `mt=8`:
+   ```
+   https://apps.apple.com/app/apple-store/id6810911436?pt=129433154&ct=twitter_launch_hero&mt=8
+   ```
+4. **Fail-Safe Fallbacks**: Direct visits without UTM parameters automatically receive default fallback attribution (`capsidian_landing_page` / `web` / `direct` for Play Store, and `web_direct_<cta_location>` for App Store).
+5. **App First-Open Attribution**: When a visitor installs and opens Capsidian for the first time, the Android Firebase SDK reads Google Play's Install Referrer API and App Store Connect attributes installs via `pt`/`ct` campaign tokens.
 
 ### Supported Event Taxonomy
 
@@ -80,7 +81,7 @@ All landing page events adhere strictly to the following telemetry schema:
 | Event Name | Category | Trigger | Key Parameters |
 | :--- | :--- | :--- | :--- |
 | `page_view` | Core Traffic | Window load / page entry | `page_title`, `page_location`, `utm_source`, `utm_medium`, `utm_campaign` |
-| `click_install` | Primary conversion | User clicks "Download on Google Play" button | `cta_location` (`navbar`, `hero`, `bottom_cta`), `dest_url`, `utm_source`, `utm_campaign`, `utm_medium`, `utm_content` |
+| `click_install` | Primary conversion | User clicks "Get it on Google Play" or "Download on App Store" | `cta_location` (`navbar`, `hero`, `bottom_cta`), `platform` (`android`, `ios`), `dest_url`, `utm_source`, `utm_campaign`, `utm_medium`, `utm_content` |
 | `scroll_milestone` | Engagement | Visitor reaches 25%, 50%, 75%, 90% vertical scroll depth | `depth_percentage` (`25`, `50`, `75`, `90`) |
 | `simulator_select_feature` | Engagement | Visitor clicks an interactive simulator tab | `feature_id` (`append`, `calendar`, `ocr_multi_cap`, `share_feature`) |
 | `simulator_step_navigate` | Engagement | Visitor advances through screenshot steps in simulator | `feature_id`, `step_index` |

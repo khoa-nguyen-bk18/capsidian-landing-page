@@ -17,6 +17,10 @@ export const DEFAULT_UTM_PARAMS = {
   utm_campaign: 'direct'
 };
 
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.devindie.keepsidian';
+export const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6810911436';
+export const APP_STORE_PROVIDER_TOKEN = '129433154';
+
 const UTM_STORAGE_KEY = 'capsidian_utm_data';
 
 let firebaseApp = null;
@@ -195,18 +199,49 @@ export function formatPlayStoreReferrer(ctaLocation = null, customParams = null)
   }
 }
 
+function resolveStoreUtmParams(fallbackUtm = null) {
+  if (!fallbackUtm || typeof fallbackUtm !== 'object') {
+    return null;
+  }
+  try {
+    if (typeof window !== 'undefined') {
+      if (window.location && window.location.search) {
+        const fromSearch = parseUtmParams(window.location.search);
+        if (Object.keys(fromSearch).length > 0) {
+          return null;
+        }
+      }
+      if (typeof sessionStorage !== 'undefined') {
+        const cached = sessionStorage.getItem(UTM_STORAGE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            return null;
+          }
+        }
+      }
+    }
+  } catch {}
+  return {
+    ...DEFAULT_UTM_PARAMS,
+    ...fallbackUtm
+  };
+}
+
 /**
  * Enriches all Play Store download links on the page with campaign referrer parameters.
+ * @param {Record<string, string>|null} [fallbackUtm=null]
  */
-export function enrichPlayStoreLinks() {
+export function enrichPlayStoreLinks(fallbackUtm = null) {
   try {
     if (typeof document === 'undefined') return;
 
+    const customParams = resolveStoreUtmParams(fallbackUtm);
     const links = document.querySelectorAll('a[href*="play.google.com"]');
     links.forEach(link => {
       try {
         const ctaLocation = link.getAttribute('data-track-cta') || 'unknown';
-        const referrerStr = formatPlayStoreReferrer(ctaLocation);
+        const referrerStr = formatPlayStoreReferrer(ctaLocation, customParams);
         let currentHref = link.getAttribute('href') || link.href || '';
         if (!currentHref) return;
 
@@ -227,6 +262,148 @@ export function enrichPlayStoreLinks() {
       console.warn('[Analytics] Failed to enrich Play Store links:', err);
     }
   }
+}
+
+/**
+ * Detects target store platform ('ios' | 'android' | 'unknown') from explicit attribute or destination URL.
+ * @param {string} [destUrl='']
+ * @param {string|null} [explicitPlatform=null]
+ * @returns {'ios' | 'android' | 'unknown'}
+ */
+export function detectStorePlatform(destUrl = '', explicitPlatform = null) {
+  if (explicitPlatform && typeof explicitPlatform === 'string') {
+    const normalized = explicitPlatform.trim().toLowerCase();
+    if (normalized === 'ios' || normalized === 'android') {
+      return normalized;
+    }
+  }
+
+  const url = String(destUrl || '').toLowerCase();
+  if (url.includes('apps.apple.com') || url.includes('itunes.apple.com')) {
+    return 'ios';
+  }
+  if (url.includes('play.google.com')) {
+    return 'android';
+  }
+  return 'unknown';
+}
+
+function sanitizeCtSegment(value) {
+  return String(value || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9._-]+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+/**
+ * Formats Apple App Store Connect campaign query parameters (pt, ct, mt=8).
+ * Enforces Apple's 30-character limit on `ct`.
+ * @param {string|null} [ctaLocation=null]
+ * @param {Record<string, string>|null} [customParams=null]
+ * @param {string} [providerToken=APP_STORE_PROVIDER_TOKEN]
+ * @returns {string}
+ */
+export function formatAppStoreCampaignParams(
+  ctaLocation = null,
+  customParams = null,
+  providerToken = APP_STORE_PROVIDER_TOKEN
+) {
+  try {
+    const base = customParams !== null && customParams !== undefined ? customParams : getUtmParams();
+    const rawSource = base.utm_source || DEFAULT_UTM_PARAMS.utm_source;
+    const shortSource = rawSource === DEFAULT_UTM_PARAMS.utm_source ? 'web' : rawSource;
+    const rawCampaign = base.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign;
+    const rawContent = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim())
+      ? ctaLocation.trim()
+      : (base.utm_content || 'unknown');
+    const content = normalizeCtaLocation(rawContent);
+
+    const segments = [
+      sanitizeCtSegment(shortSource),
+      sanitizeCtSegment(rawCampaign),
+      sanitizeCtSegment(content)
+    ].filter(Boolean);
+
+    const rawCt = segments.join('_') || 'web_direct_unknown';
+    const ct = rawCt.slice(0, 30).replace(/_+$/g, '') || 'web_direct_unknown';
+
+    const parts = [];
+    const trimmedPt = providerToken ? String(providerToken).trim() : '';
+    if (trimmedPt) {
+      parts.push(`pt=${encodeURIComponent(trimmedPt)}`);
+    }
+    parts.push(`ct=${encodeURIComponent(ct)}`);
+    parts.push('mt=8');
+
+    return parts.join('&');
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Error formatting App Store campaign params:', err);
+    }
+    const rawFallback = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
+    const fallbackContent = sanitizeCtSegment(normalizeCtaLocation(rawFallback)) || 'unknown';
+    const fallbackCt = `web_direct_${fallbackContent}`.slice(0, 30);
+    return `ct=${encodeURIComponent(fallbackCt)}&mt=8`;
+  }
+}
+
+/**
+ * Enriches all Apple App Store download links on the page with campaign parameters (pt, ct, mt=8).
+ * @param {string} [providerToken=APP_STORE_PROVIDER_TOKEN]
+ * @param {Record<string, string>|null} [fallbackUtm=null]
+ */
+export function enrichAppStoreLinks(providerToken = APP_STORE_PROVIDER_TOKEN, fallbackUtm = null) {
+  try {
+    if (typeof document === 'undefined') return;
+
+    const customParams = resolveStoreUtmParams(fallbackUtm);
+    const links = document.querySelectorAll('a[href*="apps.apple.com"]');
+    links.forEach(link => {
+      try {
+        const ctaLocation = link.getAttribute('data-track-cta') || 'unknown';
+        const campaignQuery = formatAppStoreCampaignParams(ctaLocation, customParams, providerToken);
+        const currentHref = link.getAttribute('href') || link.href || '';
+        if (!currentHref) return;
+
+        try {
+          const parsed = new URL(currentHref);
+          parsed.searchParams.delete('pt');
+          parsed.searchParams.delete('ct');
+          parsed.searchParams.delete('mt');
+          const remainingSearch = parsed.searchParams.toString();
+          const newSearch = remainingSearch ? `?${remainingSearch}&${campaignQuery}` : `?${campaignQuery}`;
+          link.href = `${parsed.origin}${parsed.pathname}${newSearch}${parsed.hash}`;
+        } catch {
+          const [baseAndQuery, hashPart] = currentHref.split('#');
+          const [basePath, existingQuery] = baseAndQuery.split('?');
+          const filtered = (existingQuery || '')
+            .split('&')
+            .filter(p => p && !/^(pt|ct|mt)=/.test(p));
+          const combinedQuery = [...filtered, campaignQuery].join('&');
+          link.href = `${basePath}?${combinedQuery}${hashPart ? `#${hashPart}` : ''}`;
+        }
+      } catch (err) {
+        if (isDev()) {
+          console.warn('[Analytics] Failed to enrich App Store link:', err);
+        }
+      }
+    });
+  } catch (err) {
+    if (isDev()) {
+      console.warn('[Analytics] Failed to enrich App Store links:', err);
+    }
+  }
+}
+
+/**
+ * Enriches all store download links (Google Play & Apple App Store) with attribution parameters.
+ * @param {string} [providerToken=APP_STORE_PROVIDER_TOKEN]
+ * @param {Record<string, string>|null} [fallbackUtm=null]
+ */
+export function enrichStoreLinks(providerToken = APP_STORE_PROVIDER_TOKEN, fallbackUtm = null) {
+  enrichPlayStoreLinks(fallbackUtm);
+  enrichAppStoreLinks(providerToken, fallbackUtm);
 }
 
 /**
@@ -449,15 +626,18 @@ export function trackPageView(customParams = {}) {
  * Event: click_install
  * @param {string} [ctaLocation='unknown'] - Location identifier ('navbar', 'hero', 'bottom_cta', etc.)
  * @param {string} [destUrl=''] - The destination URL
+ * @param {string|null} [platform=null] - Explicit store platform ('ios' | 'android')
  * @returns {{ eventName: string, params: Record<string, any> }}
  */
-export function trackClickInstall(ctaLocation = 'unknown', destUrl = '') {
+export function trackClickInstall(ctaLocation = 'unknown', destUrl = '', platform = null) {
   try {
     const utm = getUtmParams();
     const rawLocation = (ctaLocation && typeof ctaLocation === 'string' && ctaLocation.trim()) ? ctaLocation.trim() : 'unknown';
     const location = normalizeCtaLocation(rawLocation);
+    const resolvedPlatform = detectStorePlatform(destUrl, platform);
     const payload = {
       cta_location: location,
+      platform: resolvedPlatform,
       dest_url: destUrl || '',
       utm_source: utm.utm_source || DEFAULT_UTM_PARAMS.utm_source,
       utm_campaign: utm.utm_campaign || DEFAULT_UTM_PARAMS.utm_campaign,

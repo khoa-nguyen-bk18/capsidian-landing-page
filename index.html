@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capsidian | Obsidian's Ultimate Mobile Companion</title>
-    <meta name="description" content="Capture thoughts, not just text. Capsidian is the local-first mobile companion for your Obsidian vault, featuring high-speed OCR, YouTube clipping, and instant-access widgets.">
+    <title>Capsidian | Fast Obsidian Mobile Companion, OCR &amp; Widgets</title>
+    <meta name="description" content="Capture thoughts in under 1 second on iOS &amp; Android. Capsidian is the local-first Obsidian mobile companion with on-device OCR, voice memos, and widgets.">
     <meta name="theme-color" content="#FAF9F6">
+    <meta name="apple-itunes-app" content="app-id=6810911436">
     <link rel="canonical" href="https://capsidian.com/">
+    <link rel="alternate" hreflang="en" href="https://capsidian.com/">
+    <link rel="alternate" hreflang="vi" href="https://capsidian.com/vi">
+    <link rel="alternate" hreflang="x-default" href="https://capsidian.com/">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://capsidian.com/">
     <meta property="og:site_name" content="Capsidian">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Capsidian | Obsidian's Ultimate Mobile Companion">
-    <meta property="og:description" content="The fastest way to capture, review, and interact with your Obsidian vault on mobile. Local-first. Privacy-focused.">
+    <meta property="og:locale:alternate" content="vi_VN">
+    <meta property="og:title" content="Capsidian | Fast Obsidian Mobile Companion, OCR &amp; Widgets">
+    <meta property="og:description" content="Capture thoughts in under 1 second on iOS &amp; Android. Local-first Obsidian mobile companion with on-device OCR, voice memos, and widgets.">
     <meta property="og:image" content="https://capsidian.com/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1024">
@@ -23,15 +28,83 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Capsidian | Obsidian's Ultimate Mobile Companion">
-    <meta name="twitter:description" content="The fastest way to capture, review, and interact with your Obsidian vault on mobile. Local-first. Privacy-focused.">
+    <meta name="twitter:title" content="Capsidian | Fast Obsidian Mobile Companion, OCR &amp; Widgets">
+    <meta name="twitter:description" content="Capture thoughts in under 1 second on iOS &amp; Android. Local-first Obsidian mobile companion with on-device OCR, voice memos, and widgets.">
     <meta name="twitter:image" content="https://capsidian.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Capsidian mobile app interface">
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate" type="application/rss+xml" title="Capsidian Blog RSS" href="https://capsidian.com/rss.xml">
     <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
     <link rel="preload" href="./src/assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./src/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://capsidian.com/#organization",
+          "name": "Capsidian",
+          "url": "https://capsidian.com/",
+          "logo": "https://capsidian.com/og-image.jpg",
+          "sameAs": [
+            "https://t.me/capsidian",
+            "https://play.google.com/store/apps/details?id=com.devindie.keepsidian",
+            "https://apps.apple.com/app/apple-store/id6810911436"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://capsidian.com/#app",
+          "name": "Capsidian",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "iOS 16.0+, Android 8.0+",
+          "softwareVersion": "3.0.0",
+          "description": "Local-first mobile companion for Obsidian on iOS and Android featuring sub-second quick capture, on-device OCR, background voice memos, Obsidian Reading View, and 4 interactive Home Screen widgets.",
+          "url": "https://capsidian.com/",
+          "downloadUrl": [
+            "https://apps.apple.com/app/apple-store/id6810911436",
+            "https://play.google.com/store/apps/details?id=com.devindie.keepsidian"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Capsidian safe for my vault?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely. Capsidian only writes standard Markdown (.md) files. It follows Obsidian's folder conventions precisely, ensuring 100% compatibility with your existing notes, links, and community plugins."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Capsidian work with Obsidian Sync?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Capsidian writes to your local vault folder. Obsidian Sync, Syncthing, Dropbox, or Git will detect the file changes automatically without conflict."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Capsidian free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Capsidian is free to use. Core local-first capture and widgets remain free forever."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 
@@ -47,10 +120,25 @@
                 <a href="#sync-automation" class="nav-link">Automation</a>
                 <a href="#trust" class="nav-link">Local-First</a>
                 <a href="#faq" class="nav-link">FAQ</a>
-                <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-track-cta="navbar">
-                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Download</span>
-                </a>
+                <a href="/blog" class="nav-link">Blog</a>
+                <a href="/vi" class="nav-link" hreflang="vi" lang="vi" title="Phiên bản Tiếng Việt">VI</a>
+                <div class="nav-download-dropdown" data-download-dropdown>
+                    <button type="button" class="btn btn-primary btn-sm nav-download-trigger" aria-haspopup="menu" aria-expanded="false">
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download</span>
+                        <svg class="nav-download-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="nav-download-menu" role="menu" aria-label="Download Capsidian">
+                        <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar" data-track-platform="ios">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/></svg>
+                            <span>App Store (iOS)</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="nav-download-item" role="menuitem" data-track-cta="navbar" data-track-platform="android">
+                            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Google Play (Android)</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
@@ -133,23 +221,16 @@
                                 Instant capture, AI OCR, and widgets for your second brain.
                             </p>
                             <div class="hero-actions">
-                                <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="hero">
+                                <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="hero" data-track-platform="android">
                                     <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                                     <span>Get it on Google Play</span>
                                 </a>
-                                <div class="btn-apple-coming-soon" role="status" aria-label="Apple App Store coming soon, in review" title="iOS build is currently undergoing Apple App Store review">
+                                <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-apple" data-track-cta="hero" data-track-platform="ios">
                                     <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
                                     </svg>
-                                    <span class="btn-text-group">
-                                        <span class="btn-subtext">Apple App Store</span>
-                                        <span class="btn-maintext">Coming Soon</span>
-                                    </span>
-                                    <span class="badge-in-review">
-                                        <span class="status-dot-pulse" aria-hidden="true"></span>
-                                        <span>In Review</span>
-                                    </span>
-                                </div>
+                                    <span>Download on App Store</span>
+                                </a>
                             </div>
                         </div>
 
@@ -440,29 +521,93 @@
             </div>
         </section>
 
+        <!-- ═══ OBSIDIAN MOBILE GUIDES (SEO HUB) ═══ -->
+        <section id="guides" class="guides-section" aria-label="Obsidian mobile guides">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow"><span class="status-indicator" aria-hidden="true"></span>Obsidian Mobile Guides</span>
+                    <h2 class="section-title reveal">Master Mobile Capture &amp; <span class="text-accent">Widgets</span></h2>
+                    <p class="section-subtitle reveal reveal-delay-1">Deep-dive workflows, tool comparisons, and widget setup guides for iOS &amp; Android.</p>
+                </div>
+
+                <div class="blog-card-grid">
+                    <a href="/blog/obsidian-quick-capture-mobile" class="blog-card reveal">
+                        <div class="blog-card-thumb">
+                            <img src="/blog/images/quick-capture-3.webp" alt="Capsidian 3.0.0 Quick Capture screen with Markdown formatting toolbar, on-device OCR, and background voice memo options" width="720" height="1565" loading="lazy" decoding="async">
+                        </div>
+                        <div class="blog-card-body">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Workflow Guide</span>
+                                <span class="blog-reading-time">7 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Obsidian Quick Capture Mobile: How to Save Notes in Under 1 Second (iOS &amp; Android)</h3>
+                            <p class="blog-card-excerpt">Separate capture from curation. Capture text, OCR scans, lock-screen voice memos, and web clips in under 1 second.</p>
+                            <div class="blog-card-footer">
+                                <span>Dec 1, 2026</span>
+                                <span class="blog-card-cta">Read guide &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/blog/fleeting-notes-alternative-obsidian" class="blog-card reveal reveal-delay-1">
+                        <div class="blog-card-thumb">
+                            <img src="/blog/images/today-dashboard-3.webp" alt="Capsidian 3.0.0 Today Dashboard displaying local-first Obsidian Daily Notes, tasks, and quick capture actions" width="720" height="1565" loading="lazy" decoding="async">
+                        </div>
+                        <div class="blog-card-body">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Comparison</span>
+                                <span class="blog-reading-time">6 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Best Fleeting Notes Alternative Obsidian Users Can Trust in 2026 (iOS &amp; Android)</h3>
+                            <p class="blog-card-excerpt">Compare Capsidian 3.0.0, Drafts, Quick Draft, and Google Keep for local-first mobile capture without cloud lock-in.</p>
+                            <div class="blog-card-footer">
+                                <span>Dec 1, 2026</span>
+                                <span class="blog-card-cta">Read guide &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/blog/obsidian-home-screen-widget" class="blog-card reveal reveal-delay-2">
+                        <div class="blog-card-thumb">
+                            <img src="/blog/images/widgets-showcase-3.webp" alt="Capsidian 3.0.0 Widgets and Sync tab showcasing Daily To-Do, 14-day Event Agenda, Quick Actions, and Single Note widgets" width="720" height="1565" loading="lazy" decoding="async">
+                        </div>
+                        <div class="blog-card-body">
+                            <div class="blog-card-meta">
+                                <span class="blog-badge">Widget Guide</span>
+                                <span class="blog-reading-time">6 min read</span>
+                            </div>
+                            <h3 class="blog-card-title">Obsidian Home Screen Widget Guide: Interactive Daily To-Dos &amp; 14-Day Agenda</h3>
+                            <p class="blog-card-excerpt">Check off Markdown - [ ] tasks, view a 14-day rolling Daily Note agenda, and launch 1-tap capture from your home screen.</p>
+                            <div class="blog-card-footer">
+                                <span>Dec 1, 2026</span>
+                                <span class="blog-card-cta">Read guide &rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="guides-footer-cta">
+                    <a href="/blog" class="btn btn-ghost">View all guides &rarr;</a>
+                </div>
+            </div>
+        </section>
+
         <!-- ═══ FINAL CTA ═══ -->
         <section class="cta-section" aria-label="Download call to action">
             <div class="container cta-content">
                 <h2 class="section-title reveal">Don't let your best ideas <span class="text-accent">evaporate.</span></h2>
                 <p class="section-subtitle reveal reveal-delay-1">Instant capture, high-speed OCR, and local-first peace of mind for Obsidian.</p>
                 <div class="hero-actions reveal reveal-delay-2">
-                    <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="bottom_cta">
+                    <a href="https://play.google.com/store/apps/details?id=com.devindie.keepsidian" target="_blank" rel="noopener" class="btn btn-primary" data-track-cta="bottom_cta" data-track-platform="android">
                         <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                         <span>Get it on Google Play</span>
                     </a>
-                    <div class="btn-apple-coming-soon" role="status" aria-label="Apple App Store coming soon, in review" title="iOS build is currently undergoing Apple App Store review">
+                    <a href="https://apps.apple.com/app/apple-store/id6810911436" target="_blank" rel="noopener" class="btn btn-primary btn-apple" data-track-cta="bottom_cta" data-track-platform="ios">
                         <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.42c.67-.82 1.13-1.96.99-3.1-.98.04-2.16.66-2.86 1.48-.61.71-1.14 1.87-.99 2.98 1.1.08 2.21-.56 2.86-1.36z"/>
                         </svg>
-                        <span class="btn-text-group">
-                            <span class="btn-subtext">Apple App Store</span>
-                            <span class="btn-maintext">Coming Soon</span>
-                        </span>
-                        <span class="badge-in-review">
-                            <span class="status-dot-pulse" aria-hidden="true"></span>
-                            <span>In Review</span>
-                        </span>
-                    </div>
+                        <span>Download on App Store</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -481,12 +626,12 @@
                     <p class="footer-brand-desc">The local-first mobile companion for your second brain. Capture faster. Think bigger.</p>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-col-title">Navigation</h3>
+                    <h3 class="footer-col-title">Guides &amp; Product</h3>
                     <ul class="footer-links-list">
-                        <li><a href="#simulator" class="footer-link">Simulator</a></li>
-                        <li><a href="#sync-automation" class="footer-link">Background Sync</a></li>
-                        <li><a href="#trust" class="footer-link">Local-First</a></li>
-                        <li><a href="#faq" class="footer-link">FAQ</a></li>
+                        <li><a href="/blog" class="footer-link">Blog &amp; Guides</a></li>
+                        <li><a href="/blog/obsidian-quick-capture-mobile" class="footer-link">Quick Capture Guide</a></li>
+                        <li><a href="/blog/fleeting-notes-alternative-obsidian" class="footer-link">Fleeting Notes Alternative</a></li>
+                        <li><a href="/blog/obsidian-home-screen-widget" class="footer-link">Home Screen Widgets</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -496,6 +641,7 @@
                         <li><a href="https://t.me/capsidian" target="_blank" rel="noopener" class="footer-link" data-track-outbound="telegram">Telegram Channel</a></li>
                         <li><a href="/terms" class="footer-link">Terms of Service</a></li>
                         <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="/vi" class="footer-link" hreflang="vi" lang="vi">Tiếng Việt</a></li>
                     </ul>
                 </div>
             </div>

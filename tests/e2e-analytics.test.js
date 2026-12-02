@@ -9,7 +9,10 @@ import {
   getUtmParams,
   parseUtmParams,
   formatPlayStoreReferrer,
+  formatAppStoreCampaignParams,
   enrichPlayStoreLinks,
+  enrichAppStoreLinks,
+  enrichStoreLinks,
   logAnalyticsEvent,
   trackPageView,
   trackClickInstall,
@@ -123,31 +126,71 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
       distHtml = fs.readFileSync(distHtmlPath, 'utf8');
     });
 
-    test('navbar CTA contains data-track-cta="navbar" and points to Google Play', () => {
-      const navMatch = distHtml.match(/<a[^>]*data-track-cta=["']navbar["'][^>]*>/i) ||
-                       distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']navbar["'][^>]*>/i);
-      assert.ok(navMatch, 'Navbar CTA with data-track-cta="navbar" must exist');
-      assert.match(navMatch[0], /com\.devindie\.keepsidian/);
-      assert.match(navMatch[0], /target=["']_blank["']/);
-      assert.match(navMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
+    test('no longer contains iOS Coming Soon or In Review placeholders and includes Smart App Banner', () => {
+      assert.doesNotMatch(distHtml, /btn-apple-coming-soon/i);
+      assert.doesNotMatch(distHtml, /Coming Soon/i);
+      assert.doesNotMatch(distHtml, /In Review/i);
+      assert.match(distHtml, /<meta[^>]*name=["']apple-itunes-app["'][^>]*content=["']app-id=6810911436["'][^>]*>/i);
     });
 
-    test('hero CTA contains data-track-cta="hero" and points to Google Play', () => {
-      const heroMatch = distHtml.match(/<a[^>]*data-track-cta=["']hero["'][^>]*>/i) ||
-                        distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']hero["'][^>]*>/i);
-      assert.ok(heroMatch, 'Hero CTA with data-track-cta="hero" must exist');
-      assert.match(heroMatch[0], /com\.devindie\.keepsidian/);
-      assert.match(heroMatch[0], /target=["']_blank["']/);
-      assert.match(heroMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
+    test('navbar CTAs include both Google Play (android) and App Store (ios) with data-track-cta="navbar"', () => {
+      const navTags = distHtml.match(/<a[^>]*data-track-cta=["']navbar["'][^>]*>/gi) || [];
+      assert.strictEqual(navTags.length, 2, 'Navbar must contain 2 tracked store CTAs (iOS and Android)');
+
+      const androidNav = navTags.find(tag => /play\.google\.com/i.test(tag));
+      const iosNav = navTags.find(tag => /apps\.apple\.com/i.test(tag));
+
+      assert.ok(androidNav, 'Navbar Android CTA must exist');
+      assert.match(androidNav, /com\.devindie\.keepsidian/);
+      assert.match(androidNav, /data-track-platform=["']android["']/);
+      assert.match(androidNav, /target=["']_blank["']/);
+      assert.match(androidNav, /rel=["'][^"']*noopener[^"']*["']/);
+
+      assert.ok(iosNav, 'Navbar iOS CTA must exist');
+      assert.match(iosNav, /id6810911436/);
+      assert.match(iosNav, /data-track-platform=["']ios["']/);
+      assert.match(iosNav, /target=["']_blank["']/);
+      assert.match(iosNav, /rel=["'][^"']*noopener[^"']*["']/);
     });
 
-    test('bottom CTA contains data-track-cta="bottom_cta" and points to Google Play', () => {
-      const bottomMatch = distHtml.match(/<a[^>]*data-track-cta=["']bottom_cta["'][^>]*>/i) ||
-                          distHtml.match(/<a[^>]*href=["'][^"']*play\.google\.com[^"']*["'][^>]*data-track-cta=["']bottom_cta["'][^>]*>/i);
-      assert.ok(bottomMatch, 'Bottom CTA with data-track-cta="bottom_cta" must exist');
-      assert.match(bottomMatch[0], /com\.devindie\.keepsidian/);
-      assert.match(bottomMatch[0], /target=["']_blank["']/);
-      assert.match(bottomMatch[0], /rel=["'][^"']*noopener[^"']*["']/);
+    test('hero CTAs include both Google Play (android) and App Store (ios) with data-track-cta="hero"', () => {
+      const heroTags = distHtml.match(/<a[^>]*data-track-cta=["']hero["'][^>]*>/gi) || [];
+      assert.strictEqual(heroTags.length, 2, 'Hero must contain 2 tracked store CTAs (Android and iOS)');
+
+      const androidHero = heroTags.find(tag => /play\.google\.com/i.test(tag));
+      const iosHero = heroTags.find(tag => /apps\.apple\.com/i.test(tag));
+
+      assert.ok(androidHero, 'Hero Android CTA must exist');
+      assert.match(androidHero, /com\.devindie\.keepsidian/);
+      assert.match(androidHero, /data-track-platform=["']android["']/);
+      assert.match(androidHero, /target=["']_blank["']/);
+      assert.match(androidHero, /rel=["'][^"']*noopener[^"']*["']/);
+
+      assert.ok(iosHero, 'Hero iOS CTA must exist');
+      assert.match(iosHero, /id6810911436/);
+      assert.match(iosHero, /data-track-platform=["']ios["']/);
+      assert.match(iosHero, /target=["']_blank["']/);
+      assert.match(iosHero, /rel=["'][^"']*noopener[^"']*["']/);
+    });
+
+    test('bottom CTAs include both Google Play (android) and App Store (ios) with data-track-cta="bottom_cta"', () => {
+      const bottomTags = distHtml.match(/<a[^>]*data-track-cta=["']bottom_cta["'][^>]*>/gi) || [];
+      assert.strictEqual(bottomTags.length, 2, 'Bottom CTA must contain 2 tracked store CTAs (Android and iOS)');
+
+      const androidBottom = bottomTags.find(tag => /play\.google\.com/i.test(tag));
+      const iosBottom = bottomTags.find(tag => /apps\.apple\.com/i.test(tag));
+
+      assert.ok(androidBottom, 'Bottom Android CTA must exist');
+      assert.match(androidBottom, /com\.devindie\.keepsidian/);
+      assert.match(androidBottom, /data-track-platform=["']android["']/);
+      assert.match(androidBottom, /target=["']_blank["']/);
+      assert.match(androidBottom, /rel=["'][^"']*noopener[^"']*["']/);
+
+      assert.ok(iosBottom, 'Bottom iOS CTA must exist');
+      assert.match(iosBottom, /id6810911436/);
+      assert.match(iosBottom, /data-track-platform=["']ios["']/);
+      assert.match(iosBottom, /target=["']_blank["']/);
+      assert.match(iosBottom, /rel=["'][^"']*noopener[^"']*["']/);
     });
 
     test('outbound link contains data-track-outbound="obsidian" and points to obsidian.md', () => {
@@ -577,6 +620,77 @@ describe('E2E Analytics & Conversion Tracking Verification', () => {
         'faq_toggle',
         'click_install'
       ]);
+
+      unsubscribe();
+    });
+
+    test('iOS visitor converts from marketing link through iOS simulator to App Store install click', () => {
+      const campaignUrl = 'https://capsidian.com/?utm_source=twitter&utm_medium=social&utm_campaign=ios_launch';
+      const storageMap = new Map();
+      const mockSessionStorage = {
+        getItem: (k) => storageMap.get(k) || null,
+        setItem: (k, v) => storageMap.set(k, String(v)),
+        removeItem: (k) => storageMap.delete(k),
+        clear: () => storageMap.clear()
+      };
+
+      globalThis.sessionStorage = mockSessionStorage;
+      globalThis.window = {
+        location: {
+          search: '?utm_source=twitter&utm_medium=social&utm_campaign=ios_launch',
+          href: campaignUrl,
+          hostname: 'capsidian.com'
+        },
+        sessionStorage: mockSessionStorage
+      };
+
+      const iosHeroAnchor = {
+        _href: 'https://apps.apple.com/app/apple-store/id6810911436',
+        get href() { return this._href; },
+        set href(val) { this._href = val; },
+        getAttribute(attr) {
+          if (attr === 'data-track-cta') return 'hero';
+          if (attr === 'data-track-platform') return 'ios';
+          if (attr === 'href') return this._href;
+          return null;
+        }
+      };
+
+      globalThis.document = {
+        title: "Capsidian | Obsidian's Ultimate Mobile Companion",
+        querySelectorAll(selector) {
+          if (selector === 'a[href*="apps.apple.com"]') return [iosHeroAnchor];
+          return [];
+        }
+      };
+
+      const auditTrail = [];
+      const unsubscribe = addAnalyticsListener((name, params) => {
+        auditTrail.push({ name, params });
+      });
+
+      enrichStoreLinks();
+      const pvResult = trackPageView();
+      assert.strictEqual(pvResult.params.utm_source, 'twitter');
+      assert.strictEqual(pvResult.params.utm_campaign, 'ios_launch');
+      assert.strictEqual(
+        iosHeroAnchor.href,
+        'https://apps.apple.com/app/apple-store/id6810911436?pt=129433154&ct=twitter_ios_launch_hero&mt=8'
+      );
+
+      trackSimulatorFeature('voice');
+      trackSimulatorStep('voice', 1);
+      const clickResult = trackClickInstall('hero', iosHeroAnchor.href, 'ios');
+
+      assert.strictEqual(clickResult.params.platform, 'ios');
+      assert.strictEqual(clickResult.params.cta_location, 'hero');
+      assert.strictEqual(clickResult.params.dest_url, iosHeroAnchor.href);
+      assert.strictEqual(clickResult.params.utm_campaign, 'ios_launch');
+
+      assert.deepStrictEqual(
+        auditTrail.map(e => e.name),
+        ['page_view', 'simulator_select_feature', 'simulator_step_navigate', 'click_install']
+      );
 
       unsubscribe();
     });

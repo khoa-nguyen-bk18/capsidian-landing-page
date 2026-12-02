@@ -6,7 +6,7 @@
 import './style.css';
 import {
   initAnalytics,
-  enrichPlayStoreLinks,
+  enrichStoreLinks,
   trackPageView,
   trackClickInstall,
   trackScrollMilestone,
@@ -22,14 +22,48 @@ import {
 initAnalytics().then(() => {
   trackPageView();
 });
-enrichPlayStoreLinks();
+enrichStoreLinks();
 
 // --- CTA Click Tracking ---
 document.querySelectorAll('[data-track-cta]').forEach(el => {
   el.addEventListener('click', () => {
     const ctaLocation = el.getAttribute('data-track-cta') || 'unknown';
     const destUrl = el.href || el.getAttribute('href') || '';
-    trackClickInstall(ctaLocation, destUrl);
+    const platform = el.getAttribute('data-track-platform') || null;
+    trackClickInstall(ctaLocation, destUrl, platform);
+  });
+});
+
+// --- Navbar Download Dropdown ---
+document.querySelectorAll('[data-download-dropdown]').forEach(dropdown => {
+  const trigger = dropdown.querySelector('.nav-download-trigger');
+  if (!trigger) return;
+
+  const setOpen = (isOpen) => {
+    dropdown.classList.toggle('open', isOpen);
+    trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  };
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!dropdown.classList.contains('open'));
+  });
+
+  dropdown.querySelectorAll('.nav-download-item').forEach(item => {
+    item.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdown.classList.contains('open')) {
+      setOpen(false);
+      trigger.focus();
+    }
   });
 });
 
@@ -114,9 +148,10 @@ if (navbar && mainContent) {
 // --- Intersection Observer for Micro-motion Scroll Reveals ---
 const revealElements = document.querySelectorAll('.reveal');
 
-if (prefersReducedMotion) {
+if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
   revealElements.forEach(el => el.classList.add('visible'));
 } else {
+  document.documentElement.classList.add('js-reveal-ready');
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -129,7 +164,14 @@ if (prefersReducedMotion) {
     rootMargin: '150px 0px 150px 0px'
   });
 
-  revealElements.forEach(el => revealObserver.observe(el));
+  revealElements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 150) {
+      el.classList.add('visible');
+    } else {
+      revealObserver.observe(el);
+    }
+  });
 }
 
 // --- Accessible FAQ Accordion ---
@@ -1005,6 +1047,182 @@ export const TABS_CONFIG = {
   ]
 };
 
+function isViLocale() {
+  return typeof document !== 'undefined' && (document.documentElement.lang || '').toLowerCase().startsWith('vi');
+}
+
+const VI_TAB_LABELS = {
+  ocr: 'Quét OCR',
+  append: 'Nối ghi chú',
+  calendar: 'Lịch & Task',
+  share: 'Chia sẻ nhanh',
+  task: 'Lịch & Task',
+  voice: 'Ghi âm'
+};
+
+const VI_SIM_OVERRIDES = {
+  android: {
+    home: {
+      title: 'Màn hình chính Android',
+      badge: 'ĐIỂM BẮT ĐẦU',
+      tagline: 'Widget Capsidian nằm ngay trên màn hình chính Android để ghi chú tức thì không cần chờ mở app.',
+      specs: [
+        'Widget truy cập nhanh ngay ngoài màn hình chính',
+        'Chạm 1 lần để quét OCR, Nối ghi chú, Task và Ghi âm',
+        'Tích hợp trực tiếp menu Chia sẻ hệ thống'
+      ]
+    },
+    ocr: {
+      title: 'Quét OCR Đa Trang',
+      badge: 'QUÉT OCR',
+      tagline: 'Chụp chữ từ sách giấy và ghi chú viết tay thành Markdown sạch đẹp ngay trong vault.',
+      specs: [
+        'Nhận diện văn bản tức thì ngay trên thiết bị',
+        'Hỗ trợ chụp liên tiếp nhiều trang sách hoặc bảng trắng',
+        'Tự động định dạng Markdown & chèn vào ghi chú đích'
+      ],
+      steps: [
+        { label: 'Mở OCR', title: 'Mở nhanh từ Widget', desc: 'Chạm biểu tượng OCR trên widget màn hình chính.' },
+        { label: 'Chụp ảnh', title: 'Quét trang sách / tài liệu', desc: 'Chụp một hoặc nhiều trang; OCR xử lý ngay trên máy.' },
+        { label: 'Đã lưu', title: 'Lưu thẳng vào Obsidian', desc: 'Văn bản Markdown và ảnh đính kèm đã nằm trong vault.' }
+      ]
+    },
+    append: {
+      title: 'Nối Nhanh Vào Ghi Chú',
+      badge: 'GHI NHANH',
+      tagline: 'Thêm ý tưởng mới vào Daily Note hoặc ghi chú bất kỳ dưới 1 giây.',
+      specs: [
+        'Mở khung nhập siêu nhẹ, không phải chờ load plugin Obsidian',
+        'Tự động gắn timestamp và chèn đúng vị trí',
+        'Hỗ trợ định dạng Markdown và danh sách việc cần làm'
+      ],
+      steps: [
+        { label: 'Nhập nhanh', title: 'Gõ hoặc dán nội dung', desc: 'Viết ghi chú mới kèm thẻ hoặc checkbox Markdown.' },
+        { label: 'Đã lưu', title: 'Đã nối vào Daily Note', desc: 'Tệp .md cục bộ được cập nhật tức thì không xung đột.' }
+      ]
+    },
+    calendar: {
+      title: 'Lịch Trình & Nhiệm Vụ',
+      badge: 'LỊCH & TASK',
+      tagline: 'Trích xuất sự kiện và quản lý tác vụ - [ ] gắn với ghi chú Obsidian.',
+      specs: [
+        'Xem và đánh dấu hoàn thành tác vụ ngay ngoài màn hình',
+        'Tự động đồng bộ checklist Markdown trong Daily Note',
+        'Theo dõi lịch trình 14 ngày liên tục'
+      ],
+      steps: [
+        { label: 'Chọn ngày', title: 'Xem tác vụ & lịch trình', desc: 'Mở danh sách việc cần làm theo ngày từ widget.' },
+        { label: 'Xác nhận', title: 'Thêm sự kiện / task mới', desc: 'Cập nhật nhanh thời gian và nội dung công việc.' },
+        { label: 'Đã lưu', title: 'Đã ghi vào Vault', desc: 'Thay đổi hiển thị đồng bộ trên cả điện thoại và máy tính.' }
+      ]
+    },
+    share: {
+      title: 'Chia Sẻ Đa Nền Tảng',
+      badge: 'CHIA SẺ',
+      tagline: 'Gửi liên kết bài viết, trích dẫn hoặc hình ảnh từ bất kỳ ứng dụng nào vào Obsidian.',
+      specs: [
+        'Cắt nội dung web sạch đẹp thành Markdown',
+        'Lưu ảnh chụp màn hình kèm chú thích nhanh',
+        'Hoạt động ổn định kể cả khi ngoại tuyến (capture outbox)'
+      ],
+      steps: [
+        { label: 'Chia sẻ', title: 'Chọn Capsidian từ Share Sheet', desc: 'Gửi bài viết hoặc ảnh trực tiếp từ trình duyệt/app khác.' },
+        { label: 'Xem trước', title: 'Kiểm tra nội dung Markdown', desc: 'Chọn ghi chú đích và thêm ghi chú nhanh nếu cần.' },
+        { label: 'Đã lưu', title: 'Đã lưu vào Obsidian', desc: 'Nội dung sạch gọn đã sẵn sàng trong thư mục vault.' }
+      ]
+    }
+  },
+  ios: {
+    home: {
+      title: 'Màn hình chính iOS',
+      badge: 'ĐIỂM BẮT ĐẦU',
+      tagline: 'Widget Capsidian nằm ngay trên màn hình chính iOS để ghi chú tức thì không cần chờ mở app.',
+      specs: [
+        'Widget iOS tương tác trực tiếp ngoài màn hình chính',
+        'Chạm 1 lần để quét OCR, Nối ghi chú, Task và Ghi âm',
+        'Tích hợp mượt mà với Share Sheet của iOS'
+      ]
+    },
+    ocr: {
+      title: 'Quét OCR Đa Trang (iOS)',
+      badge: 'QUÉT OCR',
+      tagline: 'Dùng Apple Vision ngay trên iPhone để trích xuất chữ từ sách giấy thành Markdown.',
+      specs: [
+        'Xử lý 100% trên thiết bị qua Apple Vision (miễn phí, không giới hạn)',
+        'Chụp liên tiếp nhiều trang vào cùng một ghi chú',
+        'Hỗ trợ tốt cả tiếng Việt có dấu và tiếng Anh'
+      ],
+      steps: [
+        { label: 'Mở OCR', title: 'Chạm nút OCR trên Widget', desc: 'Mở thẳng camera quét chữ từ màn hình chính iPhone.' },
+        { label: 'Quét chữ', title: 'Chụp nhiều trang liên tiếp', desc: 'Apple Vision nhận diện văn bản tức thì không cần mạng.' },
+        { label: 'Xem lại', title: 'Chỉnh sửa Markdown nhanh', desc: 'Kiểm tra đoạn trích trước khi ghi vào Daily Note.' },
+        { label: 'Đã lưu', title: 'Hoàn tất vào Vault', desc: 'Ghi chú đã được lưu trực tiếp dạng tệp .md.' }
+      ]
+    },
+    append: {
+      title: 'Nối Nhanh Vào Ghi Chú (iOS)',
+      badge: 'GHI NHANH',
+      tagline: 'Lưu suy nghĩ vào Daily Note trên iOS dưới 1 giây.',
+      specs: [
+        'Khởi chạy tức thì, không chờ tải vault lớn',
+        'Thanh công cụ Markdown tối ưu cho thao tác một tay',
+        'Lưu an toàn qua hàng đợi cục bộ'
+      ],
+      steps: [
+        { label: 'Nhập nhanh', title: 'Viết ghi chú mới', desc: 'Gõ nhanh ý tưởng hoặc dán liên kết vào khung nhập.' },
+        { label: 'Đã lưu', title: 'Cập nhật Daily Note', desc: 'Nội dung được nối thẳng vào tệp Markdown trên iOS.' }
+      ]
+    },
+    task: {
+      title: 'Lịch Trình & Nhiệm Vụ (iOS)',
+      badge: 'LỊCH & TASK',
+      tagline: 'Quản lý checklist Markdown và lịch trình 14 ngày ngay trên iPhone.',
+      specs: [
+        'Đánh dấu hoàn thành tác vụ - [ ] trực tiếp',
+        'Theo dõi tiến độ Daily Note theo ngày',
+        'Tương thích 100% với Obsidian Tasks & Calendar'
+      ],
+      steps: [
+        { label: 'Danh sách', title: 'Mở tác vụ trong ngày', desc: 'Xem toàn bộ checklist cần làm hôm nay.' },
+        { label: 'Thêm mới', title: 'Tạo task kèm ngày hạn', desc: 'Gắn thời gian và mức ưu tiên theo chuẩn Markdown.' },
+        { label: 'Đã lưu', title: 'Đồng bộ tức thì', desc: 'Tác vụ mới xuất hiện ngay trên Widget và Vault.' }
+      ]
+    },
+    voice: {
+      title: 'Ghi Âm Nền & Chép Lời',
+      badge: 'GHI ÂM',
+      tagline: 'Ghi âm ý tưởng ngay cả khi khóa màn hình và tự động lưu vào Obsidian.',
+      specs: [
+        'Ghi âm nền bền bỉ khi tắt màn hình hoặc chuyển app',
+        'Phát lại âm thanh trực tiếp trong Obsidian Reading View',
+        'Hỗ trợ chép lời (transcription) đính kèm tệp âm thanh'
+      ],
+      steps: [
+        { label: 'Ghi âm', title: 'Bắt đầu ghi âm nhanh', desc: 'Chạm biểu tượng Micro trên Widget để thu tiếng ngay.' },
+        { label: 'Xử lý', title: 'Chép lời & đóng gói Markdown', desc: 'Chuyển giọng nói thành văn bản kèm liên kết file audio.' },
+        { label: 'Đã lưu', title: 'Lưu vào Obsidian Vault', desc: 'Cả bản ghi âm và văn bản đã nằm gọn trong ghi chú.' }
+      ]
+    }
+  }
+};
+
+function getLocalizedFlow(flowId, rawFlow) {
+  if (!isViLocale() || !rawFlow) return rawFlow;
+  const platformOverrides = VI_SIM_OVERRIDES[currentPlatform] || VI_SIM_OVERRIDES.android;
+  const override = platformOverrides[flowId];
+  if (!override) return rawFlow;
+  return {
+    ...rawFlow,
+    ...override,
+    steps: rawFlow.steps
+      ? rawFlow.steps.map((st, idx) => ({
+          ...st,
+          ...(override.steps && override.steps[idx] ? override.steps[idx] : {})
+        }))
+      : rawFlow.steps
+  };
+}
+
 // Simulator State
 let currentPlatform = detectPlatform();
 let currentFlowId = 'home';
@@ -1106,6 +1324,7 @@ function renderSimulatorTabs() {
   tabsContainer.innerHTML = '';
   
   const tabsList = TABS_CONFIG[currentPlatform] || TABS_CONFIG.android;
+  const useVi = isViLocale();
   tabsList.forEach(tabItem => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -1114,7 +1333,8 @@ function renderSimulatorTabs() {
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', currentFlowId === tabItem.flow ? 'true' : 'false');
     btn.setAttribute('aria-controls', 'sim-panel');
-    btn.innerHTML = `${TAB_ICONS[tabItem.icon] || ''}<span>${tabItem.label}</span>`;
+    const tabLabel = (useVi && VI_TAB_LABELS[tabItem.flow]) || tabItem.label;
+    btn.innerHTML = `${TAB_ICONS[tabItem.icon] || ''}<span>${tabLabel}</span>`;
     
     btn.addEventListener('click', () => {
       trackSimulatorFeature(tabItem.flow);
@@ -1156,8 +1376,9 @@ export function setPlatform(platform) {
 
 function updateSimulator(transitionImage = true) {
   const isHome = currentFlowId === 'home';
+  const useVi = isViLocale();
   const config = getActiveSimConfig();
-  const flow = config[currentFlowId];
+  const flow = getLocalizedFlow(currentFlowId, config[currentFlowId]);
   if (!flow) return;
 
   const step = isHome ? null : flow.steps[currentStepIndex];
@@ -1227,15 +1448,19 @@ function updateSimulator(transitionImage = true) {
 
   // 4. Update Narrator Panel Info
   if (flowBadge) {
-    flowBadge.textContent = isHome ? 'ENTRY POINT' : flow.badge;
+    flowBadge.textContent = isHome ? (useVi ? 'ĐIỂM BẮT ĐẦU' : 'ENTRY POINT') : flow.badge;
   }
   if (flowStatus) {
     if (isHome) {
-      flowStatus.textContent = currentPlatform === 'ios' ? 'INTERACTIVE WIDGET (iOS)' : 'INTERACTIVE WIDGET';
+      flowStatus.textContent = useVi
+        ? (currentPlatform === 'ios' ? 'WIDGET TƯƠNG TÁC (iOS)' : 'WIDGET TƯƠNG TÁC')
+        : (currentPlatform === 'ios' ? 'INTERACTIVE WIDGET (iOS)' : 'INTERACTIVE WIDGET');
     } else if (step.isResult) {
-      flowStatus.textContent = 'SAVED TO OBSIDIAN';
+      flowStatus.textContent = useVi ? 'ĐÃ LƯU VÀO OBSIDIAN' : 'SAVED TO OBSIDIAN';
     } else {
-      flowStatus.textContent = `STEP ${currentStepIndex + 1} OF ${flow.steps.length}`;
+      flowStatus.textContent = useVi
+        ? `BƯỚC ${currentStepIndex + 1} / ${flow.steps.length}`
+        : `STEP ${currentStepIndex + 1} OF ${flow.steps.length}`;
     }
   }
   if (step && step.isResult) {
@@ -1256,7 +1481,7 @@ function updateSimulator(transitionImage = true) {
       homeStep.className = 'step-item active';
       homeStep.innerHTML = `
         <div class="step-bar"></div>
-        <span class="step-label">${currentPlatform === 'ios' ? 'iOS Home' : 'Home Screen'}</span>
+        <span class="step-label">${useVi ? (currentPlatform === 'ios' ? 'Màn hình iOS' : 'Màn hình chính') : (currentPlatform === 'ios' ? 'iOS Home' : 'Home Screen')}</span>
       `;
       stepTracker.appendChild(homeStep);
     } else {
@@ -1281,11 +1506,11 @@ function updateSimulator(transitionImage = true) {
   // 6. Update Step Description Card
   if (stepNumPill) {
     if (isHome) {
-      stepNumPill.textContent = 'START';
+      stepNumPill.textContent = useVi ? 'BẮT ĐẦU' : 'START';
     } else if (step.isResult) {
-      stepNumPill.textContent = 'RESULT';
+      stepNumPill.textContent = useVi ? 'KẾT QUẢ' : 'RESULT';
     } else {
-      stepNumPill.textContent = `STEP ${currentStepIndex + 1}`;
+      stepNumPill.textContent = useVi ? `BƯỚC ${currentStepIndex + 1}` : `STEP ${currentStepIndex + 1}`;
     }
   }
   if (stepTitleText) {
@@ -1298,28 +1523,38 @@ function updateSimulator(transitionImage = true) {
   // 7. Update Phone Hint
   if (phoneHintText) {
     if (isHome) {
-      phoneHintText.textContent = currentPlatform === 'ios'
-        ? 'Select glowing icons on the iOS widget or choose a flow tab below'
-        : 'Select any glowing icon on screen or choose a flow tab below';
+      phoneHintText.textContent = useVi
+        ? (currentPlatform === 'ios'
+            ? 'Chạm vào biểu tượng phát sáng trên widget iOS hoặc chọn tab bên dưới'
+            : 'Chạm vào biểu tượng phát sáng trên màn hình hoặc chọn tab bên dưới')
+        : (currentPlatform === 'ios'
+            ? 'Select glowing icons on the iOS widget or choose a flow tab below'
+            : 'Select any glowing icon on screen or choose a flow tab below');
     } else if (step.hint) {
       phoneHintText.textContent = step.hint;
     } else if (step.isResult) {
-      phoneHintText.textContent = currentPlatform === 'ios'
-        ? 'Capture complete! Tap bottom Home bar or switch tabs below'
-        : 'Capture complete! Select Home (O) on phone or try another tab below';
+      phoneHintText.textContent = useVi
+        ? (currentPlatform === 'ios'
+            ? 'Đã lưu xong! Chạm thanh Home bên dưới hoặc chuyển tab khác'
+            : 'Đã lưu xong! Chạm nút Home (O) hoặc thử tab khác bên dưới')
+        : (currentPlatform === 'ios'
+            ? 'Capture complete! Tap bottom Home bar or switch tabs below'
+            : 'Capture complete! Select Home (O) on phone or try another tab below');
     } else {
-      phoneHintText.textContent = 'Select highlighted action on screen or click Next Step';
+      phoneHintText.textContent = useVi
+        ? 'Chạm vào vùng nổi bật trên màn hình hoặc bấm Bước tiếp'
+        : 'Select highlighted action on screen or click Next Step';
     }
   }
 
   // 8. Update Controls
   if (btnNextStep) {
     if (isHome) {
-      btnNextStep.innerHTML = `<span>Try OCR Flow</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+      btnNextStep.innerHTML = `<span>${useVi ? 'Thử luồng OCR' : 'Try OCR Flow'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
     } else if (step.isResult) {
-      btnNextStep.innerHTML = `<span>Restart Flow</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>`;
+      btnNextStep.innerHTML = `<span>${useVi ? 'Chạy lại' : 'Restart Flow'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>`;
     } else {
-      btnNextStep.innerHTML = `<span>Next Step</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+      btnNextStep.innerHTML = `<span>${useVi ? 'Bước tiếp' : 'Next Step'}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
     }
   }
 
@@ -1530,12 +1765,19 @@ const syncFreqBtns = document.querySelectorAll('.sync-freq-btn');
 const syncFeedStatus = document.getElementById('sync-feed-status');
 
 if (syncFreqBtns.length > 0) {
-  const syncStatusMessages = {
-    instant: 'Instant sync · Push directly on every capture',
-    '15m': 'Active schedule · Next background sync in ~12 min',
-    hourly: 'Low-impact mode · Next sync at the top of the hour',
-    daily: 'Batch mode · Next sync scheduled for evening window'
-  };
+  const syncStatusMessages = isViLocale()
+    ? {
+        instant: 'Đồng bộ tức thì · Đẩy ngay sau mỗi lần ghi chú',
+        '15m': 'Lịch hoạt động · Đồng bộ kế tiếp sau ~12 phút',
+        hourly: 'Chế độ tiết kiệm · Đồng bộ vào đầu mỗi giờ',
+        daily: 'Chế độ gom lô · Đồng bộ định kỳ vào buổi tối'
+      }
+    : {
+        instant: 'Instant sync · Push directly on every capture',
+        '15m': 'Active schedule · Next background sync in ~12 min',
+        hourly: 'Low-impact mode · Next sync at the top of the hour',
+        daily: 'Batch mode · Next sync scheduled for evening window'
+      };
 
   syncFreqBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
